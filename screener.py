@@ -1,0 +1,193 @@
+"""
+yx swing screener: checks every stock in a universe file against the 18 Dec 2026 swing rules.
+
+Run after the US close:
+    python screener.py                    # downloads prices from Yahoo Finance
+    python screener.py --local data_dir   # uses CSV files instead (for testing)
+
+Outputs:
+    results.json  - all three lists, for your GitHub Pages scanner
+    results.md    - the same, readable
+    Telegram message, if TELEGRAM_TOKEN and TELEGRAM_CHAT_ID are set
+
+Lists:
+    TRIGGERED  - every rule passed today: buy at tomorrow's open (check CVD on the chart first)
+    WAITING    - bounce candle in the last 3 days: needs a close above its high on 1.5x volume
+    FORMING    - recent volume surge, in an uptrend, not yet at the 9/21 EMA
+"""
+import argparse, json, os, sys, datetime as dt
+import numpy as np, pandas as pd
+
+RULES = dict(min_price=2.0, max_price=20.0, min_dollar_vol=1_000_000,
+             surge_window=10, surge_vol_x=3.0, surge_min=0.10, surge_max=0.25,
+             adx_min=30, adx_max=50, trig_vol_x=1.5, min_stop=0.12,
+             risk_sgd=3000, market='QQQ')
+
+
+def indicators(d):
+    c, h, l, v = d.close, d.high, d.low, d.volume
+    d['ema9'] = c.ewm(span=9, adjust=False).mean()
+    d['ema21'] = c.ewm(span=21, adjust=False).mean()
+    d['sma50'] = c.rolling(50).mean()
+    tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
+    atr = tr.ewm(alpha=1 / 14, adjust=False).mean()
+    up, dn = h.diff(), -l.diff()
+    pdm = pd.Series(np.where((up > dn) & (up > 0), up, 0.0), index=d.index)
+    mdm = pd.Series(np.where((dn > up) & (dn > 0), dn, 0.0), index=d.index)
+    pdi = 100 * pdm.ewm(alpha=1 / 14, adjust=False).mean() / atr
+    mdi = 100 * mdm.ewm(alpha=1 / 14, adjust=False).mean() / atr
+    dx = 100 * (pdi - mdi).abs() / (pdi + mdi).replace(0, np.nan)
+    d['adx'] = dx.ewm(alpha=1 / 14, adjust=False).mean()
+    d['vol20'] = v.rolling(20).mean()
+    d['vol50'] = v.rolling(50).mean()
+    d['dvol20'] = (c * v).rolling(20).mean()
+    d['ret'] = c / c.shift() - 1
+    r = RULES
+    d['surge'] = (v >= r['surge_vol_x'] * d.vol50) & d.ret.between(r['surge_min'], r['surge_max'])
+    d['bounce'] = (((l <= d.ema9 * 1.01) & (c > d.ema9)) | ((l <= d.ema21 * 1.01) & (c > d.ema21))) \
+        & (c > d.sma50) & (d.ema9 > d.ema21)
+    return d
+
+
+def market_up(d):
+    d = indicators(d.copy())
+    x = d.iloc[-1]
+    return bool(x.close > x.sma50 and x.ema9 > x.ema21), d
+
+
+def check(tk, d, r=RULES):
+    """Return (list_name, info) or None, judged on the last bar."""
+    if len(d) < 80:
+        return None
+    d = indicators(d)
+    n = len(d) - 1
+    x = d.iloc[n]
+    if not (r['min_price'] <= x.close <= r['max_price']):
+        return None
+    if not (d.dvol20.iat[n - 1] >= r['min_dollar_vol']):
+        return None
+    if not (x.close > x.sma50 and x.ema9 > x.ema21):
+        return None
+    info = dict(ticker=tk, close=round(float(x.close), 2), adx=round(float(x.adx), 1))
+    # TRIGGERED: a bounce 1-3 bars ago, today closes above its high on 1.5x volume
+    for back in (1, 2, 3):
+        b = n - back
+        if not d.bounce.iat[b]:
+            continue
+        surge_ok = d.surge.iloc[max(0, b - r['surge_window']): b + 1].any()
+        if not surge_ok:
+            continue
+        if x.close > d.high.iat[b] and x.volume >= r['trig_vol_x'] * x.vol20 and r['adx_min'] <= x.adx <= r['adx_max']:
+            hi_idx = int(np.argmax(d.high.iloc[max(0, b - 15): b + 1].values)) + max(0, b - 15)
+            swing_low = float(d.low.iloc[hi_idx: b + 1].min())
+            stop = min(swing_low * 0.995, float(x.close) * (1 - r['min_stop']))
+            risk_ps = float(x.close) - stop
+            info.update(bounce_date=str(d.date.iat[b].date()), bounce_high=round(float(d.high.iat[b]), 2),
+                        stop=round(stop, 2), stop_pct=round(risk_ps / float(x.close) * 100, 1),
+                        target_3R=round(float(x.close) + 3 * risk_ps, 2),
+                        trig_vol_x=round(float(x.volume / x.vol20), 1),
+                        note='Est. from today\'s close: recalc stop from your actual fill (min 12% below entry). Check CVD is positive.')
+            return 'TRIGGERED', info
+    # WAITING: bounce in the last 0-2 bars (could still trigger), with a recent surge
+    for back in (0, 1, 2):
+        b = n - back
+        if d.bounce.iat[b] and d.surge.iloc[max(0, b - r['surge_window']): b + 1].any():
+            info.update(bounce_date=str(d.date.iat[b].date()), trigger_above=round(float(d.high.iat[b]), 2),
+                        need_volume=int(r['trig_vol_x'] * x.vol20),
+                        adx_ok=bool(r['adx_min'] <= x.adx <= r['adx_max']))
+            return 'WAITING', info
+    # FORMING: surge in the last 10 days, uptrend, not yet back at the EMAs
+    if d.surge.iloc[n - r['surge_window']: n + 1].any():
+        sidx = int(np.where(d.surge.iloc[n - r['surge_window']: n + 1].values)[0][-1]) + n - r['surge_window']
+        info.update(surge_date=str(d.date.iat[sidx].date()), surge_gain_pct=round(float(d.ret.iat[sidx]) * 100, 1),
+                    pct_above_ema9=round(float(x.close / x.ema9 - 1) * 100, 1))
+        return 'FORMING', info
+    return None
+
+
+def load_local(folder, tk):
+    p = os.path.join(folder, f'{tk}.csv')
+    if not os.path.exists(p):
+        return None
+    d = pd.read_csv(p)
+    d.columns = [c.lower() for c in d.columns]
+    d['date'] = pd.to_datetime(d['date'], utc=True).dt.tz_localize(None)
+    return d.sort_values('date').reset_index(drop=True)
+
+
+def download(tickers):
+    import yfinance as yf
+    out = {}
+    for i in range(0, len(tickers), 150):
+        ch = tickers[i:i + 150]
+        data = yf.download(ch, period='1y', interval='1d', progress=False, auto_adjust=True, group_by='ticker', threads=True)
+        for t in ch:
+            try:
+                x = data[t].dropna()
+            except Exception:
+                continue
+            if len(x) < 80:
+                continue
+            x = x.reset_index().rename(columns=str.lower)
+            out[t] = x[['date', 'open', 'high', 'low', 'close', 'volume']]
+    return out
+
+
+def telegram(text):
+    tok, chat = os.environ.get('TELEGRAM_TOKEN'), os.environ.get('TELEGRAM_CHAT_ID')
+    if not tok or not chat:
+        return
+    import urllib.request, urllib.parse
+    data = urllib.parse.urlencode({'chat_id': chat, 'text': text[:4000]}).encode()
+    urllib.request.urlopen(f'https://api.telegram.org/bot{tok}/sendMessage', data=data, timeout=30)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--universe', default='universe.csv', help='CSV with a Ticker column (e.g. the iShares IWM holdings)')
+    ap.add_argument('--local', help='folder of CSVs instead of downloading')
+    ap.add_argument('--out', default='.')
+    a = ap.parse_args()
+    u = pd.read_csv(a.universe)
+    tickers = sorted({str(t).replace('.', '-').replace(' ', '-') for t in u['Ticker'] if str(t) not in ('nan', '-')})
+    if a.local:
+        prices = {t: load_local(a.local, t) for t in tickers}
+        prices = {t: d for t, d in prices.items() if d is not None}
+        mkt = load_local(a.local, RULES['market'])
+    else:
+        prices = download(tickers + [RULES['market']])
+        mkt = prices.pop(RULES['market'], None)
+    up, m = market_up(mkt)
+    asof = str(m.date.iat[-1].date())
+    res = {'TRIGGERED': [], 'WAITING': [], 'FORMING': []}
+    for t, d in prices.items():
+        if d['date'].iat[-1] != m.date.iat[-1]:
+            continue  # stale data
+        hit = check(t, d.copy())
+        if hit:
+            res[hit[0]].append(hit[1])
+    if not up:
+        res['TRIGGERED'] = []  # market rule: no new longs
+    res['FORMING'] = sorted(res['FORMING'], key=lambda x: -x['surge_gain_pct'])[:25]
+    out = dict(as_of=asof, market=RULES['market'], market_uptrend=up, scanned=len(prices), **res)
+    json.dump(out, open(os.path.join(a.out, 'results.json'), 'w'), indent=1)
+    lines = [f'Swing screener {asof}', f"QQQ uptrend: {'YES' if up else 'NO - no new longs'}", f'Scanned {len(prices)} stocks', '']
+    lines.append(f"TRIGGERED ({len(res['TRIGGERED'])}) - buy tomorrow's open if CVD is positive:")
+    for x in res['TRIGGERED']:
+        lines.append(f"  {x['ticker']} close {x['close']} | stop ~{x['stop']} (-{x['stop_pct']}%) | 3R {x['target_3R']} | ADX {x['adx']} | vol {x['trig_vol_x']}x")
+    lines.append('')
+    lines.append(f"WAITING ({len(res['WAITING'])}) - need a close above the bounce high on 1.5x volume:")
+    for x in res['WAITING']:
+        lines.append(f"  {x['ticker']} close {x['close']} | trigger > {x['trigger_above']} | vol > {x['need_volume']:,} | ADX {x['adx']}{'' if x['adx_ok'] else ' (outside 30-50)'}")
+    lines.append('')
+    lines.append(f"FORMING ({len(res['FORMING'])}) - recent surge, wait for a pullback to the 9/21 EMA:")
+    for x in res['FORMING']:
+        lines.append(f"  {x['ticker']} close {x['close']} | surge +{x['surge_gain_pct']}% on {x['surge_date']} | {x['pct_above_ema9']}% above 9 EMA")
+    text = '\n'.join(lines)
+    open(os.path.join(a.out, 'results.md'), 'w').write(text)
+    print(text)
+    telegram(text)
+
+
+if __name__ == '__main__':
+    main()

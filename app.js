@@ -1,0 +1,255 @@
+/* yx Screener: reads the JSON files in data/ that the GitHub Actions scans write, and draws each tab. */
+const view = document.getElementById('view');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cache = {};
+async function load(path, optional) {
+  if (cache[path]) return cache[path];
+  const r = await fetch(`data/${path}?v=${Date.now()}`);
+  if (!r.ok) { if (optional) return null; throw new Error(`Couldn't load ${path} (${r.status})`); }
+  return (cache[path] = await r.json());
+}
+const fx = (v, d = 2) => (v == null ? '–' : Number(v).toFixed(d));
+const pct = v => (v == null ? '–' : `<span class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${Number(v).toFixed(1)}%</span>`);
+const big = n => (n == null ? '–' : n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n));
+const day = s => new Date(s + 'T12:00:00Z').toLocaleDateString('en-SG', { day: 'numeric', month: 'short' });
+const ago = iso => {
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`;
+};
+const tkLink = t => `<a class="tk" href="#/swing/chart/${esc(t)}">${esc(t)} ↗</a>`;
+const section = (title, sub, color, body) => `<section class="card" style="overflow:hidden">
+  <div class="sec-head"><span class="dot" style="background:${color}"></span><h2>${title}</h2><span class="muted">${sub}</span></div>${body}</section>`;
+const empty = (title, text) => `<div class="empty"><b>${title}</b><p>${text}</p></div>`;
+
+const SWING_TABS = s => [
+  ['market', 'Market'], ['triggered', `Triggered (${s ? s.TRIGGERED.length : '–'})`], ['waiting', `Waiting (${s ? s.WAITING.length : '–'})`],
+  ['forming', `Forming (${s ? s.FORMING.length : '–'})`], ['sectors', 'Sectors'], ['news', 'News']];
+const DAY_TABS = [['gappers', 'Top gappers'], ['momentum', 'High-of-day momentum'], ['news', 'News & halts']];
+
+function header(mode, tab, s, d) {
+  document.querySelectorAll('.mode a').forEach(a => a.classList.toggle('on', a.dataset.mode === mode));
+  const tabs = mode === 'day' ? DAY_TABS : SWING_TABS(s);
+  document.getElementById('tabs').innerHTML = tabs.map(([k, l]) => `<a href="#/${mode}/${k}" class="${k === tab ? 'on' : ''}">${esc(l)}</a>`).join('');
+  const st = document.getElementById('status');
+  if (mode === 'swing' && s) st.textContent = `Data as of ${day(s.as_of)} US close · ${s.scanned.toLocaleString()} stocks · updated ${ago(s.built)}`;
+  else if (mode === 'day') st.textContent = d ? `Scan at ${new Date(d.built).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })} ET (${d.session}) · ${ago(d.built)}` : 'No day scan yet';
+}
+
+function banner(s) {
+  return s.market_uptrend
+    ? `<section class="banner on"><span class="dot" style="background:var(--green);width:12px;height:12px"></span><div><p><b>Market filter on: QQQ is in an uptrend</b></p><p class="sub">Long swing trades allowed. Max 5 open positions, 3 new trades a week.</p></div></section>`
+    : `<section class="banner off"><span class="dot" style="background:var(--red);width:12px;height:12px"></span><div><p><b>Market filter off: QQQ is not in an uptrend</b></p><p class="sub">No new long swing trades. Triggers are held back until QQQ is back in an uptrend.</p></div></section>`;
+}
+
+/* ---------- swing pages ---------- */
+function market(s) {
+  const cards = s.indexes.map(x => `<div class="card pad idx">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2>${esc(x.name)} (${esc(x.ticker)})</h2><span class="chip ${x.state}">${x.state}</span></div>
+    <p class="big num">${fx(x.close)}</p>
+    <ul><li>Close ${x.close > x.sma50 ? 'above' : 'below'} 50 SMA (${fx(x.sma50)})</li><li>9 EMA ${x.ema9 > x.ema21 ? 'above' : 'below'} 21 EMA (${fx(x.ema9)} vs ${fx(x.ema21)})</li><li>ADX ${fx(x.adx, 1)}: ${x.adx >= 25 ? 'strong trend' : 'weak trend'}</li></ul>
+    <div class="rets"><span>5d ${pct(x.r5)}</span><span>20d ${pct(x.r20)}</span><span>60d ${pct(x.r60)}</span></div>
+    ${x.ticker === s.market ? '<p class="warn" style="font-size:12px;margin-top:8px">Your market filter</p>' : ''}</div>`).join('');
+  const stat = (l, n, c, sub, h) => `<a class="card stat" href="#/swing/${h}"><span class="muted">${l}</span><b style="color:${c}">${n}</b><span class="muted">${sub}</span></a>`;
+  const adxOk = s.WAITING.filter(x => x.adx_ok).length;
+  const lead = s.sectors.filter(x => x.state === 'Uptrend').map(x => x.name);
+  return `<h1>Market</h1>${banner(s)}<div class="grid">${cards}</div>
+  <div class="grid small">${stat('Triggered', s.TRIGGERED.length, 'var(--green)', 'Buy at next open if CVD is positive', 'triggered')}
+  ${stat('Waiting for trigger', s.WAITING.length, 'var(--amber)', `${adxOk} with ADX 30–50`, 'waiting')}
+  ${stat('Forming', s.FORMING.length, 'var(--blue)', 'Surged, not yet back to the EMAs', 'forming')}
+  ${stat('Sectors in uptrend', lead.length, 'var(--text)', esc(lead.slice(0, 3).join(', ') || 'None'), 'sectors')}</div>
+  <section class="card pad" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center"><div style="flex:1 1 380px">
+  <h2>Today's playbook: ${s.market_uptrend ? 'uptrend' : 'no uptrend'}</h2>
+  <p class="muted" style="font-size:14px;margin-top:4px">${s.market_uptrend ? 'Take triggers that pass every rule. Check CVD on the chart before buying at the open.' : 'Mostly cash. Build the leaders list (stocks holding above their 50 SMA while the market falls) so you are ready when QQQ turns up.'}</p></div>
+  <a class="btn" href="#/swing/sectors">See leading sectors</a></section>`;
+}
+
+function triggered(s) {
+  const rows = s.TRIGGERED.map(x => `<tr><th>${tkLink(x.ticker)}</th><td class="hide-sm">${esc(x.name)}</td><td class="r">${fx(x.close)}</td><td class="r down">${fx(x.stop)}</td><td class="r">−${fx(x.stop_pct, 1)}%</td><td class="r up">${fx(x.target_3R)}</td><td class="r">${fx(x.adx, 1)}</td><td class="r">${fx(x.trig_vol_x, 1)}×</td></tr>`).join('');
+  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th class="hide-sm">Name</th><th class="r">Close</th><th class="r">Stop (est.)</th><th class="r">Risk</th><th class="r">3R target</th><th class="r">ADX</th><th class="r">Volume</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    : empty('Nothing triggered today', s.market_uptrend ? 'No stock closed above its bounce high on 1.5× volume.' : `The market filter is off. <a href="#/swing/waiting">See the ${s.WAITING.length} stocks waiting for a trigger</a>.`);
+  return `<h1>Triggered</h1>${banner(s)}${section('Triggered today', 'Every rule passed: buy at the next open if CVD is positive', 'var(--green)', body)}`;
+}
+
+function waiting(s) {
+  const rows = s.WAITING.map(x => `<tr><th>${tkLink(x.ticker)}</th><td class="hide-sm">${esc(x.name)}</td><td class="r">${fx(x.close)}</td><td class="r">${fx(x.trigger_above)}</td><td class="r">+${fx((x.trigger_above / x.close - 1) * 100, 1)}%</td><td class="r">${big(x.need_volume)}</td><td class="r ${x.adx_ok ? 'up' : ''}" style="${x.adx_ok ? '' : 'color:var(--dim)'}">${fx(x.adx, 1)} ${x.adx_ok ? '✓' : '✕'}</td><td>${day(x.bounce_date)}</td></tr>`).join('');
+  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th class="hide-sm">Name</th><th class="r">Close</th><th class="r">Trigger above</th><th class="r">Distance</th><th class="r">Volume needed</th><th class="r">ADX 30–50</th><th>Bounce</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    : empty('No bounce candles right now', 'Stocks move here from Forming when they bounce off the 9 or 21 EMA.');
+  return `<h1>Waiting for trigger</h1>${section(`${s.WAITING.length} stocks`, 'Needs a close above the bounce high on 1.5× volume within 3 days. Tap a ticker for its chart.', 'var(--amber)', body)}`;
+}
+
+function forming(s) {
+  const rows = s.FORMING.map(x => `<tr><th>${tkLink(x.ticker)}</th><td class="hide-sm">${esc(x.name)}</td><td class="r">${fx(x.close)}</td><td>${day(x.surge_date)}</td><td class="r up">+${fx(x.surge_gain_pct, 1)}%</td><td class="r">${fx(x.pct_above_ema9, 1)}%</td><td class="r">${fx(x.adx, 1)}</td></tr>`).join('');
+  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th class="hide-sm">Name</th><th class="r">Close</th><th>Surge day</th><th class="r">Surge gain</th><th class="r">Above 9 EMA</th><th class="r">ADX</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    : empty('No recent surges', 'Stocks appear here the day they surge on 3× volume and +10–25%.');
+  return `<h1>Forming</h1>${section(`${s.FORMING.length} stocks`, 'Surged in the last 10 days: wait for a pullback to the 9 or 21 EMA. Tap a ticker for its chart.', 'var(--blue)', body)}`;
+}
+
+function sectors(s) {
+  const max = Math.max(5, ...s.sectors.map(x => Math.abs(x.r20 || 0)));
+  const rows = s.sectors.map((x, i) => {
+    const w = Math.min(100, Math.abs(x.r20 || 0) / max * 100), c = (x.r20 || 0) >= 0 ? 'var(--green)' : 'var(--red)';
+    return `<tr><td class="muted">${i + 1}</td><th>${esc(x.name)}${i < 3 ? ' <span class="up" style="font-size:11px">TOP 3</span>' : ''}</th><td class="muted hide-sm">${x.ticker}</td><td class="r">${pct(x.r5)}</td>
+    <td class="r">${pct(x.r20)}<span class="bar" style="justify-content:${(x.r20 || 0) >= 0 ? 'flex-start' : 'flex-end'}"><span style="width:${w}%;background:${c}"></span></span></td><td class="r">${pct(x.r60)}</td><td><span class="chip ${x.state}">${x.state}</span></td></tr>`;
+  }).join('');
+  const up = s.sectors.filter(x => x.state === 'Uptrend').map(x => x.name);
+  return `<h1>Leading sectors</h1>${section('Ranked by 20-day return', up.length ? `${up.length} in uptrends: ${esc(up.join(', '))}` : 'None in an uptrend', 'var(--green)',
+    `<div class="tw"><table><thead><tr><th>#</th><th>Sector</th><th class="hide-sm">ETF</th><th class="r">5 days</th><th class="r">20 days</th><th class="r">60 days</th><th>Trend</th></tr></thead><tbody>${rows}</tbody></table></div>`)}
+  <p class="muted">Context only: in your Russell 2000 backtest, trading only the top 3 sectors didn't improve results.</p>`;
+}
+
+function newsList(items, link) {
+  if (!items.length) return empty('No news in the last few days', 'News for stocks on your lists appears here after each scan.');
+  return `<ul class="news">${items.map(n => `<li data-tag="${esc(n.tag)}">
+    ${link ? `<a class="tkbox" href="#/swing/chart/${esc(n.ticker)}">${esc(n.ticker)}</a>` : `<span class="tkbox">${esc(n.ticker)}</span>`}
+    <div class="body"><p class="title">${esc(n.title)}</p>
+    <p class="muted">${esc(n.source)} · ${ago(n.time)} · ${esc(n.tag)}</p>
+    ${n.summary ? `<p class="sum">${esc(n.summary)}</p>` : ''}
+    ${n.why ? `<p class="sum"><b style="color:var(--text)">Why it matters:</b> ${esc(n.why)}</p>` : ''}
+    <a class="read" href="${esc(n.url)}" target="_blank" rel="noopener">Read full article ↗</a></div></li>`).join('')}</ul>`;
+}
+
+function newsPage(news) {
+  if (!news) return `<h1>News</h1>${section('News', '', 'var(--blue)', empty('No news yet', 'News is fetched in the daily scan on GitHub.'))}`;
+  const tags = ['All', ...new Set(news.items.map(n => n.tag))];
+  setTimeout(() => document.querySelectorAll('.filters .pill').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.filters .pill').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.news li').forEach(li => li.style.display = b.dataset.t === 'All' || li.dataset.tag === b.dataset.t ? '' : 'none');
+  }));
+  return `<h1>News</h1><section class="card" style="overflow:hidden"><div class="filters">${tags.map((t, i) => `<button class="pill ${i ? '' : 'on'}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>${newsList(news.items, true)}</section>
+  <p class="muted">Summaries come with each article from Yahoo Finance${news.items.some(n => n.why) ? '; “Why it matters” is written by Claude' : ''}.</p>`;
+}
+
+/* ---------- chart page ---------- */
+let chart;
+function ema(vals, span) { const k = 2 / (span + 1); let e; return vals.map(v => (e = e == null ? v : v * k + e * (1 - k))); }
+function weekly(c) {
+  const out = [];
+  for (const b of c) {
+    const d = new Date(b.time + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    const wk = d.toISOString().slice(0, 10), last = out[out.length - 1];
+    if (last && last.time === wk) { last.high = Math.max(last.high, b.high); last.low = Math.min(last.low, b.low); last.close = b.close; last.volume += b.volume; }
+    else out.push({ ...b, time: wk });
+  }
+  return out;
+}
+function drawChart(c, tf) {
+  const box = document.getElementById('chart');
+  if (chart) { chart.remove(); chart = null; }
+  if (!window.LightweightCharts) { box.innerHTML = '<p class="muted">Chart library did not load. Check your connection.</p>'; return; }
+  chart = LightweightCharts.createChart(box, {
+    autoSize: true, layout: { background: { color: '#161B22' }, textColor: '#8B949E', fontFamily: 'Inter, sans-serif' },
+    grid: { vertLines: { visible: false }, horzLines: { color: '#20262F' } }, rightPriceScale: { borderColor: '#262C36' },
+    timeScale: { borderColor: '#262C36' }, crosshair: { mode: 0 } });
+  const candles = tf === 'W' ? weekly(c.candles) : c.candles;
+  const cs = chart.addCandlestickSeries({ upColor: '#3FB950', downColor: '#F85149', borderVisible: false, wickUpColor: '#3FB950', wickDownColor: '#F85149' });
+  cs.setData(candles.map(({ volume, ...b }) => b));
+  const vs = chart.addHistogramSeries({ priceScaleId: '', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false });
+  vs.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+  vs.setData(candles.map(b => ({ time: b.time, value: b.volume, color: b.close >= b.open ? 'rgba(63,185,80,.45)' : 'rgba(248,81,73,.45)' })));
+  cs.priceScale().applyOptions({ scaleMargins: { top: 0.08, bottom: 0.25 } });
+  const line = (data, color) => chart.addLineSeries({ color, lineWidth: 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false }).setData(data);
+  if (tf === 'W') {
+    const closes = candles.map(b => b.close);
+    line(ema(closes, 9).map((v, i) => ({ time: candles[i].time, value: v })), '#58A6FF');
+    line(ema(closes, 21).map((v, i) => ({ time: candles[i].time, value: v })), '#D29922');
+  } else {
+    line(c.lines.sma50, '#8B949E'); line(c.lines.ema21, '#D29922'); line(c.lines.ema9, '#58A6FF');
+    cs.setMarkers(c.markers.slice().sort((a, b) => a.time.localeCompare(b.time)).map(m => m.kind === 'surge'
+      ? { time: m.time, position: 'belowBar', color: '#3FB950', shape: 'arrowUp', text: 'Surge' }
+      : { time: m.time, position: 'belowBar', color: '#D29922', shape: 'arrowUp', text: 'Bounce' }));
+  }
+  if (c.levels) {
+    cs.createPriceLine({ price: c.levels.entry, color: '#3FB950', lineStyle: 2, lineWidth: 1, title: 'Trigger' });
+    cs.createPriceLine({ price: c.levels.stop, color: '#F85149', lineStyle: 2, lineWidth: 1, title: 'Stop' });
+  }
+  chart.timeScale().setVisibleLogicalRange({ from: candles.length - (tf === 'W' ? 30 : 70), to: candles.length + 2 });
+}
+
+async function chartPage(s, tk) {
+  const c = await load(`charts/${tk}.json`, true);
+  if (!c) return `<h1>${esc(tk)}</h1>${empty('Not on today\'s lists', 'Charts are kept for stocks in Triggered, Waiting or Forming.')}`;
+  const list = s[c.kind.toUpperCase()].map(x => x.ticker), i = list.indexOf(tk);
+  const back = { triggered: 'Triggered', waiting: 'Waiting', forming: 'Forming' }[c.kind];
+  const prv = list[(i - 1 + list.length) % list.length], nxt = list[(i + 1) % list.length];
+  const L = c.levels, mk = (l, v, col) => `<div><span class="muted">${l}</span><b class="num" style="color:${col || 'var(--text)'}">${v}</b></div>`;
+  const plan = L ? `<section class="card pad"><h2 style="margin-bottom:12px">Trade plan if it triggers</h2><div class="plan">
+      ${mk('Entry (est.)', fx(L.entry))}${mk(`Stop (−${fx((1 - L.stop / L.entry) * 100, 1)}%)`, fx(L.stop), 'var(--red)')}
+      ${mk('Sell half at 3R', fx(L.target), 'var(--green)')}${mk('Risk per share', fx(L.entry - L.stop))}</div>
+      <p class="muted" style="margin-top:12px">Shares = 2% of your account ÷ risk per share. Recalculate the stop from your actual fill. Sell the rest on a close below the 21 EMA or after 30 days.</p></section>`
+    : `<section class="card pad"><h2 style="margin-bottom:12px">What to wait for</h2><div class="plan">${mk('9 EMA', fx(c.ema_now.ema9), 'var(--blue)')}${mk('21 EMA', fx(c.ema_now.ema21), 'var(--amber)')}</div>
+      <p class="muted" style="margin-top:12px">A low within 1% of either line with a close above it is a bounce candle. The stock then moves to Waiting.</p></section>`;
+  const surges = c.markers.filter(m => m.kind === 'surge').map(m => day(m.time)).join(', ');
+  setTimeout(() => {
+    drawChart(c, 'D');
+    document.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => {
+      document.querySelectorAll('[data-tf]').forEach(x => x.classList.toggle('on', x === b)); drawChart(c, b.dataset.tf);
+    });
+  });
+  return `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px"><a href="#/swing/${c.kind}" style="text-decoration:none;font-size:14px">← ${back}</a><h1>${esc(tk)}</h1><span class="muted" style="font-size:14px">${esc(c.name)} · ${fx(c.close)}</span></div>
+    ${list.length > 1 ? `<div style="display:flex;gap:8px"><a class="btn" href="#/swing/chart/${esc(prv)}">← ${esc(prv)}</a><a class="btn" href="#/swing/chart/${esc(nxt)}">${esc(nxt)} →</a></div>` : ''}</div>
+  <div class="chips">${list.map(t => `<a href="#/swing/chart/${esc(t)}" class="${t === tk ? 'on' : ''}">${esc(t)}</a>`).join('')}</div>
+  <div class="split"><section class="card pad main" style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill on" data-tf="D">Daily</button><button class="pill" data-tf="W">Weekly</button>
+    <a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tk)}" target="_blank" rel="noopener" style="margin-left:auto;font-size:13px">Open in TradingView ↗</a></div>
+    <div class="chart-box" id="chart"></div>
+    <div class="legend"><span><span style="color:#58A6FF">━</span> 9 EMA</span><span><span style="color:#D29922">━</span> 21 EMA</span><span><span style="color:#8B949E">━</span> 50 SMA (daily)</span>
+    <span><span class="up">▲</span> Surge${surges ? ' ' + surges : ''}</span>${L ? `<span><span class="warn">▲</span> Bounce</span><span><span class="up">┅</span> Trigger ${fx(L.entry)}</span><span><span class="down">┅</span> Stop ${fx(L.stop)}</span>` : ''}</div>
+    <p class="muted">Pinch or scroll to zoom, drag to move. Charts by <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</p></section>
+  <aside class="side"><section class="card pad"><h2 style="margin-bottom:12px">Rule check</h2><ul class="checks">
+    ${c.checks.map(([a, b, k]) => `<li><span>${esc(a)}</span><span class="${k}">${k === 'ok' ? '✓' : k === 'no' ? '✕' : k === 'wait' ? '…' : ''} ${esc(b)}</span></li>`).join('')}</ul></section>${plan}</aside></div>`;
+}
+
+/* ---------- day trading pages ---------- */
+const PILLARS = d => `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="muted">5 pillars:</span>
+  ${[`Price $${d.rules.min_price}–$${d.rules.max_price}`, `Up ${d.rules.min_change}%+`, `Relative volume ${d.rules.min_rvol}×+`, 'News today', `Float under ${d.rules.max_float / 1e6}M`].map(p => `<span class="pill" style="cursor:default">${p}</span>`).join('')}</div>`;
+function dayTable(rows, mode) {
+  if (!rows.length) return empty('Nothing matches yet', 'Gappers appear here once a stock is up 10%+ between $2 and $20.');
+  return `<div class="tw"><table><thead><tr><th>Symbol</th><th class="r">Price</th><th class="r">Change</th><th class="r">${mode === 'gap' ? 'Gap' : '% of high'}</th><th class="r">Volume</th><th class="r">Rel. vol</th><th class="r">Float</th><th>News</th><th class="r">Pillars</th></tr></thead><tbody>
+  ${rows.map(r => `<tr><th>${esc(r.ticker)}${r.name ? `<div class="muted hide-sm" style="font-weight:400;font-size:12px">${esc(r.name)}</div>` : ''}</th><td class="r">${fx(r.price)}</td><td class="r up">+${fx(r.change, 1)}%</td>
+    <td class="r">${mode === 'gap' ? pct(r.gap) : fx(r.pct_of_high, 1) + '%'}</td><td class="r">${big(r.volume)}</td>
+    <td class="r ${r.pillars.rvol ? 'up' : ''}">${r.rvol == null ? '–' : fx(r.rvol, 1) + '×'}</td><td class="r ${r.pillars.float ? 'up' : ''}">${big(r.float)}</td>
+    <td>${r.news ? '<a href="#/day/news" class="up" style="text-decoration:none">✓ News</a>' : '<span class="muted">–</span>'}</td>
+    <td class="r"><b class="${r.score === 5 ? 'up' : r.score >= 4 ? 'warn' : ''}">${r.score} / 5</b></td></tr>`).join('')}</tbody></table></div>`;
+}
+const DAY_NONE = `<h1>Day trading</h1>${section('No scan yet', '', 'var(--amber)', empty('The day scan hasn\'t run yet', 'It runs on GitHub before the US open on weekdays. You can also run it by hand from the Actions tab.'))}`;
+function gappers(d) {
+  if (!d) return DAY_NONE;
+  return `<h1>Top gappers</h1>${PILLARS(d)}${section('Biggest % gainers', 'Sorted by change. Green = pillar met.', 'var(--green)', dayTable(d.gappers, 'gap'))}
+  <p class="muted">Relative volume compares today's volume with the same time of day over the last 4 days. Data from Yahoo Finance can be delayed up to 15 minutes, so use your broker's live scanner to enter.</p>`;
+}
+function momentum(d) {
+  if (!d) return DAY_NONE;
+  return `<h1>High-of-day momentum</h1>${PILLARS(d)}${section('Gainers at or near the day\'s high', 'Within 3% of today\'s high, including pre-market', 'var(--amber)', dayTable(d.momentum, 'hod'))}`;
+}
+function dayNews(d) {
+  if (!d) return DAY_NONE;
+  const halts = d.halts.length ? `<div class="tw"><table><thead><tr><th>Time</th><th>Symbol</th><th>Reason</th><th>Resumes</th></tr></thead><tbody>
+    ${d.halts.map(h => `<tr><td>${esc(h.time)}</td><th>${esc(h.ticker)}</th><td>${esc(h.reason)}</td><td>${esc(h.resume) || '–'}</td></tr>`).join('')}</tbody></table></div>`
+    : empty('No halts today', 'Codes: LUDP = volatility pause, T1 = news pending, H10 = SEC halt.');
+  return `<h1>News &amp; halts</h1><div class="split"><div class="main">${section('News on today\'s gappers', '', 'var(--green)', newsList(d.news, false))}</div>
+  <div class="side">${section('Trading halts', 'From Nasdaq', 'var(--red)', halts)}</div></div>`;
+}
+
+/* ---------- router ---------- */
+async function route() {
+  const [, mode = 'swing', tab = mode === 'day' ? 'gappers' : 'market', arg] = (location.hash || '#/swing/market').split('/');
+  try {
+    if (mode === 'day') {
+      const d = await load('day.json', true);
+      header('day', tab, null, d);
+      view.innerHTML = tab === 'momentum' ? momentum(d) : tab === 'news' ? dayNews(d) : gappers(d);
+    } else {
+      const s = await load('swing.json');
+      header('swing', tab === 'chart' ? (s.WAITING.some(x => x.ticker === arg) ? 'waiting' : s.FORMING.some(x => x.ticker === arg) ? 'forming' : 'triggered') : tab, s);
+      view.innerHTML = { market, triggered, waiting, forming, sectors }[tab]?.(s)
+        ?? (tab === 'news' ? newsPage(await load('news.json', true)) : tab === 'chart' ? await chartPage(s, decodeURIComponent(arg || '')) : market(s));
+    }
+  } catch (e) {
+    view.innerHTML = `<h1>Something went wrong</h1><p class="muted">${esc(e.message)}</p>`;
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { for (const k in cache) delete cache[k]; route(); } });
+route();

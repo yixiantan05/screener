@@ -1,0 +1,41 @@
+name: Day trading pre-market scan
+# Mon–Fri at 12:00, 13:00, 13:45 and 14:20 UTC.
+# US winter: 7:00, 8:00, 8:45, 9:20am New York = 8:00, 9:00, 9:45, 10:20pm Singapore.
+# US summer (Mar–Nov) the same runs land one hour later in New York time.
+# GitHub can start scheduled runs 5–20 minutes late. Run it by hand any time from the Actions tab.
+on:
+  schedule:
+    - cron: '0 12 * * 1-5'
+    - cron: '0 13 * * 1-5'
+    - cron: '45 13 * * 1-5'
+    - cron: '20 14 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run day scan
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/build_day.py
+      - name: Save results
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add -A docs/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Day scan $(date -u +%F\ %H:%M)"
+          git pull --rebase
+          git push
