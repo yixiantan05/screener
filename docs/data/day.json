@@ -1,0 +1,259 @@
+{
+ "built": "2026-12-18T11:08-05:00",
+ "session": "market open",
+ "rules": {
+  "min_price": 2.0,
+  "max_price": 20.0,
+  "min_change": 10.0,
+  "min_rvol": 5.0,
+  "max_float": 20000000.0
+ },
+ "gappers": [
+  {
+   "ticker": "MOVE",
+   "price": 3.85,
+   "change": 14.6,
+   "gap": 0.6,
+   "volume": 175253,
+   "rvol": 1.3,
+   "high": 3.89,
+   "pct_of_high": 99.0,
+   "last_bar": "11:05",
+   "float": 25718470,
+   "name": "Corvex, Inc.",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "PRLD",
+   "price": 4.68,
+   "change": 12.0,
+   "gap": -0.7,
+   "volume": 537691,
+   "rvol": 7.5,
+   "high": 5.28,
+   "pct_of_high": 88.6,
+   "last_bar": "11:05",
+   "float": 22331463,
+   "name": "Prelude Therapeutics Incorporat",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "JACK",
+   "price": 13.09,
+   "change": 11.7,
+   "gap": -0.4,
+   "volume": 111757,
+   "rvol": 1.0,
+   "high": 13.16,
+   "pct_of_high": 99.5,
+   "last_bar": "11:05",
+   "float": 12543269,
+   "name": "Jack In The Box Inc.",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": true
+   },
+   "score": 3
+  },
+  {
+   "ticker": "DUOT",
+   "price": 2.93,
+   "change": 11.4,
+   "gap": 5.7,
+   "volume": 1048683,
+   "rvol": 2.3,
+   "high": 2.98,
+   "pct_of_high": 98.3,
+   "last_bar": "11:05",
+   "float": 29953335,
+   "name": "Duos Technologies Group, Inc.",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "PAMT",
+   "price": 8.93,
+   "change": 10.4,
+   "gap": -1.2,
+   "volume": 1535,
+   "rvol": 0.3,
+   "high": 8.93,
+   "pct_of_high": 100.0,
+   "last_bar": "11:05",
+   "float": 4759690,
+   "name": "PAMT CORP",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": true
+   },
+   "score": 3
+  },
+  {
+   "ticker": "RGTI",
+   "price": 12.41,
+   "change": 10.4,
+   "gap": -2.0,
+   "volume": 11696370,
+   "rvol": 1.8,
+   "high": 12.75,
+   "pct_of_high": 97.4,
+   "last_bar": "11:05",
+   "float": 337007124,
+   "name": "Rigetti Computing, Inc.",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  }
+ ],
+ "momentum": [
+  {
+   "ticker": "PAMT",
+   "price": 8.93,
+   "change": 10.4,
+   "gap": -1.2,
+   "volume": 1535,
+   "rvol": 0.3,
+   "high": 8.93,
+   "pct_of_high": 100.0,
+   "last_bar": "11:05",
+   "float": 4759690,
+   "name": "PAMT CORP",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": true
+   },
+   "score": 3
+  },
+  {
+   "ticker": "JACK",
+   "price": 13.09,
+   "change": 11.7,
+   "gap": -0.4,
+   "volume": 111757,
+   "rvol": 1.0,
+   "high": 13.16,
+   "pct_of_high": 99.5,
+   "last_bar": "11:05",
+   "float": 12543269,
+   "name": "Jack In The Box Inc.",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": true
+   },
+   "score": 3
+  },
+  {
+   "ticker": "MOVE",
+   "price": 3.85,
+   "change": 14.6,
+   "gap": 0.6,
+   "volume": 175253,
+   "rvol": 1.3,
+   "high": 3.89,
+   "pct_of_high": 99.0,
+   "last_bar": "11:05",
+   "float": 25718470,
+   "name": "Corvex, Inc.",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "DUOT",
+   "price": 2.93,
+   "change": 11.4,
+   "gap": 5.7,
+   "volume": 1048683,
+   "rvol": 2.3,
+   "high": 2.98,
+   "pct_of_high": 98.3,
+   "last_bar": "11:05",
+   "float": 29953335,
+   "name": "Duos Technologies Group, Inc.",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "RGTI",
+   "price": 12.41,
+   "change": 10.4,
+   "gap": -2.0,
+   "volume": 11696370,
+   "rvol": 1.8,
+   "high": 12.75,
+   "pct_of_high": 97.4,
+   "last_bar": "11:05",
+   "float": 337007124,
+   "name": "Rigetti Computing, Inc.",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  }
+ ],
+ "news": [],
+ "halts": []
+}

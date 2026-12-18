@@ -1,1 +1,61 @@
-# screener
+# yx Screener
+
+A swing and day-trading screener website that updates itself on GitHub for free.
+
+- **Swing screener**: scans the Russell 2000 after every US close (6:15am Singapore, Tue–Sat). Tabs: Market, Triggered, Waiting, Forming, Sectors, News, plus a candlestick chart for each listed stock.
+- **Day trading screener**: a pre-market scan of all US stocks (8pm–10:20pm Singapore in US winter, Mon–Fri). Tabs: Top gappers, High-of-day momentum, News & halts. The scan uses Ross Cameron's 5 pillars.
+
+## Set it up (about 15 minutes)
+
+1. **Make a GitHub account** at github.com if you don't have one.
+2. **Create a repository**: click **+** → **New repository**. Name it `screener`, choose **Public**, and click **Create repository**.
+3. **Upload the files**:
+   - Unzip this package on your computer.
+   - In the new repository, click **uploading an existing file**.
+   - Drag in everything inside the unzipped folder, including the hidden `.github` folder. On a Mac, press Cmd+Shift+. in Finder to show it.
+   - Click **Commit changes**.
+   - Check that `.github/workflows/swing.yml` is listed in the repository. If the web uploader skipped the folder, create the two workflow files by hand with **Add file → Create new file**. Paste in their contents, using the same paths.
+4. **Turn on the website**:
+   - Go to **Settings → Pages**.
+   - Under *Build and deployment*, set Source to **Deploy from a branch**, Branch to **main**, and folder to **/docs**.
+   - Click **Save**.
+   - After about a minute your site is live at `https://YOUR-USERNAME.github.io/screener/`.
+5. **Run the first scans**:
+   - Go to **Actions**. If GitHub asks, click **I understand… enable them**.
+   - Click **Swing scan → Run workflow**.
+   - Then click **Day trading pre-market scan → Run workflow**.
+   - Each takes 5–15 minutes. When they turn green, refresh your site.
+6. **Optional secrets**: go to **Settings → Secrets and variables → Actions → New repository secret**.
+   - `ANTHROPIC_API_KEY`: adds a one-line "Why it matters" to each news item. You can get a key at console.anthropic.com. It costs well under US$1 a month at this volume.
+   - `TELEGRAM_TOKEN` and `TELEGRAM_CHAT_ID`: sends you a morning message with the lists and a link to the site.
+
+## On your phone
+
+Open your site link in Safari (iPhone) or Chrome (Android). Then:
+- **iPhone**: tap **Share → Add to Home Screen**.
+- **Android**: tap **⋮ → Add to Home screen**.
+
+It opens full screen like an app. Data refreshes every time you open it.
+
+## Good to know
+
+- **Data comes from Yahoo Finance.** It's free but unofficial, so a scan can occasionally fail. If a run fails, just run it again from the Actions tab.
+- **The day scan is pre-market only, not a live scanner.** It also can't play sounds the instant a stock breaks out. Yahoo's float figures are approximate. Use it to build your watchlist before the open, and use your broker's live scanner to enter.
+- **GitHub can start scheduled runs 5–20 minutes late.**
+- **GitHub pauses schedules after 60 days with no activity in the repository.** If the site stops updating, go to **Actions** and re-enable the workflows.
+- **Changing the rules:**
+  - Swing rules are in `scripts/screener.py` (`RULES`).
+  - Day pillars are in `scripts/build_day.py` (`P`).
+  - The stock universe is `universe.csv` (iShares Russell 2000 holdings). Replace it with a fresh download any time.
+- **Test on your own computer**: run `pip install -r requirements.txt`, then `python scripts/build_swing.py`, then `python -m http.server -d docs` and open http://localhost:8000.
+
+## Files
+
+| Path | What it does |
+| --- | --- |
+| `scripts/screener.py` | Your swing rules: Triggered / Waiting / Forming |
+| `scripts/build_swing.py` | Runs the rules, index and sector trends, charts, news → `docs/data/` |
+| `scripts/build_day.py` | Pre-market gapper scan → `docs/data/day.json` |
+| `scripts/summarise.py` | Optional Claude "Why it matters" lines |
+| `docs/` | The website (GitHub Pages serves this folder) |
+| `.github/workflows/` | The schedules |
