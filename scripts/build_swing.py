@@ -15,8 +15,12 @@ import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import screener as s
 from summarise import why_it_matters
+from universe import load_universe, industries
 
 INDEXES = {'QQQ': 'Nasdaq 100', 'SPY': 'S&P 500', 'IWM': 'Russell 2000'}
+GICS_TO_ETF = {'Information Technology': 'XLK', 'Health Care': 'XLV', 'Financials': 'XLF', 'Industrials': 'XLI',
+               'Consumer Discretionary': 'XLY', 'Energy': 'XLE', 'Materials': 'XLB', 'Real Estate': 'XLRE',
+               'Communication': 'XLC', 'Consumer Staples': 'XLP', 'Utilities': 'XLU'}
 SECTORS = {'XLK': 'Technology', 'XLV': 'Health Care', 'XLF': 'Financials', 'XLI': 'Industrials',
            'XLY': 'Consumer Discretionary', 'XLE': 'Energy', 'XLB': 'Materials', 'XLRE': 'Real Estate',
            'XLC': 'Communication', 'XLP': 'Consumer Staples', 'XLU': 'Utilities'}
@@ -84,6 +88,45 @@ def chart_json(tk, d, info, kind, name, market_up):
     return out
 
 
+def stock_stats(d):
+    c = d.close
+    if len(c) < 61:
+        return None
+    e9, e21, s50 = c.ewm(span=9, adjust=False).mean(), c.ewm(span=21, adjust=False).mean(), c.rolling(50).mean()
+    x = c.iat[-1]
+    return dict(close=float(x), r5=(x / c.iat[-6] - 1) * 100, r20=(x / c.iat[-21] - 1) * 100, r60=(x / c.iat[-61] - 1) * 100,
+                up=bool(x > s50.iat[-1] and e9.iat[-1] > e21.iat[-1]))
+
+
+def sub_sectors(prices, sectors, names, lists, min_stocks=4):
+    """Per GICS sector: industries of the scanned stocks, with median returns, breadth and leaders."""
+    try:
+        ind = industries()
+    except Exception as e:
+        print('industry list failed:', e)
+        return {}
+    rows = []
+    for t, d in prices.items():
+        st = stock_stats(d)
+        if st and sectors.get(t) in GICS_TO_ETF:
+            rows.append(dict(ticker=t, sector=sectors[t], industry=ind.get(t, 'Other'), **st))
+    df = pd.DataFrame(rows)
+    out = {}
+    for sec, g in df.groupby('sector'):
+        small = g.industry.map(g.industry.value_counts()) < min_stocks
+        g = g.assign(industry=g.industry.where(~small, 'Other'))
+        subs = []
+        for name, h in g.groupby('industry'):
+            lead = h.sort_values('r20', ascending=False).head(3)
+            subs.append(dict(name=name, n=len(h), r5=r2(h.r5.median()), r20=r2(h.r20.median()), r60=r2(h.r60.median()),
+                             breadth=round(h.up.mean() * 100), state='Uptrend' if h.up.mean() >= 0.6 else 'Downtrend' if h.up.mean() <= 0.3 else 'Mixed',
+                             leaders=[dict(ticker=r.ticker, name=names.get(r.ticker, ''), r20=r2(r.r20)) for r in lead.itertuples()],
+                             on_lists=[dict(ticker=t, list=lists[t]) for t in h.ticker if t in lists]))
+        subs.sort(key=lambda r: (r['name'] == 'Other', -(r['r20'] or 0)))
+        out[GICS_TO_ETF[sec]] = dict(stocks=len(g), breadth=round(g.up.mean() * 100), r20=r2(g.r20.median()), subs=subs)
+    return out
+
+
 def clean(text):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', text or '')).strip()
 
@@ -130,15 +173,16 @@ def fetch_news(tags, max_per=3, days=7):
 def main():
     ap = argparse.ArgumentParser()
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    ap.add_argument('--universe', default=os.path.join(root, 'universe.csv'))
+    ap.add_argument('--scope', default='r2k', choices=['r2k', 'us'],
+                    help='r2k = the Russell 2000 list in universe.csv (default; backtested). us = all US stocks $1.5–25 '
+                         '(tested worse: stocks outside the Russell 2000 averaged −0.09R a trade with these rules)')
     ap.add_argument('--local', help='folder of CSVs instead of downloading (no news)')
     ap.add_argument('--out', default=os.path.join(root, 'docs', 'data'))
     a = ap.parse_args()
-    u = pd.read_csv(a.universe)
-    u['Ticker'] = u['Ticker'].astype(str).str.replace('.', '-', regex=False).str.replace(' ', '-', regex=False)
+    u = load_universe(root, 'r2k' if a.local else a.scope)
     u = u[~u.Ticker.isin(['nan', '-'])]
-    names = dict(zip(u.Ticker, u.get('Name', u.Ticker).astype(str).str.title()))
-    sectors = dict(zip(u.Ticker, u.get('Sector', pd.Series([''] * len(u))).astype(str)))
+    names = dict(zip(u.Ticker, u.Name.astype(str)))
+    sectors = dict(zip(u.Ticker, u.Sector.fillna('').astype(str)))
     tickers = sorted(set(u.Ticker))
     extra = list(INDEXES) + list(SECTORS)
     if a.local:
@@ -173,8 +217,10 @@ def main():
             cj = chart_json(info['ticker'], data[info['ticker']], info, kind, info['name'], up)
             json.dump(cj, open(os.path.join(a.out, 'charts', info['ticker'] + '.json'), 'w'), separators=(',', ':'))
 
+    lists = {x['ticker']: k.title() for k in res for x in res[k]}
+    subs = sub_sectors(prices, sectors, names, lists)
     idx = [dict(ticker=t, name=n, **trend(mkt[t])) for t, n in INDEXES.items() if t in mkt]
-    sec = sorted([dict(ticker=t, name=n, **trend(mkt[t])) for t, n in SECTORS.items() if t in mkt], key=lambda r: -(r['r20'] or 0))
+    sec = sorted([dict(ticker=t, name=n, **trend(mkt[t]), small_caps=subs.get(t)) for t, n in SECTORS.items() if t in mkt], key=lambda r: -(r['r20'] or 0))
     out = dict(as_of=str(last.date()), built=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),
                market=s.RULES['market'], market_uptrend=up, scanned=len(prices), indexes=idx, sectors=sec, **res)
     json.dump(out, open(os.path.join(a.out, 'swing.json'), 'w'), indent=1)

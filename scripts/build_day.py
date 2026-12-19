@@ -33,6 +33,12 @@ def us_symbols(root):
     except Exception as e:
         print('symbol list failed, using universe.csv:', e)
     if len(out) < 1000:
+        try:
+            from universe import us_stocks
+            out = set(us_stocks(min_price=1, max_price=25, min_dollar_vol=0).Ticker)
+        except Exception as e:
+            print('GitHub symbol list failed too:', e)
+    if len(out) < 1000:
         out = set(pd.read_csv(os.path.join(root, 'universe.csv'))['Ticker'].astype(str))
     return sorted(out)
 

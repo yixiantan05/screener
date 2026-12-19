@@ -2,7 +2,7 @@
 
 A swing and day-trading screener website that updates itself on GitHub for free.
 
-- **Swing screener**: scans the Russell 2000 after every US close (6:15am Singapore, Tue–Sat). Tabs: Market, Triggered, Waiting, Forming, Sectors, News, plus a candlestick chart for each listed stock.
+- **Swing screener**: scans the Russell 2000 (`universe.csv`) after every US close (6:15am Singapore, Tue–Sat). Tabs: Market, Triggered, Waiting, Forming, Sectors, News, plus a candlestick chart for each listed stock.
 - **Day trading screener**: a pre-market scan of all US stocks (8pm–10:20pm Singapore in US winter, Mon–Fri). Tabs: Top gappers, High-of-day momentum, News & halts. The scan uses Ross Cameron's 5 pillars.
 
 ## Set it up (about 15 minutes)
@@ -43,6 +43,7 @@ It opens full screen like an app. Data refreshes every time you open it.
 - **The day scan is pre-market only, not a live scanner.** It also can't play sounds the instant a stock breaks out. Yahoo's float figures are approximate. Use it to build your watchlist before the open, and use your broker's live scanner to enter.
 - **GitHub can start scheduled runs 5–20 minutes late.**
 - **GitHub pauses schedules after 60 days with no activity in the repository.** If the site stops updating, go to **Actions** and re-enable the workflows.
+- **Universe:** the swing scan uses the Russell 2000 list in `universe.csv`. In a 2023–2026 backtest, the same rules made +0.19R a trade on Russell 2000 stocks but −0.09R on other US stocks, so the wider scan is off by default. To try it, change `python scripts/build_swing.py` to `python scripts/build_swing.py --scope us` in `.github/workflows/swing.yml`. Refresh `universe.csv` from the iShares IWM holdings page after each Russell reconstitution.
 - **Changing the rules:**
   - Swing rules are in `scripts/screener.py` (`RULES`).
   - Day pillars are in `scripts/build_day.py` (`P`).
@@ -55,6 +56,7 @@ It opens full screen like an app. Data refreshes every time you open it.
 | --- | --- |
 | `scripts/screener.py` | Your swing rules: Triggered / Waiting / Forming |
 | `scripts/build_swing.py` | Runs the rules, index and sector trends, charts, news → `docs/data/` |
+| `scripts/universe.py` | Builds the all-US stock list (optional wider scan, and the day scan's fallback list) |
 | `scripts/build_day.py` | Pre-market gapper scan → `docs/data/day.json` |
 | `scripts/summarise.py` | Optional Claude "Why it matters" lines |
 | `docs/` | The website (GitHub Pages serves this folder) |

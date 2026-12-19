@@ -88,13 +88,36 @@ function sectors(s) {
   const max = Math.max(5, ...s.sectors.map(x => Math.abs(x.r20 || 0)));
   const rows = s.sectors.map((x, i) => {
     const w = Math.min(100, Math.abs(x.r20 || 0) / max * 100), c = (x.r20 || 0) >= 0 ? 'var(--green)' : 'var(--red)';
-    return `<tr><td class="muted">${i + 1}</td><th>${esc(x.name)}${i < 3 ? ' <span class="up" style="font-size:11px">TOP 3</span>' : ''}</th><td class="muted hide-sm">${x.ticker}</td><td class="r">${pct(x.r5)}</td>
-    <td class="r">${pct(x.r20)}<span class="bar" style="justify-content:${(x.r20 || 0) >= 0 ? 'flex-start' : 'flex-end'}"><span style="width:${w}%;background:${c}"></span></span></td><td class="r">${pct(x.r60)}</td><td><span class="chip ${x.state}">${x.state}</span></td></tr>`;
+    const sc = x.small_caps, b = sc ? sc.breadth : null;
+    return `<tr><td class="muted">${i + 1}</td><th>${sc ? `<a class="tk" href="#/swing/sector/${x.ticker}">${esc(x.name)} ›</a>` : esc(x.name)}${i < 3 ? ' <span class="up" style="font-size:11px">TOP 3</span>' : ''}</th><td class="muted hide-sm">${x.ticker}</td><td class="r">${pct(x.r5)}</td>
+    <td class="r">${pct(x.r20)}<span class="bar" style="justify-content:${(x.r20 || 0) >= 0 ? 'flex-start' : 'flex-end'}"><span style="width:${w}%;background:${c}"></span></span></td><td class="r">${pct(x.r60)}</td><td><span class="chip ${x.state}">${x.state}</span></td><td class="r hide-sm">${b == null ? '–' : `<span class="${b >= 60 ? 'up' : b <= 30 ? 'down' : 'warn'}">${b}%</span>`}</td></tr>`;
   }).join('');
   const up = s.sectors.filter(x => x.state === 'Uptrend').map(x => x.name);
   return `<h1>Leading sectors</h1>${section('Ranked by 20-day return', up.length ? `${up.length} in uptrends: ${esc(up.join(', '))}` : 'None in an uptrend', 'var(--green)',
-    `<div class="tw"><table><thead><tr><th>#</th><th>Sector</th><th class="hide-sm">ETF</th><th class="r">5 days</th><th class="r">20 days</th><th class="r">60 days</th><th>Trend</th></tr></thead><tbody>${rows}</tbody></table></div>`)}
+    `<div class="tw"><table><thead><tr><th>#</th><th>Sector</th><th class="hide-sm">ETF</th><th class="r">5 days</th><th class="r">20 days</th><th class="r">60 days</th><th>Trend</th><th class="r hide-sm">Small caps in uptrend</th></tr></thead><tbody>${rows}</tbody></table></div>`)}
+  <p class="muted">Tap a sector to see its sub-sectors. Returns and trends are from the sector ETFs (large caps); "small caps in uptrend" is the share of your Russell 2000 stocks in that sector above their 50 SMA with the 9 EMA over the 21 EMA.</p>
   <p class="muted">Context only: in your Russell 2000 backtest, trading only the top 3 sectors didn't improve results.</p>`;
+}
+
+function sectorPage(s, etf) {
+  const x = s.sectors.find(r => r.ticker === etf), sc = x && x.small_caps;
+  if (!sc) return `<h1>Sector</h1>${empty('No sub-sector data', 'It is built in the daily scan.')}`;
+  const rank = s.sectors.indexOf(x) + 1;
+  const bar = v => `<span class="bar"><span style="width:${v}%;background:${v >= 60 ? 'var(--green)' : v <= 30 ? 'var(--red)' : 'var(--amber)'}"></span></span>`;
+  const rows = sc.subs.map(r => `<tr><th style="white-space:normal;min-width:160px">${esc(r.name)}</th><td class="r">${r.n}</td><td class="r">${pct(r.r5)}</td><td class="r">${pct(r.r20)}</td><td class="r">${pct(r.r60)}</td>
+    <td class="r">${r.breadth}%${bar(r.breadth)}</td><td><span class="chip ${r.state}">${r.state}</span></td>
+    <td style="white-space:normal;min-width:180px">${r.leaders.map(l => `<a class="tk" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(l.ticker)}" target="_blank" rel="noopener" title="${esc(l.name)}">${esc(l.ticker)}</a> <span class="${l.r20 >= 0 ? 'up' : 'down'}" style="font-size:12px">${l.r20 >= 0 ? '+' : ''}${fx(l.r20, 0)}%</span>`).join(' · ')}</td>
+    <td style="white-space:normal">${r.on_lists.map(o => `<a class="tk" href="#/swing/chart/${esc(o.ticker)}">${esc(o.ticker)}</a> <span class="muted" style="font-size:12px">${esc(o.list)}</span>`).join('<br>') || '<span class="muted">–</span>'}</td></tr>`).join('');
+  const others = s.sectors.map(r => `<a href="#/swing/sector/${r.ticker}" class="${r.ticker === etf ? 'on' : ''}">${esc(r.name)}</a>`).join('');
+  return `<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px"><a href="#/swing/sectors" style="text-decoration:none;font-size:14px">← Sectors</a><h1>${esc(x.name)}</h1><span class="chip ${x.state}">${x.state}</span></div>
+  <div class="chips">${others}</div>
+  <div class="grid small">
+    <div class="card stat"><span class="muted">Sector ETF (${esc(x.ticker)}) 20 days</span><b>${pct(x.r20)}</b><span class="muted">Rank ${rank} of ${s.sectors.length}</span></div>
+    <div class="card stat"><span class="muted">Your small caps, median 20 days</span><b>${pct(sc.r20)}</b><span class="muted">${sc.stocks} Russell 2000 stocks</span></div>
+    <div class="card stat"><span class="muted">Small caps in uptrend</span><b class="${sc.breadth >= 60 ? 'up' : sc.breadth <= 30 ? 'down' : 'warn'}">${sc.breadth}%</b><span class="muted">Above 50 SMA, 9 EMA &gt; 21 EMA</span></div>
+  </div>
+  ${section('Sub-sectors', 'Ranked by median 20-day return of the stocks in each', 'var(--green)', `<div class="tw"><table><thead><tr><th>Sub-sector</th><th class="r">Stocks</th><th class="r">5 days</th><th class="r">20 days</th><th class="r">60 days</th><th class="r">In uptrend</th><th>Trend</th><th>Leaders (20 days)</th><th>On your lists</th></tr></thead><tbody>${rows}</tbody></table></div>`)}
+  <p class="muted">Returns are the median of the stocks in each sub-sector, so one big mover can't skew them. Trend: Uptrend = 60%+ of its stocks in an uptrend, Downtrend = 30% or less. Sub-sectors with fewer than 4 stocks are grouped under Other. Industry labels come from Nasdaq's listings.</p>`;
 }
 
 function newsList(items, link) {
@@ -241,9 +264,9 @@ async function route() {
       view.innerHTML = tab === 'momentum' ? momentum(d) : tab === 'news' ? dayNews(d) : gappers(d);
     } else {
       const s = await load('swing.json');
-      header('swing', tab === 'chart' ? (s.WAITING.some(x => x.ticker === arg) ? 'waiting' : s.FORMING.some(x => x.ticker === arg) ? 'forming' : 'triggered') : tab, s);
+      header('swing', tab === 'sector' ? 'sectors' : tab === 'chart' ? (s.WAITING.some(x => x.ticker === arg) ? 'waiting' : s.FORMING.some(x => x.ticker === arg) ? 'forming' : 'triggered') : tab, s);
       view.innerHTML = { market, triggered, waiting, forming, sectors }[tab]?.(s)
-        ?? (tab === 'news' ? newsPage(await load('news.json', true)) : tab === 'chart' ? await chartPage(s, decodeURIComponent(arg || '')) : market(s));
+        ?? (tab === 'sector' ? sectorPage(s, arg) : tab === 'news' ? newsPage(await load('news.json', true)) : tab === 'chart' ? await chartPage(s, decodeURIComponent(arg || '')) : market(s));
     }
   } catch (e) {
     view.innerHTML = `<h1>Something went wrong</h1><p class="muted">${esc(e.message)}</p>`;
