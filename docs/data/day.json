@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T17:13-05:00",
+ "built": "2026-12-22T13:47-05:00",
  "session": "market open",
  "rules": {
   "min_price": 2.0,
@@ -10,171 +10,17 @@
  },
  "gappers": [
   {
-   "ticker": "CSBR",
-   "price": 12.76,
-   "change": 89.0,
-   "gap": 82.7,
-   "volume": 39313162,
-   "rvol": 2647.0,
-   "high": 18.03,
-   "pct_of_high": 70.8,
-   "last_bar": "17:10",
-   "float": 6189259,
-   "name": "Champions Oncology, Inc.",
-   "news": true,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": true,
-    "float": true
-   },
-   "score": 5
-  },
-  {
-   "ticker": "DGNX",
-   "price": 8.63,
-   "change": 51.4,
-   "gap": 5.3,
-   "volume": 1502676,
-   "rvol": 32.3,
-   "high": 13.91,
-   "pct_of_high": 62.0,
-   "last_bar": "17:10",
-   "float": 1609090,
-   "name": "Diginex Limited",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": true
-   },
-   "score": 4
-  },
-  {
-   "ticker": "EUDA",
-   "price": 5.54,
-   "change": 41.6,
-   "gap": 21.7,
-   "volume": 1883327,
-   "rvol": 2.4,
-   "high": 6.85,
-   "pct_of_high": 80.8,
-   "last_bar": "16:20",
-   "float": 1761681,
-   "name": "Euda Health Holdings Limited",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "CURX",
-   "price": 5.18,
-   "change": 35.7,
-   "gap": 6.8,
-   "volume": 210956,
-   "rvol": 44.0,
-   "high": 5.88,
-   "pct_of_high": 88.1,
-   "last_bar": "17:09",
+   "ticker": "VBIO",
+   "price": 2.05,
+   "change": 41.3,
+   "gap": 57.2,
+   "volume": 40204817,
+   "rvol": 3.1,
+   "high": 2.51,
+   "pct_of_high": 81.6,
+   "last_bar": "13:45",
    "float": null,
-   "name": "Curanex Pharmaceuticals Inc",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": false
-   },
-   "score": 3
-  },
-  {
-   "ticker": "JOB",
-   "price": 7.28,
-   "change": 33.8,
-   "gap": 14.2,
-   "volume": 117472,
-   "rvol": 26.2,
-   "high": 7.55,
-   "pct_of_high": 96.4,
-   "last_bar": "16:00",
-   "float": 2763733,
-   "name": "GEE Group Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": true
-   },
-   "score": 4
-  },
-  {
-   "ticker": "MEGL",
-   "price": 15.97,
-   "change": 33.1,
-   "gap": -0.8,
-   "volume": 48679,
-   "rvol": 0.2,
-   "high": 18.54,
-   "pct_of_high": 86.1,
-   "last_bar": "16:00",
-   "float": 48285,
-   "name": "Magic Empire Global Limited",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "CARS",
-   "price": 16.93,
-   "change": 32.0,
-   "gap": 32.3,
-   "volume": 11477204,
-   "rvol": 32.7,
-   "high": 18.85,
-   "pct_of_high": 89.8,
-   "last_bar": "16:10",
-   "float": 43101699,
-   "name": "Cars.com Inc.",
-   "news": true,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": true,
-    "float": false
-   },
-   "score": 4
-  },
-  {
-   "ticker": "SANA",
-   "price": 2.98,
-   "change": 31.9,
-   "gap": 14.8,
-   "volume": 12950154,
-   "rvol": 4.6,
-   "high": 3.07,
-   "pct_of_high": 97.2,
-   "last_bar": "17:00",
-   "float": 191161106,
-   "name": "Sana Biotechnology, Inc.",
+   "name": "",
    "news": true,
    "pillars": {
     "price": true,
@@ -186,83 +32,17 @@
    "score": 3
   },
   {
-   "ticker": "INVZ",
-   "price": 2.51,
-   "change": 30.8,
-   "gap": 0.3,
-   "volume": 788092,
-   "rvol": 2.4,
-   "high": 2.6,
-   "pct_of_high": 96.4,
-   "last_bar": "17:01",
-   "float": 14508245,
-   "name": "Innoviz Technologies Ltd.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "JAGX",
-   "price": 6.99,
-   "change": 30.4,
-   "gap": 4.1,
-   "volume": 3167357,
-   "rvol": 131.1,
-   "high": 10.73,
-   "pct_of_high": 65.1,
-   "last_bar": "17:09",
-   "float": 532221,
-   "name": "Jaguar Health, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": true
-   },
-   "score": 4
-  },
-  {
-   "ticker": "GOVX",
-   "price": 2.7,
-   "change": 28.6,
-   "gap": -2.4,
-   "volume": 434651,
-   "rvol": 4.7,
-   "high": 2.89,
-   "pct_of_high": 93.4,
-   "last_bar": "17:02",
-   "float": 539586,
-   "name": "GeoVax Labs, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "AGLT",
-   "price": 16.72,
-   "change": 23.9,
-   "gap": 6.7,
-   "volume": 8634775,
-   "rvol": 1.5,
-   "high": 16.72,
-   "pct_of_high": 100.0,
-   "last_bar": "17:10",
-   "float": 210388210,
-   "name": "Agility Robotics, Inc.",
+   "ticker": "HCACU",
+   "price": 12.1,
+   "change": 39.7,
+   "gap": -9.5,
+   "volume": 43028,
+   "rvol": null,
+   "high": 25.16,
+   "pct_of_high": 48.1,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
    "news": false,
    "pillars": {
     "price": true,
@@ -274,17 +54,105 @@
    "score": 2
   },
   {
-   "ticker": "ALTI",
-   "price": 2.35,
-   "change": 22.4,
-   "gap": -0.5,
-   "volume": 1953695,
-   "rvol": 5.3,
-   "high": 2.41,
-   "pct_of_high": 97.5,
-   "last_bar": "17:03",
-   "float": 54208048,
-   "name": "AlTi Global, Inc.",
+   "ticker": "DFSC",
+   "price": 8.45,
+   "change": 37.3,
+   "gap": -9.0,
+   "volume": 222662,
+   "rvol": 4.6,
+   "high": 8.68,
+   "pct_of_high": 97.3,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": true,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": true,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "JUNS",
+   "price": 2.9,
+   "change": 34.9,
+   "gap": -2.8,
+   "volume": 39095595,
+   "rvol": 1.5,
+   "high": 3.81,
+   "pct_of_high": 76.1,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "NCI",
+   "price": 4.86,
+   "change": 34.4,
+   "gap": -1.8,
+   "volume": 315841,
+   "rvol": 2.9,
+   "high": 5.0,
+   "pct_of_high": 97.2,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "MDXH",
+   "price": 2.2,
+   "change": 28.7,
+   "gap": 4.7,
+   "volume": 134728,
+   "rvol": 6.4,
+   "high": 2.3,
+   "pct_of_high": 95.7,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "WYY",
+   "price": 11.07,
+   "change": 26.5,
+   "gap": 36.5,
+   "volume": 7686704,
+   "rvol": 64.2,
+   "high": 13.88,
+   "pct_of_high": 79.8,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
    "news": true,
    "pillars": {
     "price": true,
@@ -296,39 +164,237 @@
    "score": 4
   },
   {
-   "ticker": "EZGO",
-   "price": 5.94,
-   "change": 21.9,
-   "gap": 0.8,
-   "volume": 287731,
-   "rvol": 6.7,
-   "high": 6.7,
-   "pct_of_high": 88.6,
-   "last_bar": "16:00",
-   "float": 46411,
-   "name": "EZGO Technologies Ltd.",
+   "ticker": "UAMY",
+   "price": 2.7,
+   "change": 24.1,
+   "gap": 7.8,
+   "volume": 26655785,
+   "rvol": 6.5,
+   "high": 2.82,
+   "pct_of_high": 95.9,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": true,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": true,
+    "float": false
+   },
+   "score": 4
+  },
+  {
+   "ticker": "SKIL",
+   "price": 6.49,
+   "change": 23.4,
+   "gap": -1.5,
+   "volume": 1497034,
+   "rvol": 0.2,
+   "high": 6.89,
+   "pct_of_high": 94.2,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "BDRX",
+   "price": 2.83,
+   "change": 21.5,
+   "gap": -3.6,
+   "volume": 851345,
+   "rvol": 0.1,
+   "high": 3.0,
+   "pct_of_high": 94.3,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
+   "news": true,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": true,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "AOMC",
+   "price": 8.1,
+   "change": 19.3,
+   "gap": 0.1,
+   "volume": 46911,
+   "rvol": 0.7,
+   "high": 8.5,
+   "pct_of_high": 95.3,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "CIGL",
+   "price": 4.1,
+   "change": 18.4,
+   "gap": 2.9,
+   "volume": 174844,
+   "rvol": 24.2,
+   "high": 4.75,
+   "pct_of_high": 86.3,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
    "news": false,
    "pillars": {
     "price": true,
     "change": true,
     "rvol": true,
     "news": false,
-    "float": true
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "YAAS",
+   "price": 3.89,
+   "change": 18.2,
+   "gap": 0.9,
+   "volume": 126817,
+   "rvol": 0.4,
+   "high": 4.0,
+   "pct_of_high": 97.3,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
+   "news": true,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": true,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "LBGJ",
+   "price": 3.5,
+   "change": 17.8,
+   "gap": 3.4,
+   "volume": 114785,
+   "rvol": 4.3,
+   "high": 3.68,
+   "pct_of_high": 95.1,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "FLO",
+   "price": 5.37,
+   "change": 17.7,
+   "gap": 9.6,
+   "volume": 57105205,
+   "rvol": 13.3,
+   "high": 5.49,
+   "pct_of_high": 97.8,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": true,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": true,
+    "float": false
    },
    "score": 4
   },
   {
-   "ticker": "BUUU",
-   "price": 3.15,
-   "change": 21.6,
-   "gap": -0.8,
-   "volume": 677280,
-   "rvol": 4.7,
-   "high": 3.64,
-   "pct_of_high": 86.5,
-   "last_bar": "16:25",
-   "float": 53380381,
-   "name": "BUUU Group Limited",
+   "ticker": "BNC",
+   "price": 2.85,
+   "change": 16.4,
+   "gap": 0.4,
+   "volume": 1606866,
+   "rvol": 2.6,
+   "high": 2.86,
+   "pct_of_high": 99.7,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "MMTXU",
+   "price": 12.0,
+   "change": 15.4,
+   "gap": 1.9,
+   "volume": 2045,
+   "rvol": 19.1,
+   "high": 12.0,
+   "pct_of_high": 100.0,
+   "last_bar": "13:20",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "BBGI",
+   "price": 8.34,
+   "change": 15.2,
+   "gap": 3.5,
+   "volume": 46645,
+   "rvol": 0.9,
+   "high": 8.64,
+   "pct_of_high": 96.5,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
    "news": false,
    "pillars": {
     "price": true,
@@ -341,456 +407,16 @@
   },
   {
    "ticker": "PEPG",
-   "price": 5.35,
-   "change": 21.3,
-   "gap": 2.7,
-   "volume": 1072079,
-   "rvol": 0.8,
-   "high": 5.81,
-   "pct_of_high": 92.0,
-   "last_bar": "17:10",
-   "float": 44386093,
-   "name": "PepGen Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": false
-   },
-   "score": 2
-  },
-  {
-   "ticker": "SNT",
-   "price": 2.49,
-   "change": 20.3,
-   "gap": 3.9,
-   "volume": 251472,
-   "rvol": 8.9,
-   "high": 2.5,
-   "pct_of_high": 99.6,
-   "last_bar": "16:34",
-   "float": 13477529,
-   "name": "Senstar Technologies Corporatio",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": true
-   },
-   "score": 4
-  },
-  {
-   "ticker": "SRL",
-   "price": 5.03,
-   "change": 20.0,
-   "gap": 0.2,
-   "volume": 52950,
-   "rvol": 3.9,
-   "high": 5.29,
-   "pct_of_high": 95.1,
-   "last_bar": "16:00",
-   "float": 13790658,
-   "name": "Scully Royalty Ltd.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "XHLD",
-   "price": 2.11,
-   "change": 19.9,
-   "gap": 2.8,
-   "volume": 2120200,
-   "rvol": 2.6,
-   "high": 2.25,
-   "pct_of_high": 93.8,
-   "last_bar": "16:45",
-   "float": 12020270,
-   "name": "TEN Holdings, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "CMCT",
-   "price": 6.1,
-   "change": 19.6,
-   "gap": 0.0,
-   "volume": 57639,
-   "rvol": 4.4,
-   "high": 6.5,
-   "pct_of_high": 93.8,
-   "last_bar": "16:00",
-   "float": 2949858,
-   "name": "Creative Media",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "KNOP",
-   "price": 11.96,
-   "change": 19.6,
-   "gap": 17.1,
-   "volume": 1238740,
-   "rvol": 10.4,
-   "high": 11.99,
-   "pct_of_high": 99.8,
-   "last_bar": "17:04",
-   "float": 15993084,
-   "name": "KNOT Offshore Partners LP",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": true
-   },
-   "score": 4
-  },
-  {
-   "ticker": "CLNN",
-   "price": 4.99,
-   "change": 19.4,
-   "gap": 5.1,
-   "volume": 113889,
-   "rvol": 1.1,
-   "high": 5.3,
-   "pct_of_high": 94.2,
-   "last_bar": "17:05",
-   "float": 11825424,
-   "name": "Clene Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "NAVI",
-   "price": 6.51,
-   "change": 19.2,
-   "gap": 6.4,
-   "volume": 3961392,
-   "rvol": 2.1,
-   "high": 6.57,
-   "pct_of_high": 99.1,
-   "last_bar": "16:05",
-   "float": 61793530,
-   "name": "Navient Holdings, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": false
-   },
-   "score": 2
-  },
-  {
-   "ticker": "INHD",
-   "price": 2.24,
-   "change": 18.5,
-   "gap": -2.6,
-   "volume": 465681,
-   "rvol": 2.4,
-   "high": 2.4,
-   "pct_of_high": 93.3,
-   "last_bar": "17:10",
-   "float": 2495451,
-   "name": "Inno Holdings Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "GYRE",
-   "price": 3.98,
-   "change": 18.1,
-   "gap": 5.3,
-   "volume": 587936,
-   "rvol": 0.6,
-   "high": 3.98,
-   "pct_of_high": 99.9,
-   "last_bar": "16:40",
-   "float": 39359879,
-   "name": "Gyre Therapeutics, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": false
-   },
-   "score": 2
-  },
-  {
-   "ticker": "TSGB",
-   "price": 5.09,
-   "change": 17.0,
-   "gap": 1.6,
-   "volume": 71920,
-   "rvol": 0.4,
-   "high": 5.67,
-   "pct_of_high": 89.8,
-   "last_bar": "16:00",
-   "float": 910411,
-   "name": "Treasure Global Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "FTH",
-   "price": 7.7,
-   "change": 16.7,
-   "gap": -0.5,
-   "volume": 1092525,
-   "rvol": 2.7,
-   "high": 7.8,
-   "pct_of_high": 98.7,
-   "last_bar": "16:00",
-   "float": 16870152,
-   "name": "Faeth Therapeutics, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "NRXP",
-   "price": 2.53,
-   "change": 16.6,
-   "gap": 2.8,
-   "volume": 1459417,
-   "rvol": 2.1,
-   "high": 2.74,
-   "pct_of_high": 92.2,
-   "last_bar": "16:20",
-   "float": 37833742,
-   "name": "NRX Pharmaceuticals, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": false
-   },
-   "score": 2
-  },
-  {
-   "ticker": "BBGI",
-   "price": 7.24,
-   "change": 16.2,
-   "gap": 1.4,
-   "volume": 47125,
-   "rvol": 0.6,
-   "high": 7.4,
-   "pct_of_high": 97.8,
-   "last_bar": "16:00",
-   "float": 705120,
-   "name": "Beasley Broadcast Group, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "WTGUU",
-   "price": 18.0,
-   "change": 16.1,
-   "gap": 9.6,
-   "volume": 632,
-   "rvol": 0.1,
-   "high": 18.0,
-   "pct_of_high": 100.0,
-   "last_bar": "16:00",
-   "float": 5250978,
-   "name": "Wintergreen Acquisition Corp.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "OPXS",
-   "price": 7.62,
-   "change": 16.0,
-   "gap": 2.4,
-   "volume": 166122,
-   "rvol": 1.5,
-   "high": 7.62,
-   "pct_of_high": 100.0,
-   "last_bar": "16:00",
-   "float": 5031919,
-   "name": "Optex Systems Holdings, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "SMX",
-   "price": 3.28,
-   "change": 15.9,
-   "gap": 4.2,
-   "volume": 451636,
-   "rvol": 2.7,
-   "high": 3.55,
-   "pct_of_high": 92.4,
-   "last_bar": "16:25",
-   "float": 244823,
-   "name": "SMX (Security Matters) Public L",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "LYNX",
-   "price": 17.49,
-   "change": 15.7,
-   "gap": 0.7,
-   "volume": 2802832,
-   "rvol": 5.7,
-   "high": 17.55,
-   "pct_of_high": 99.7,
-   "last_bar": "16:40",
-   "float": 100837701,
-   "name": "Lyntris Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": false
-   },
-   "score": 3
-  },
-  {
-   "ticker": "EIKN",
-   "price": 5.59,
-   "change": 15.5,
-   "gap": 2.9,
-   "volume": 367772,
-   "rvol": 0.9,
-   "high": 5.59,
-   "pct_of_high": 99.9,
-   "last_bar": "16:00",
-   "float": 33482672,
-   "name": "Eikon Therapeutics, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": false
-   },
-   "score": 2
-  },
-  {
-   "ticker": "AMSF",
-   "price": 19.65,
-   "change": 15.4,
-   "gap": -1.4,
-   "volume": 1778839,
+   "price": 5.01,
+   "change": 14.5,
+   "gap": 19.9,
+   "volume": 2948674,
    "rvol": 4.7,
-   "high": 19.96,
-   "pct_of_high": 98.4,
-   "last_bar": "16:05",
-   "float": 17181404,
-   "name": "AMERISAFE, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "AGNT",
-   "price": 2.66,
-   "change": 15.2,
-   "gap": 0.9,
-   "volume": 2831554,
-   "rvol": 1.1,
-   "high": 2.71,
-   "pct_of_high": 98.0,
-   "last_bar": "16:00",
-   "float": 145793312,
-   "name": "AGNT, Inc.",
+   "high": 5.35,
+   "pct_of_high": 93.7,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
    "news": false,
    "pillars": {
     "price": true,
@@ -802,17 +428,193 @@
    "score": 2
   },
   {
-   "ticker": "SND",
-   "price": 5.13,
-   "change": 14.8,
-   "gap": -1.3,
-   "volume": 597603,
-   "rvol": 5.1,
-   "high": 5.19,
-   "pct_of_high": 98.8,
-   "last_bar": "16:00",
-   "float": 26807082,
-   "name": "Smart Sand, Inc.",
+   "ticker": "IGC",
+   "price": 2.15,
+   "change": 14.4,
+   "gap": 1.1,
+   "volume": 147464,
+   "rvol": 1.3,
+   "high": 2.25,
+   "pct_of_high": 95.6,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "JSPR",
+   "price": 14.09,
+   "change": 14.0,
+   "gap": 5.1,
+   "volume": 8921,
+   "rvol": 0.7,
+   "high": 14.09,
+   "pct_of_high": 100.0,
+   "last_bar": "12:20",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "NB",
+   "price": 2.46,
+   "change": 13.3,
+   "gap": 3.7,
+   "volume": 3818956,
+   "rvol": 3.3,
+   "high": 2.6,
+   "pct_of_high": 94.5,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "THH",
+   "price": 2.18,
+   "change": 12.4,
+   "gap": 1.5,
+   "volume": 14603,
+   "rvol": 0.7,
+   "high": 2.18,
+   "pct_of_high": 100.0,
+   "last_bar": "13:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "PESI",
+   "price": 13.0,
+   "change": 11.1,
+   "gap": -0.4,
+   "volume": 218011,
+   "rvol": 2.3,
+   "high": 13.23,
+   "pct_of_high": 98.3,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "XBP",
+   "price": 2.87,
+   "change": 10.9,
+   "gap": 6.2,
+   "volume": 16758,
+   "rvol": 0.1,
+   "high": 2.9,
+   "pct_of_high": 99.0,
+   "last_bar": "13:30",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "UCAR",
+   "price": 3.71,
+   "change": 10.7,
+   "gap": -1.5,
+   "volume": 38379,
+   "rvol": 0.3,
+   "high": 3.89,
+   "pct_of_high": 95.4,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "ALOY",
+   "price": 3.8,
+   "change": 10.6,
+   "gap": -0.9,
+   "volume": 1634100,
+   "rvol": 1.5,
+   "high": 3.98,
+   "pct_of_high": 95.4,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "TP",
+   "price": 9.39,
+   "change": 10.5,
+   "gap": 10.0,
+   "volume": 10383,
+   "rvol": 25.6,
+   "high": 9.39,
+   "pct_of_high": 100.0,
+   "last_bar": "13:05",
+   "float": null,
+   "name": "",
    "news": false,
    "pillars": {
     "price": true,
@@ -824,393 +626,85 @@
    "score": 3
   },
   {
-   "ticker": "UZX",
-   "price": 2.95,
-   "change": 14.8,
-   "gap": -4.7,
-   "volume": 202000,
-   "rvol": 13.0,
-   "high": 2.97,
-   "pct_of_high": 99.3,
-   "last_bar": "16:00",
-   "float": 456798,
-   "name": "Linkage Global Inc",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": true
-   },
-   "score": 4
-  },
-  {
-   "ticker": "INTJ",
-   "price": 2.92,
-   "change": 14.7,
-   "gap": 6.9,
-   "volume": 3109,
-   "rvol": 0.2,
-   "high": 3.04,
-   "pct_of_high": 96.1,
-   "last_bar": "16:00",
-   "float": 1087281,
-   "name": "Intelligent Group Limited",
+   "ticker": "PRZO",
+   "price": 2.47,
+   "change": 10.3,
+   "gap": 1.8,
+   "volume": 28804,
+   "rvol": 0.6,
+   "high": 2.54,
+   "pct_of_high": 97.2,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
    "news": false,
    "pillars": {
     "price": true,
     "change": true,
     "rvol": false,
     "news": false,
-    "float": true
+    "float": false
    },
-   "score": 3
+   "score": 2
   },
   {
-   "ticker": "MSAI",
-   "price": 3.14,
-   "change": 14.6,
-   "gap": 5.5,
-   "volume": 175257,
-   "rvol": 0.4,
-   "high": 3.15,
-   "pct_of_high": 99.5,
-   "last_bar": "16:00",
-   "float": 1342635,
-   "name": "MultiSensor AI Holdings, Inc.",
+   "ticker": "GFUZ",
+   "price": 4.88,
+   "change": 10.2,
+   "gap": 3.2,
+   "volume": 207001,
+   "rvol": 2.2,
+   "high": 5.12,
+   "pct_of_high": 95.3,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
    "news": false,
    "pillars": {
     "price": true,
     "change": true,
     "rvol": false,
     "news": false,
-    "float": true
+    "float": false
    },
-   "score": 3
+   "score": 2
   }
  ],
  "momentum": [
   {
-   "ticker": "AGLT",
-   "price": 16.72,
-   "change": 23.9,
-   "gap": 6.7,
-   "volume": 8634775,
-   "rvol": 1.5,
-   "high": 16.72,
-   "pct_of_high": 100.0,
-   "last_bar": "17:10",
-   "float": 210388210,
-   "name": "Agility Robotics, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": false
-   },
-   "score": 2
-  },
-  {
-   "ticker": "WTGUU",
-   "price": 18.0,
-   "change": 16.1,
-   "gap": 9.6,
-   "volume": 632,
-   "rvol": 0.1,
-   "high": 18.0,
-   "pct_of_high": 100.0,
-   "last_bar": "16:00",
-   "float": 5250978,
-   "name": "Wintergreen Acquisition Corp.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "OPXS",
-   "price": 7.62,
-   "change": 16.0,
-   "gap": 2.4,
-   "volume": 166122,
-   "rvol": 1.5,
-   "high": 7.62,
-   "pct_of_high": 100.0,
-   "last_bar": "16:00",
-   "float": 5031919,
-   "name": "Optex Systems Holdings, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "GYRE",
-   "price": 3.98,
-   "change": 18.1,
-   "gap": 5.3,
-   "volume": 587936,
-   "rvol": 0.6,
-   "high": 3.98,
-   "pct_of_high": 99.9,
-   "last_bar": "16:40",
-   "float": 39359879,
-   "name": "Gyre Therapeutics, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": false
-   },
-   "score": 2
-  },
-  {
-   "ticker": "EIKN",
-   "price": 5.59,
-   "change": 15.5,
-   "gap": 2.9,
-   "volume": 367772,
-   "rvol": 0.9,
-   "high": 5.59,
-   "pct_of_high": 99.9,
-   "last_bar": "16:00",
-   "float": 33482672,
-   "name": "Eikon Therapeutics, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": false
-   },
-   "score": 2
-  },
-  {
-   "ticker": "KNOP",
-   "price": 11.96,
-   "change": 19.6,
-   "gap": 17.1,
-   "volume": 1238740,
-   "rvol": 10.4,
-   "high": 11.99,
-   "pct_of_high": 99.8,
-   "last_bar": "17:04",
-   "float": 15993084,
-   "name": "KNOT Offshore Partners LP",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": true
-   },
-   "score": 4
-  },
-  {
-   "ticker": "LYNX",
-   "price": 17.49,
-   "change": 15.7,
-   "gap": 0.7,
-   "volume": 2802832,
-   "rvol": 5.7,
-   "high": 17.55,
-   "pct_of_high": 99.7,
-   "last_bar": "16:40",
-   "float": 100837701,
-   "name": "Lyntris Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": false
-   },
-   "score": 3
-  },
-  {
-   "ticker": "SNT",
-   "price": 2.49,
-   "change": 20.3,
-   "gap": 3.9,
-   "volume": 251472,
-   "rvol": 8.9,
-   "high": 2.5,
-   "pct_of_high": 99.6,
-   "last_bar": "16:34",
-   "float": 13477529,
-   "name": "Senstar Technologies Corporatio",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": true
-   },
-   "score": 4
-  },
-  {
-   "ticker": "MSAI",
-   "price": 3.14,
-   "change": 14.6,
-   "gap": 5.5,
-   "volume": 175257,
-   "rvol": 0.4,
-   "high": 3.15,
-   "pct_of_high": 99.5,
-   "last_bar": "16:00",
-   "float": 1342635,
-   "name": "MultiSensor AI Holdings, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "UZX",
-   "price": 2.95,
-   "change": 14.8,
-   "gap": -4.7,
-   "volume": 202000,
-   "rvol": 13.0,
-   "high": 2.97,
-   "pct_of_high": 99.3,
-   "last_bar": "16:00",
-   "float": 456798,
-   "name": "Linkage Global Inc",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": true
-   },
-   "score": 4
-  },
-  {
-   "ticker": "NAVI",
-   "price": 6.51,
-   "change": 19.2,
-   "gap": 6.4,
-   "volume": 3961392,
-   "rvol": 2.1,
-   "high": 6.57,
-   "pct_of_high": 99.1,
-   "last_bar": "16:05",
-   "float": 61793530,
-   "name": "Navient Holdings, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": false
-   },
-   "score": 2
-  },
-  {
-   "ticker": "SND",
-   "price": 5.13,
-   "change": 14.8,
-   "gap": -1.3,
-   "volume": 597603,
-   "rvol": 5.1,
-   "high": 5.19,
-   "pct_of_high": 98.8,
-   "last_bar": "16:00",
-   "float": 26807082,
-   "name": "Smart Sand, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": true,
-    "news": false,
-    "float": false
-   },
-   "score": 3
-  },
-  {
-   "ticker": "FTH",
-   "price": 7.7,
-   "change": 16.7,
-   "gap": -0.5,
-   "volume": 1092525,
-   "rvol": 2.7,
-   "high": 7.8,
-   "pct_of_high": 98.7,
-   "last_bar": "16:00",
-   "float": 16870152,
-   "name": "Faeth Therapeutics, Inc.",
-   "news": false,
-   "pillars": {
-    "price": true,
-    "change": true,
-    "rvol": false,
-    "news": false,
-    "float": true
-   },
-   "score": 3
-  },
-  {
-   "ticker": "AMSF",
-   "price": 19.65,
+   "ticker": "MMTXU",
+   "price": 12.0,
    "change": 15.4,
-   "gap": -1.4,
-   "volume": 1778839,
-   "rvol": 4.7,
-   "high": 19.96,
-   "pct_of_high": 98.4,
-   "last_bar": "16:05",
-   "float": 17181404,
-   "name": "AMERISAFE, Inc.",
+   "gap": 1.9,
+   "volume": 2045,
+   "rvol": 19.1,
+   "high": 12.0,
+   "pct_of_high": 100.0,
+   "last_bar": "13:20",
+   "float": null,
+   "name": "",
    "news": false,
    "pillars": {
     "price": true,
     "change": true,
-    "rvol": false,
+    "rvol": true,
     "news": false,
-    "float": true
+    "float": false
    },
    "score": 3
   },
   {
-   "ticker": "AGNT",
-   "price": 2.66,
-   "change": 15.2,
-   "gap": 0.9,
-   "volume": 2831554,
-   "rvol": 1.1,
-   "high": 2.71,
-   "pct_of_high": 98.0,
-   "last_bar": "16:00",
-   "float": 145793312,
-   "name": "AGNT, Inc.",
+   "ticker": "JSPR",
+   "price": 14.09,
+   "change": 14.0,
+   "gap": 5.1,
+   "volume": 8921,
+   "rvol": 0.7,
+   "high": 14.09,
+   "pct_of_high": 100.0,
+   "last_bar": "12:20",
+   "float": null,
+   "name": "",
    "news": false,
    "pillars": {
     "price": true,
@@ -1222,39 +716,127 @@
    "score": 2
   },
   {
-   "ticker": "BBGI",
-   "price": 7.24,
-   "change": 16.2,
-   "gap": 1.4,
-   "volume": 47125,
-   "rvol": 0.6,
-   "high": 7.4,
-   "pct_of_high": 97.8,
-   "last_bar": "16:00",
-   "float": 705120,
-   "name": "Beasley Broadcast Group, Inc.",
+   "ticker": "THH",
+   "price": 2.18,
+   "change": 12.4,
+   "gap": 1.5,
+   "volume": 14603,
+   "rvol": 0.7,
+   "high": 2.18,
+   "pct_of_high": 100.0,
+   "last_bar": "13:00",
+   "float": null,
+   "name": "",
    "news": false,
    "pillars": {
     "price": true,
     "change": true,
     "rvol": false,
     "news": false,
-    "float": true
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "TP",
+   "price": 9.39,
+   "change": 10.5,
+   "gap": 10.0,
+   "volume": 10383,
+   "rvol": 25.6,
+   "high": 9.39,
+   "pct_of_high": 100.0,
+   "last_bar": "13:05",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
    },
    "score": 3
   },
   {
-   "ticker": "ALTI",
-   "price": 2.35,
-   "change": 22.4,
-   "gap": -0.5,
-   "volume": 1953695,
-   "rvol": 5.3,
-   "high": 2.41,
-   "pct_of_high": 97.5,
-   "last_bar": "17:03",
-   "float": 54208048,
-   "name": "AlTi Global, Inc.",
+   "ticker": "BNC",
+   "price": 2.85,
+   "change": 16.4,
+   "gap": 0.4,
+   "volume": 1606866,
+   "rvol": 2.6,
+   "high": 2.86,
+   "pct_of_high": 99.7,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "XBP",
+   "price": 2.87,
+   "change": 10.9,
+   "gap": 6.2,
+   "volume": 16758,
+   "rvol": 0.1,
+   "high": 2.9,
+   "pct_of_high": 99.0,
+   "last_bar": "13:30",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "PESI",
+   "price": 13.0,
+   "change": 11.1,
+   "gap": -0.4,
+   "volume": 218011,
+   "rvol": 2.3,
+   "high": 13.23,
+   "pct_of_high": 98.3,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "FLO",
+   "price": 5.37,
+   "change": 17.7,
+   "gap": 9.6,
+   "volume": 57105205,
+   "rvol": 13.3,
+   "high": 5.49,
+   "pct_of_high": 97.8,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
    "news": true,
    "pillars": {
     "price": true,
@@ -1266,17 +848,17 @@
    "score": 4
   },
   {
-   "ticker": "SANA",
-   "price": 2.98,
-   "change": 31.9,
-   "gap": 14.8,
-   "volume": 12950154,
+   "ticker": "DFSC",
+   "price": 8.45,
+   "change": 37.3,
+   "gap": -9.0,
+   "volume": 222662,
    "rvol": 4.6,
-   "high": 3.07,
-   "pct_of_high": 97.2,
-   "last_bar": "17:00",
-   "float": 191161106,
-   "name": "Sana Biotechnology, Inc.",
+   "high": 8.68,
+   "pct_of_high": 97.3,
+   "last_bar": "13:45",
+   "float": null,
+   "name": "",
    "news": true,
    "pillars": {
     "price": true,
@@ -1286,280 +868,346 @@
     "float": false
    },
    "score": 3
+  },
+  {
+   "ticker": "YAAS",
+   "price": 3.89,
+   "change": 18.2,
+   "gap": 0.9,
+   "volume": 126817,
+   "rvol": 0.4,
+   "high": 4.0,
+   "pct_of_high": 97.3,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
+   "news": true,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": true,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "NCI",
+   "price": 4.86,
+   "change": 34.4,
+   "gap": -1.8,
+   "volume": 315841,
+   "rvol": 2.9,
+   "high": 5.0,
+   "pct_of_high": 97.2,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "PRZO",
+   "price": 2.47,
+   "change": 10.3,
+   "gap": 1.8,
+   "volume": 28804,
+   "rvol": 0.6,
+   "high": 2.54,
+   "pct_of_high": 97.2,
+   "last_bar": "13:40",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
   }
  ],
  "news": [
   {
-   "ticker": "ALTI",
+   "ticker": "WYY",
    "tag": "Top gapper",
-   "title": "AlTi Global shares jump on buyout talks report",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/alti-global-shares-jump-buyout-210331820.html",
-   "source": "Investing.com",
-   "time": "2026-12-21T21:03:31+00:00",
-   "summary": "Investing.com -- Shares of AlTi Global rose more than 17% on Monday, with an intraday spike of as much as 25%, after Citywire reported that former CEO Michael Tiedemann is in advanced talks to buy the publicly traded wealth management firm."
+   "title": "WidePoint shares surge 22% after renewed selection for $3.1 billion homeland security contract",
+   "url": "https://www.proactiveinvestors.com/companies/news/1103993/widepoint-shares-surge-22-after-renewed-selection-for-3-1-billion-homeland-security-contract-1103993.html",
+   "source": "Proactive",
+   "time": "2026-12-22T17:04:00+00:00",
+   "summary": "WidePoint Corporation (NYSE-A:WYY) shares surged 22% to $10.71 on Tuesday after the technology services provider was selected for a $3.1 billion homeland security contract following a procurement review. The decision removes a significant source of uncertainty for WidePoint, which relies..."
   },
   {
-   "ticker": "CSBR",
+   "ticker": "FLO",
    "tag": "Top gapper",
-   "title": "Sector Update: Healthcare Stocks Rise Late Afternoon",
-   "url": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-rise-afternoon-204608681.html",
-   "source": "MT Newswires",
-   "time": "2026-12-21T20:46:08+00:00",
-   "summary": "Healthcare stocks rose late Monday afternoon with the NYSE Healthcare Index gaining 0.4% and the Sta"
+   "title": "FLO Stock On Track For Biggest Single-Day Gain In Over 20 Years As Hestia Pushes For Board Changes",
+   "url": "https://stocktwits.com/news-articles/markets/equity/flo-stock-on-track-for-biggest-single-day-gain-in-over-20-years-as-hestia-pushes-for-board-changes/cNdhZTZRaI5",
+   "source": "Stocktwits",
+   "time": "2026-12-22T16:46:14+00:00",
+   "summary": "In response, Flowers Foods said it is accelerating initiatives to improve performance, stabilize volumes and market share, manage costs and better align its portfolio with changing consumer preferences."
   },
   {
-   "ticker": "SANA",
+   "ticker": "FLO",
    "tag": "Top gapper",
-   "title": "Sana Biotechnology Soars 29% on FDA Clearance for Type 1 Diabetes Trial: CEO Targets \u201cA Functional Cure\u201d",
-   "url": "https://www.tikr.com/blog/sana-biotechnology-soars-29-on-fda-clearance-for-type-1-diabetes-trial-ceo-targets-a-functional-cure?ref=yahoofinance&tlnk=yf-261221-32hxq9vw",
-   "source": "TIKR",
-   "time": "2026-12-21T20:05:20+00:00",
-   "summary": "Key TakeawaysSana Biotechnology shares soared 29% after the FDA cleared a Phase 1/2 trial of SC451, a one-time type 1 diabetes cell therapy designed to work without immunosuppression. Investors looked past a $100 million stock sale on the same morning, which nearly doubles Sana\u2019s cash."
+   "title": "Flowers Foods shares surge as activist investor Hestia pushes for overhaul",
+   "url": "https://www.proactiveinvestors.com/companies/news/1103992/flowers-foods-shares-surge-as-activist-investor-hestia-pushes-for-overhaul-1103992.html",
+   "source": "Proactive",
+   "time": "2026-12-22T16:34:00+00:00",
+   "summary": "Flowers Foods (FLO:NYSE) shares surged 19% to $5.42 on Tuesday after activist investor Hestia Capital Management disclosed a stake of around 7% and called for changes to the bakery group's board and business strategy. The intervention comes as the owner of Nature\u2019s Own and Wonder bread..."
   },
   {
-   "ticker": "CARS",
+   "ticker": "WYY",
    "tag": "Top gapper",
-   "title": "Capital One Financial to Buy Cars.com in $993 Million Deal",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/capital-one-financial-buy-cars-190628978.html",
-   "source": "MT Newswires",
-   "time": "2026-12-21T19:06:28+00:00",
-   "summary": "Capital One Financial (COF) agreed to acquire Cars.com (CARS) for $17 per share in cash, or a total"
-  },
-  {
-   "ticker": "CARS",
-   "tag": "Top gapper",
-   "title": "Capital One Financial (COF) Agreed A $1 Billion All Cash Acquisition",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/capital-one-financial-cof-agreed-171438399.html",
-   "source": "Simply Wall St.",
-   "time": "2026-12-21T17:14:38+00:00",
-   "summary": "Capital One Financial (NYSE: COF) agreed to acquire Cars.com in an all cash transaction, expanding its automotive digital footprint. The planned purchase is intended to connect Capital One Auto\u2019s financing tools more closely with online vehicle search and comparison services. Management expects the combined platform to streamline how shoppers move from researching cars online to securing financing with Capital One. The Cars.com acquisition by Capital One matters, but investors should weigh..."
-  },
-  {
-   "ticker": "SANA",
-   "tag": "Top gapper",
-   "title": "Sana Biotechnology soars 20% after FDA clears type 1 diabetes therapy trial",
-   "url": "https://finance.yahoo.com/healthcare/articles/sana-biotechnology-soars-20-fda-152845944.html",
-   "source": "Investing.com",
-   "time": "2026-12-21T15:28:45+00:00",
-   "summary": "Investing.com -- Sana Biotechnology shares soared nearly 20% in early U.S. trading Monday after the company said the U.S. Food and Drug Administration cleared it to begin human testing of SC451, an experimental cell therapy for type 1 diabetes."
-  },
-  {
-   "ticker": "CSBR",
-   "tag": "Top gapper",
-   "title": "Nano-Cap Champions Oncology Stock Hits 52-Week High - Here's Why",
-   "url": "https://finance.yahoo.com/healthcare/articles/nano-cap-champions-oncology-stock-132413092.html",
+   "title": "Why Is WidePoint Stock Surging Tuesday?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-widepoint-stock-surging-tuesday-161814602.html",
    "source": "Benzinga",
-   "time": "2026-12-21T13:24:13+00:00",
-   "summary": "Champions Oncology Inc. (NASDAQ:CSBR) announced on Monday that its wholly owned biotechnology subsidiary, Corellia AI, signed an exclusive global license agreement with Ipsen SA (OTC:IPSEY) (OTC:IPSEF) to advance a novel antibody-drug conjugate (ADC).The transaction carries a potential total value of up to $880 million.Under the terms of the agreement, Corellia AI will receive an upfront payment and could earn additional development, regulatory, and commercial milestone payments. The deal also i"
+   "time": "2026-12-22T16:18:14+00:00",
+   "summary": "WidePoint Corporation (AMEX:WYY) stock surged about 20% on Tuesday after the technology managed services provider announced its selection for a U.S. Department of Homeland Security (DHS) contract with a ceiling value of approximately $3.1 billion. Key Contract Details WidePoint offers identity & access Management, mobility managed services, telecom management, information technology as a service, cloud security, and analytics & billing as a service. WidePoint said that it was selected for the DH"
   },
   {
-   "ticker": "ALTI",
+   "ticker": "BDRX",
    "tag": "Top gapper",
-   "title": "3 Stocks That Could Benefit If Short Term Treasury Yields Stay Near 5%",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/3-stocks-could-benefit-short-070840715.html",
-   "source": "Simply Wall St.",
-   "time": "2026-12-21T07:08:40+00:00",
-   "summary": "Short term interest rates are back in the spotlight, with markets assigning roughly an 83% chance of another Fed hike in January 2027 and Treasury yields hovering near 5%. That kind of backdrop can punish some sectors while creating fresh yield opportunities elsewhere. This article walks through three stocks linked to short term cash and Treasury themes, showing where the latest inflation and Fed signals might matter most for your portfolio positioning. The three stocks covered below are just..."
+   "title": "European Equities Traded in the US as American Depositary Receipts Advance Tuesday",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/european-equities-traded-us-american-161636160.html",
+   "source": "MT Newswires",
+   "time": "2026-12-22T16:16:36+00:00",
+   "summary": "European equities traded in the US as American depositary receipts were slightly higher on Tuesday m"
   },
   {
-   "ticker": "AGLT",
+   "ticker": "VBIO",
    "tag": "Top gapper",
-   "title": "Agility Robotics Targets 2027 Digit 5 Deliveries With $300 Million in Committed Orders",
-   "url": "https://www.marketbeat.com/instant-alerts/event-agility-robotics-targets-2027-digit-5-deliveries-with-300-million-in-committed-orders-2026-12-20/?utm_source=yahoofinance&utm_medium=yahoofinance",
-   "source": "MarketBeat",
-   "time": "2026-12-20T22:12:03+00:00",
-   "summary": "Agility Robotics (NASDAQ:AGLT) said it plans to begin early deliveries of its next-generation Digit 5 humanoid robot in the first half of 2027, as the newly public company works to convert customer interest into deployments and revenue. CEO Peggy Johnson said on a business update call that Agility"
+   "title": "BC-Most Active Stocks",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153018546.html",
+   "source": "Associated Press",
+   "time": "2026-12-22T15:30:18+00:00",
+   "summary": "NEW YORK (AP) \u2014 prices for the Nasdaq composite, NYSE and NYSE American listed most active stocks. Nasdaq most active stocks:Stock Name Volume High Low Last Change NewGen Global Ltd."
   },
   {
-   "ticker": "AGLT",
+   "ticker": "UAMY",
    "tag": "Top gapper",
-   "title": "Agility Robotics (AGLT) Explodes as Investors Eye This Multi-Billion-Dollar Opportunity",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-explodes-investors-001232093.html",
-   "source": "Insider Monkey",
-   "time": "2026-12-20T00:12:32+00:00",
-   "summary": "Agility Robotics Inc. (NASDAQ:AGLT) is one of the 10 Stocks With Monster Gains of 29-70% in Just Five Days. Agility Robotics saw its share price climb by 29.46 percent week-on-week, as investors placed bets on its upbeat outlook of servicing a $9 billion market based on its existing pipeline over the next five years. In [\u2026]"
+   "title": "MP Materials Is Up 7% as Traders Bet China Could Retaliate With Rare Earths. What Will It Take to Get MP Stock Back to $50?",
+   "url": "https://247wallst.com/investing/2026/12/22/mp-materials-is-up-7-as-traders-bet-china-could-retaliate-with-rare-earths-what-will-it-take-to-get-mp-stock-back-to-50/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-22T15:04:16+00:00",
+   "summary": "A 331-0 House vote on chip controls has traders eyeing Beijing's next move, and one U.S. miner sits in the crosshairs. Its rally hinges on whether China reaches for rare earths, and the road back to last year's close looks steeper than the headline pop suggests."
+  },
+  {
+   "ticker": "DFSC",
+   "tag": "Top gapper",
+   "title": "DEFSEC Technologies (TSXV:DFSC) Announces Debt Settlement Agreement Involving Share Issuance",
+   "url": "https://canadianmarkets.news/defsec-technologies-tsxvdfsc-announces-debt-settlement-agreement-involving-share-issuance/",
+   "source": "CanadianMarkets.news",
+   "time": "2026-12-21T23:00:07+00:00",
+   "summary": "OTTAWA, ON, December 21, 2026 \u2014 Leads & Copy \u2014 DEFSEC Technologies Inc. (TSXV: DFSC) (TSXV: DFSC.WT.U) (NASDAQ: DFSC) (NASDAQ: DFSCW) has announced it has entered into a debt settlement agreement to issue 5,452 common shares at a deemed price of $9.17 (CAD) per share. This issuance is to settle..."
+  },
+  {
+   "ticker": "YAAS",
+   "tag": "Top gapper",
+   "title": "Top Midday Decliners",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/top-midday-decliners-190106559.html",
+   "source": "MT Newswires",
+   "time": "2026-12-21T19:01:06+00:00",
+   "summary": "Silicon Valley Acquisition (SVAQ) shares fell 32% after EigenQ said Friday that Martin Zinny will co"
+  },
+  {
+   "ticker": "JUNS",
+   "tag": "Top gapper",
+   "title": "PharmAla Biotech (CSE: MDMA) Achieves First Profitable Year, Expands Global Rights to ALA-002, and Secures Japanese Patent",
+   "url": "https://canadianmarkets.news/pharmala-biotech-cse-mdma-achieves-first-profitable-year-expands-global-rights-to-ala-002-and-secures-japanese-patent/",
+   "source": "CanadianMarkets.news",
+   "time": "2026-12-21T13:00:12+00:00",
+   "summary": "TORONTO, Ontario \u2014 December 21, 2026 \u2014 Leads & Copy \u2014 PharmAla Biotech Holdings Inc. (CSE: MDMA.CN) (OTCQB: MDXXF), a biotechnology company specializing in the development and manufacturing of LaNeo\u2122 MDMA.CN and novel derivatives of MDMA.CN, has announced its financial results for the fiscal..."
   }
  ],
  "halts": [
   {
-   "ticker": "MGNX",
-   "time": "16:10:00.000",
-   "reason": "T3",
-   "resume": "16:45:00"
-  },
-  {
-   "ticker": "MEGL",
-   "time": "14:44:35.676",
+   "ticker": "MMTXU",
+   "time": "13:26:15.290",
    "reason": "LUDP",
-   "resume": "14:54:35"
+   "resume": "13:31:15"
   },
   {
-   "ticker": "DGNX",
-   "time": "14:42:27.313",
+   "ticker": "EZGO",
+   "time": "13:14:30.660",
    "reason": "LUDP",
-   "resume": "14:47:27"
+   "resume": "13:24:30"
   },
   {
-   "ticker": "DGNX",
-   "time": "14:36:44.130",
-   "reason": "LUDP",
-   "resume": "14:41:44"
-  },
-  {
-   "ticker": "BBCI",
-   "time": "14:29:43.640",
-   "reason": "LUDP",
-   "resume": "14:34:43"
-  },
-  {
-   "ticker": "SVAQU",
-   "time": "14:25:01.226",
-   "reason": "LUDP",
-   "resume": "14:30:01"
-  },
-  {
-   "ticker": "GSHRU",
-   "time": "14:21:49.600",
-   "reason": "LUDP",
-   "resume": "14:26:49"
-  },
-  {
-   "ticker": "SVAQU",
-   "time": "14:13:41.213",
-   "reason": "LUDP",
-   "resume": "14:24:44"
-  },
-  {
-   "ticker": "CURX",
-   "time": "13:59:24.523",
-   "reason": "LUDP",
-   "resume": "14:09:24"
-  },
-  {
-   "ticker": "LVLU",
-   "time": "13:57:28.716",
-   "reason": "LUDP",
-   "resume": "14:02:28"
-  },
-  {
-   "ticker": "SVAQU",
-   "time": "13:52:48.666",
-   "reason": "LUDP",
-   "resume": "14:12:49"
-  },
-  {
-   "ticker": "BIII=",
-   "time": "13:44:05.503",
+   "ticker": "RGTC",
+   "time": "13:11:10.040",
    "reason": "M",
-   "resume": "13:49:05"
+   "resume": "13:16:10"
   },
   {
-   "ticker": "MEGL",
-   "time": "13:43:25.476",
+   "ticker": "NCI",
+   "time": "13:05:15.273",
    "reason": "LUDP",
-   "resume": "13:48:25"
+   "resume": "13:10:15"
   },
   {
-   "ticker": "MEGL",
-   "time": "13:01:00.413",
+   "ticker": "EZGO",
+   "time": "13:01:20.030",
    "reason": "LUDP",
-   "resume": "13:06:00"
+   "resume": "13:11:20"
   },
   {
-   "ticker": "GSHRU",
-   "time": "12:54:34.626",
-   "reason": "LUDP",
-   "resume": "12:59:34"
-  },
-  {
-   "ticker": "MEGL",
-   "time": "12:36:54.033",
-   "reason": "LUDP",
-   "resume": "12:41:54"
+   "ticker": "WPAC=",
+   "time": "12:59:58.416",
+   "reason": "M",
+   "resume": "13:23:54"
   },
   {
    "ticker": "HCACU",
-   "time": "12:35:43.666",
+   "time": "12:58:30.276",
    "reason": "LUDP",
-   "resume": "12:40:43"
+   "resume": "13:23:30"
   },
   {
-   "ticker": "FMND",
-   "time": "12:25:57.506",
+   "ticker": "HCAC",
+   "time": "12:55:29.006",
    "reason": "LUDP",
-   "resume": "12:35:57"
+   "resume": "13:00:29"
   },
   {
-   "ticker": "BVC",
-   "time": "12:11:13.056",
+   "ticker": "EZGO",
+   "time": "12:55:19.983",
    "reason": "LUDP",
-   "resume": "12:16:13"
+   "resume": "13:00:19"
+  },
+  {
+   "ticker": "EZGO",
+   "time": "12:50:00.716",
+   "reason": "LUDP",
+   "resume": "12:55:00"
+  },
+  {
+   "ticker": "EZGO",
+   "time": "12:44:19.760",
+   "reason": "LUDP",
+   "resume": "12:49:19"
+  },
+  {
+   "ticker": "HCAC",
+   "time": "12:44:17.696",
+   "reason": "LUDP",
+   "resume": "12:54:17"
+  },
+  {
+   "ticker": "AATD",
+   "time": "12:41:04.033",
+   "reason": "LUDP",
+   "resume": "12:46:04"
+  },
+  {
+   "ticker": "HCAC",
+   "time": "12:37:54.336",
+   "reason": "LUDP",
+   "resume": "12:42:54"
+  },
+  {
+   "ticker": "HCACU",
+   "time": "12:36:08.323",
+   "reason": "LUDP",
+   "resume": "12:46:09"
+  },
+  {
+   "ticker": "AATD",
+   "time": "12:25:42.080",
+   "reason": "LUDP",
+   "resume": "12:35:43"
+  },
+  {
+   "ticker": "FFM",
+   "time": "12:20:11.730",
+   "reason": "LUDP",
+   "resume": "12:25:11"
+  },
+  {
+   "ticker": "EZGO",
+   "time": "12:09:30.260",
+   "reason": "LUDP",
+   "resume": "12:14:30"
+  },
+  {
+   "ticker": "HCAC",
+   "time": "11:59:30.703",
+   "reason": "LUDP",
+   "resume": "12:04:30"
+  },
+  {
+   "ticker": "BWET",
+   "time": "11:58:07.926",
+   "reason": "M",
+   "resume": "12:03:07"
+  },
+  {
+   "ticker": "BWET",
+   "time": "11:52:52.633",
+   "reason": "M",
+   "resume": "11:57:52"
+  },
+  {
+   "ticker": "EZGO",
+   "time": "11:50:51.953",
+   "reason": "LUDP",
+   "resume": "12:00:56"
+  },
+  {
+   "ticker": "HCACU",
+   "time": "11:49:00.293",
+   "reason": "LUDP",
+   "resume": "12:24:01"
+  },
+  {
+   "ticker": "EZGO",
+   "time": "11:40:00.776",
+   "reason": "LUDP",
+   "resume": "11:50:05"
+  },
+  {
+   "ticker": "AATD",
+   "time": "11:34:56.396",
+   "reason": "LUDP",
+   "resume": "12:25:03"
+  },
+  {
+   "ticker": "TLIH",
+   "time": "11:33:00.396",
+   "reason": "LUDP",
+   "resume": "11:38:00"
+  },
+  {
+   "ticker": "HCACU",
+   "time": "11:29:46.406",
+   "reason": "LUDP",
+   "resume": "11:44:47"
+  },
+  {
+   "ticker": "EZGO",
+   "time": "11:23:31.020",
+   "reason": "LUDP",
+   "resume": "11:39:12"
+  },
+  {
+   "ticker": "TLIH",
+   "time": "11:18:17.826",
+   "reason": "LUDP",
+   "resume": "11:28:17"
   },
   {
    "ticker": "DPU",
-   "time": "11:36:53.156",
+   "time": "11:14:03.786",
    "reason": "LUDP",
-   "resume": "11:41:53"
-  },
-  {
-   "ticker": "APVO",
-   "time": "11:09:47.603",
-   "reason": "LUDP",
-   "resume": "11:14:47"
-  },
-  {
-   "ticker": "PLUT",
-   "time": "10:57:58.990",
-   "reason": "LUDP",
-   "resume": "11:02:58"
-  },
-  {
-   "ticker": "CCG",
-   "time": "10:55:05.776",
-   "reason": "LUDP",
-   "resume": "11:05:05"
-  },
-  {
-   "ticker": "LIS",
-   "time": "10:53:07.143",
-   "reason": "LUDP",
-   "resume": "10:58:07"
-  },
-  {
-   "ticker": "LVLU",
-   "time": "10:44:31.403",
-   "reason": "LUDP",
-   "resume": "10:54:32"
-  },
-  {
-   "ticker": "BIII=",
-   "time": "10:34:18.106",
-   "reason": "M",
-   "resume": "10:39:23"
-  },
-  {
-   "ticker": "SVAQ",
-   "time": "10:26:07.156",
-   "reason": "LUDP",
-   "resume": "10:31:07"
-  },
-  {
-   "ticker": "BIII=",
-   "time": "10:25:23.460",
-   "reason": "M",
-   "resume": "10:30:23"
-  },
-  {
-   "ticker": "JAGX",
-   "time": "10:20:16.206",
-   "reason": "LUDP",
-   "resume": "10:25:16"
-  },
-  {
-   "ticker": "SVAQ",
-   "time": "10:15:10.606",
-   "reason": "LUDP",
-   "resume": "10:20:10"
+   "resume": "11:19:03"
   }
  ]
 }
