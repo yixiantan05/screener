@@ -1,23 +1,68 @@
 {
- "built": "2026-12-19T03:02+00:00",
+ "built": "2026-12-22T03:23+00:00",
  "items": [
   {
-   "ticker": "QQQ",
+   "ticker": "SPY",
    "tag": "Market",
-   "title": "US Stock Indices End Week Higher Amid Rebound In AI Trade\u2014 ANT, BB, MSFT, NKE In Focus",
-   "url": "https://stocktwits.com/news-articles/markets/equity/us-stock-indices-end-week-higher-amid-rebound-in-ai-trade-ant-bb-msft-nke-in-focus/cNdIQ0SRa5v",
+   "title": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally \u2014 NVDA, ANT, DKNG, AMZN, UBER In Focus",
+   "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-jumps-for-fourth-session-amid-a-resurgence-in-ai-rally-nvda-ant-dkng-amzn-uber-in-focus/cNdWDooRaEV",
    "source": "Stocktwits",
-   "time": "2026-12-19T01:02:35+00:00",
-   "summary": "Cybersecurity stocks were among the top gainers after BofA highlighted a \u201cgolden age\u201d for cybersecurity."
+   "time": "2026-12-22T00:17:46+00:00",
+   "summary": "U.S. Senators approved and sent a bipartisan package of artificial intelligence export restrictions to President Donald Trump on Monday."
+  },
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "Morgan Stanley\u2019s Wilson Is \u2018Very\u2019 Bullish On S&P 500, Thinks Bull Market \u2018Has Resumed In Earnest\u2019",
+   "url": "https://stocktwits.com/news-articles/markets/equity/morgan-stanley-s-wilson-is-very-bullish-on-s-and-p-500-thinks-bull-market-has-resumed-in-earnest/cNdQVrVRaEj",
+   "source": "Stocktwits",
+   "time": "2026-12-21T22:17:20+00:00",
+   "summary": "Morgan Stanley\u2019s Mike Wilson argues that a sharp rebound from recent lows signals the end of a months-long pullback and sets up an 8,700 S&P 500 target for 2027."
+  },
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "He\u2019s Gen X and Has Survived Three Market Crashes, So at 58 He Keeps His $800,000 401(k) in Cash. Playing It Safe Costs Him About $308,000 Before He Even Retires",
+   "url": "https://247wallst.com/personal-finance/2026/12/21/hes-gen-x-and-has-survived-three-market-crashes-so-at-58-he-keeps-his-800000-401k-in-cash-playing-it-safe-costs-him-about-308000-before-he-even-retires/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-21T22:01:40+00:00",
+   "summary": "Three crashes taught him to flee the stock market, and moving to cash felt painless because his statement showed no fee, no tax, and no loss. The real bill arrives quietly, and it has nothing to do with red days."
   },
   {
    "ticker": "QQQ",
    "tag": "Market",
-   "title": "SCHG vs QQQ vs VUG: Which Growth ETF Is the Better Buy for Investors in Their 30s?",
-   "url": "https://247wallst.com/investing/etf/2026/12/18/schg-vs-qqq-vs-vug-which-growth-etf-is-the-better-buy-for-investors-in-their-30s/",
-   "source": "24/7 Wall St.",
-   "time": "2026-12-18T22:33:17+00:00",
-   "summary": "One of these three growth ETFs posted the best returns in every window we tested, yet it may not be the smartest pick for a 30-year horizon. Fees, overlap, and a hidden concentration problem change the math."
+   "title": "Anthropic, Inflation And Santa: 3 Things To Watch",
+   "url": "https://www.trefis.com/stock/ant/articles/636985/3-things-to-watch-this-week-anthropic-s-155-inflation-s-0-3-and-santa-s-3-year-miss/2026-12-21",
+   "source": "Trefis",
+   "time": "2026-12-21T20:30:04+00:00",
+   "summary": "Last week the S&P 500 rose 5.9% in three days, its best three days since April 2025, yet the S&P 500 fund is only back where it stood on Nov 18. Three things this week show whether that jump holds: Anthropic's first days in the Nasdaq-100 after a 12.8% index-day jump to $155.07, Wednesday's November reading of the Fed's preferred inflation gauge after core prices rose 3.3% in the year to October, and a Santa window that missed in 2023, 2024 and 2025."
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "Equal Weight Beat The S&P 500. Switch Now?",
+   "url": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21",
+   "source": "Trefis",
+   "time": "2026-12-21T19:00:09+00:00",
+   "summary": "The average S&P 500 stock beat the index by 5.8 points so far in 2026, counting dividends, the widest lead in a rising year since 2010. Rebuilt from its holdings, the index got just 0.3 points of its gain from its ten largest companies, about 41% of it on New Year\u2019s Eve, and 8.3 points from the other 492. A lead this big has come five times since 2004, and it said nothing reliable about the next year."
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "Exchange-Traded Funds Higher as US Equities Rise After Midday",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-higher-us-180636449.html",
+   "source": "MT Newswires",
+   "time": "2026-12-21T18:06:36+00:00",
+   "summary": "Broad Market Indicators Broad-market exchange-traded funds IWM and IVV rose. Actively traded Inve"
+  },
+  {
+   "ticker": "KODK",
+   "tag": "Forming",
+   "title": "Eastman Kodak (KODK) Stock Looks Pricey As Its 149% Three Year Run Continues",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/eastman-kodak-kodk-stock-looks-061253457.html",
+   "source": "Simply Wall St.",
+   "time": "2026-12-19T06:12:53+00:00",
+   "summary": "Eastman Kodak stock has put up a strong multi year run, and that raises a simple question for anyone looking at the shares today. Does the current price around US$10.20 still line up with what the business is generating through its sales. Over the past 3 years, Eastman Kodak has delivered a share price gain of 149.4%, which puts more weight on whether its current revenue base can support that kind of re rating. The group\u2019s ability to turn its sales into durable cash generation, after..."
   },
   {
    "ticker": "INFQ",
@@ -27,24 +72,6 @@
    "source": "Simply Wall St.",
    "time": "2026-12-18T22:13:10+00:00",
    "summary": "Infleqtion (NYSE:INFQ) reported multiple new quantum computing collaborations, including financial modeling work with JPMorganChase using its Sqale system. The company disclosed a quantum networking partnership with memQ, Inc. focused on integrating hardware for interoperable quantum links. Infleqtion also expanded work with academic groups to advance neutral atom quantum computing platforms for hardware and software research. The rapid run of JPMorganChase experiments, memQ networking work,..."
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "$140 Billion of Stock Buying Could Be Coming Before Year-End, JPMorgan Says",
-   "url": "https://247wallst.com/investing/2026/12/18/140-billion-of-stock-buying-could-be-coming-before-year-end-jpmorgan-says/",
-   "source": "24/7 Wall St.",
-   "time": "2026-12-18T21:32:16+00:00",
-   "summary": "A brutal quarter has left pension funds and balanced portfolios badly out of balance, and the fix forces them to buy what everyone fears. With a record options expiration and a thin holiday week ahead, the timing could matter more than the size."
-  },
-  {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "Anthropic Stock Soars on Nasdaq-100 Eve",
-   "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-18-2026/card/anthropic-stock-soars-on-nasdaq-100-eve-rqv5aO3t5phs6y2yozq3?siteid=yhoof2&yptr=yahoo",
-   "source": "The Wall Street Journal",
-   "time": "2026-12-18T21:15:38+00:00",
-   "summary": "Shares of AI-lab Anthropic jumped 13% Friday as the stock prepares to join the Nasdaq-100 index Monday morning."
   },
   {
    "ticker": "INFQ",
@@ -66,39 +93,12 @@
   },
   {
    "ticker": "KODK",
-   "tag": "Waiting",
+   "tag": "Forming",
    "title": "How Kodak Stock Could Be an Unexpected Winner in 2027 Thanks to the Cybersecurity Rally",
    "url": "https://www.barchart.com/story/news/9355079/how-kodak-stock-could-be-an-unexpected-winner-in-2027-thanks-to-the-cybersecurity-rally",
    "source": "Barchart",
    "time": "2026-12-18T20:05:46+00:00",
    "summary": "Kodak is betting that an old-school technology could become a new-age cybersecurity opportunity, giving KODK stock a potential growth catalyst heading into 2027."
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "Christmas Tree Sales Offer Clues for Consumer Stocks This Holiday Season",
-   "url": "https://www.barrons.com/articles/consumer-stocks-christmas-tree-sales-holiday-spending-93354417?siteid=yhoof2&yptr=yahoo",
-   "source": "Barrons.com",
-   "time": "2026-12-18T19:24:00+00:00",
-   "summary": "Christmas tree vendors are reporting slower sales in New York City, a potential warning sign for consumer spending."
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "QQQ Beat SPY In Five Years Despite 35% Fall",
-   "url": "https://www.trefis.com/stock/qqq/articles/635532/1-million-in-qqq-five-years-ago-what-is-it-worth-now-2/2026-12-18",
-   "source": "Trefis",
-   "time": "2026-12-18T18:31:51+00:00",
-   "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer."
-  },
-  {
-   "ticker": "CHPT",
-   "tag": "Forming",
-   "title": "Can THO's Proposed Carthago Deal Boost Its European RV Presence?",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/thos-proposed-carthago-deal-boost-122600375.html",
-   "source": "Zacks",
-   "time": "2026-12-18T12:26:00+00:00",
-   "summary": "THOR Industries plans to acquire Carthago, adding premium RV brands and expanding its European manufacturing footprint amid market pressures."
   },
   {
    "ticker": "PRLD",
@@ -120,7 +120,7 @@
   },
   {
    "ticker": "IRD",
-   "tag": "Forming",
+   "tag": "Waiting",
    "title": "Opus Genetics stock rises after dosing first Phase 3 trial patient",
    "url": "https://finance.yahoo.com/healthcare/articles/opus-genetics-stock-rises-dosing-161529107.html",
    "source": "Investing.com",
@@ -128,22 +128,13 @@
    "summary": "Investing.com -- Opus Genetics Inc (NASDAQ:IRD) stock rose 4.3% on Thursday after the company announced it had dosed the first participant in its registrational Phase 3 clinical trial evaluating OPGx-LCA5, its investigational gene therapy for LCA5-associated inherited retinal disease (IRD)."
   },
   {
-   "ticker": "CHPT",
-   "tag": "Forming",
-   "title": "AutoZone's $1.5B Buyback Boost: Is It a Buy, Hold or Sell Now?",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/autozones-1-5b-buyback-boost-122400338.html",
-   "source": "Zacks",
-   "time": "2026-12-17T12:24:00+00:00",
-   "summary": "AZO boosts buybacks as growth and aging vehicles support demand, while margins, costs and debt weigh on earnings."
-  },
-  {
-   "ticker": "CHPT",
-   "tag": "Forming",
-   "title": "Stellantis Scales Back North American Production to Curb Inventory",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stellantis-scales-back-north-american-122300265.html",
-   "source": "Zacks",
-   "time": "2026-12-17T12:23:00+00:00",
-   "summary": "STLA is idling nine North American plants as it works to curb excess inventory and improve cash generation."
+   "ticker": "MOBI",
+   "tag": "Waiting",
+   "title": "Mobia Medical (MOBI) Positioned to Tap Multibillion-Dollar Market with Vivistim Stroke Recovery Therapy",
+   "url": "https://finance.yahoo.com/healthcare/articles/mobia-medical-mobi-positioned-tap-160321593.html",
+   "source": "Insider Monkey",
+   "time": "2026-12-17T16:03:21+00:00",
+   "summary": "Minot Light Capital Partners, an investment management company, released its \u201cCapital Appreciation Fund\u201d Q3 2026 investor letter. The letter can be downloaded here. In the quarter, the fund generated gross and net returns of -5.7% and -4.7%, respectively, outperforming the Russell 2000\u2019s -7.2% return. Year-to-date gross and net returns reached 15.8% and 12.6%, respectively, while [\u2026]"
   },
   {
    "ticker": "PLAY",
@@ -156,7 +147,7 @@
   },
   {
    "ticker": "KODK",
-   "tag": "Waiting",
+   "tag": "Forming",
    "title": "Kodak Is Bringing Back Microfilm as Cyber Threats Grow. Is Analog the Best Defense Against Hackers?",
    "url": "https://finance.yahoo.com/technology/articles/kodak-bringing-back-microfilm-cyber-170010721.html",
    "source": "Benzinga",
@@ -171,15 +162,6 @@
    "source": "MarketBeat",
    "time": "2026-12-16T13:15:00+00:00",
    "summary": "Dave & Buster's Q3 results show improving free cash flow and cost savings despite falling comps and entertainment sales, fueling short covering amid high short interest and a cautious Hold rating."
-  },
-  {
-   "ticker": "KODK",
-   "tag": "Waiting",
-   "title": "\u2018We\u2019re Dead Persons Walking\u2019: The Age of the Tenured Professor Is Ending",
-   "url": "https://www.wsj.com/us-news/education/us-college-university-tenure-track-8c029ef2?siteid=yhoof2&yptr=yahoo",
-   "source": "The Wall Street Journal",
-   "time": "2026-12-16T02:00:00+00:00",
-   "summary": "The tenured college position, once a job for life, is among the casualties of falling student enrollment and shrinking budgets."
   },
   {
    "ticker": "PLAY",
