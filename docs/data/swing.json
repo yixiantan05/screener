@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-21",
- "built": "2026-12-22T03:23+00:00",
+ "built": "2026-12-23T02:29+00:00",
  "market": "QQQ",
  "market_uptrend": true,
  "scanned": 1957,
@@ -1169,7 +1169,7 @@
      {
       "name": "Trucking Freight/Courier Services",
       "n": 7,
-      "r5": 3.52,
+      "r5": 3.13,
       "r20": 0.7,
       "r60": -8.06,
       "breadth": 0,
@@ -2418,7 +2418,7 @@
    "small_caps": {
     "stocks": 415,
     "breadth": 10,
-    "r20": -8.13,
+    "r20": -8.18,
     "subs": [
      {
       "name": "IT services",
@@ -2618,7 +2618,7 @@
       "name": "Property-Casualty Insurers",
       "n": 35,
       "r5": 1.28,
-      "r20": -2.61,
+      "r20": -2.81,
       "r60": 1.13,
       "breadth": 14,
       "state": "Downtrend",
@@ -2646,7 +2646,7 @@
       "n": 5,
       "r5": -0.32,
       "r20": -3.36,
-      "r60": -15.06,
+      "r60": -17.24,
       "breadth": 0,
       "state": "Downtrend",
       "leaders": [
@@ -2699,7 +2699,7 @@
       "name": "Commercial Banks",
       "n": 5,
       "r5": 0.2,
-      "r20": -7.34,
+      "r20": -8.59,
       "r60": -8.82,
       "breadth": 0,
       "state": "Downtrend",
@@ -2717,7 +2717,7 @@
        {
         "ticker": "AVBH",
         "name": "Avidbank Holdings Inc",
-        "r20": -7.34
+        "r20": -8.59
        }
       ],
       "on_lists": []
@@ -2752,7 +2752,7 @@
      {
       "name": "Banks (savings)",
       "n": 22,
-      "r5": -0.34,
+      "r5": -0.06,
       "r20": -9.95,
       "r60": -13.05,
       "breadth": 5,
@@ -2779,9 +2779,9 @@
      {
       "name": "Banks",
       "n": 213,
-      "r5": -1.05,
-      "r20": -10.3,
-      "r60": -12.67,
+      "r5": -1.0,
+      "r20": -10.34,
+      "r60": -12.87,
       "breadth": 0,
       "state": "Downtrend",
       "leaders": [
@@ -3591,7 +3591,7 @@
      {
       "name": "Beverages (Production/Distribution)",
       "n": 7,
-      "r5": 1.38,
+      "r5": 0.19,
       "r20": 2.27,
       "r60": 1.61,
       "breadth": 0,
