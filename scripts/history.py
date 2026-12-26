@@ -28,7 +28,7 @@ def add_signals(hist, triggered, as_of, extra):
             continue
         hist['trades'].append(dict(ticker=x['ticker'], name=x.get('name', ''), signal_date=as_of, signal_close=x['close'],
                                    swing_low=x.get('swing_low'), est_stop=x.get('stop'), adx=x.get('adx'),
-                                   iwm_up=extra.get('iwm_up'), sector=x.get('sector', ''), sector_up=x.get('sector_up'),
+                                   iwm_up=extra.get('iwm_up'), sector=x.get('sector', ''), sector_up=x.get('sector_up'), cvd=x.get('cvd'),
                                    earnings_days=x.get('earnings_days'), status='pending', exits=[]))
 
 

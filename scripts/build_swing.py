@@ -97,7 +97,8 @@ def chart_json(tk, d, info, kind, name, market_up):
     if info.get('earnings'):
         dd = info.get('earnings_days')
         checks.append(['No earnings within 7 trading days', f"{pd.Timestamp(info['earnings']).strftime('%-d %b')} (in {dd} days)", 'no' if dd is not None and dd <= 7 else 'ok'])
-    checks.append(['CVD positive', 'check on chart', 'info'])
+    cv = info.get('cvd')
+    checks.append([f"CVD positive ({s.RULES['cvd_mode']} {s.RULES['cvd_period']})", '–' if cv is None else f"{cv:+,.0f}", 'ok' if info.get('cvd_ok') else 'no'])
     checks.append(['QQQ uptrend', 'yes' if market_up else 'no', 'ok' if market_up else 'no'])
     out['checks'] = checks
     return out

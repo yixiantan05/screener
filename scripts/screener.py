@@ -11,14 +11,15 @@ Outputs:
     Telegram message, if TELEGRAM_TOKEN and TELEGRAM_CHAT_ID are set
 
 Lists:
-    TRIGGERED  - every rule passed today: buy at tomorrow's open (check CVD on the chart first)
+    TRIGGERED  - every rule passed today, CVD included: buy at tomorrow's open
     WAITING    - bounce candle in the last 3 days: needs a close above its high on 1.5x volume
     FORMING    - recent volume surge, in an uptrend, not yet at the 9/21 EMA
 """
 import argparse, json, os, sys, datetime as dt
 import numpy as np, pandas as pd
 
-RULES = dict(min_price=2.0, max_price=50.0, min_dollar_vol=1_000_000,
+RULES = dict(cvd_mode='EMA', cvd_period=21, require_cvd=True,
+             min_price=2.0, max_price=50.0, min_dollar_vol=1_000_000,
              surge_window=10, surge_vol_x=3.0, surge_min=0.10, surge_max=0.25,
              adx_min=30, adx_max=50, trig_vol_x=1.5, min_stop=0.12,
              risk_sgd=3000, market='QQQ')
@@ -43,6 +44,10 @@ def indicators(d):
     d['dvol20'] = (c * v).rolling(20).mean()
     d['ret'] = c / c.shift() - 1
     r = RULES
+    # CVD, same formula as the TradingFinder "CVD Divergence Oscillator": volume split by where the close sits in the day's range
+    rng = (h - l).replace(0, np.nan)
+    delta = (v * ((c - l) - (h - c)) / rng).fillna(0)
+    d['cvd'] = delta.ewm(span=r['cvd_period'], adjust=False).mean() if r['cvd_mode'] == 'EMA' else delta.rolling(r['cvd_period']).sum()
     d['surge'] = (v >= r['surge_vol_x'] * d.vol50) & d.ret.between(r['surge_min'], r['surge_max'])
     d['bounce'] = (((l <= d.ema9 * 1.01) & (c > d.ema9)) | ((l <= d.ema21 * 1.01) & (c > d.ema21))) \
         & (c > d.sma50) & (d.ema9 > d.ema21)
@@ -68,7 +73,8 @@ def check(tk, d, r=RULES):
         return None
     if not (x.close > x.sma50 and x.ema9 > x.ema21):
         return None
-    info = dict(ticker=tk, close=round(float(x.close), 2), adx=round(float(x.adx), 1))
+    info = dict(ticker=tk, close=round(float(x.close), 2), adx=round(float(x.adx), 1),
+                cvd=round(float(x.cvd), 0) if not pd.isna(x.cvd) else None, cvd_ok=bool(x.cvd > 0))
     # TRIGGERED: a bounce 1-3 bars ago, today closes above its high on 1.5x volume
     for back in (1, 2, 3):
         b = n - back
@@ -77,7 +83,8 @@ def check(tk, d, r=RULES):
         surge_ok = d.surge.iloc[max(0, b - r['surge_window']): b + 1].any()
         if not surge_ok:
             continue
-        if x.close > d.high.iat[b] and x.volume >= r['trig_vol_x'] * x.vol20 and r['adx_min'] <= x.adx <= r['adx_max']:
+        if x.close > d.high.iat[b] and x.volume >= r['trig_vol_x'] * x.vol20 and r['adx_min'] <= x.adx <= r['adx_max'] \
+                and (x.cvd > 0 or not r['require_cvd']):
             hi_idx = int(np.argmax(d.high.iloc[max(0, b - 15): b + 1].values)) + max(0, b - 15)
             swing_low = float(d.low.iloc[hi_idx: b + 1].min())
             stop = min(swing_low * 0.995, float(x.close) * (1 - r['min_stop']))
@@ -86,7 +93,7 @@ def check(tk, d, r=RULES):
                         swing_low=round(swing_low, 4), stop=round(stop, 2), stop_pct=round(risk_ps / float(x.close) * 100, 1),
                         target_3R=round(float(x.close) + 3 * risk_ps, 2),
                         trig_vol_x=round(float(x.volume / x.vol20), 1),
-                        note='Est. from today\'s close: recalc stop from your actual fill (min 12% below entry). Check CVD is positive.')
+                        note='Est. from today\'s close: recalc stop from your actual fill (min 12% below entry).')
             return 'TRIGGERED', info
     # WAITING: bounce in the last 0-2 bars (could still trigger), with a recent surge
     for back in (0, 1, 2):
@@ -182,7 +189,7 @@ def main():
     out = dict(as_of=asof, market=RULES['market'], market_uptrend=up, scanned=len(prices), **res)
     json.dump(out, open(os.path.join(a.out, 'results.json'), 'w'), indent=1)
     lines = [f'Swing screener {asof}', f"QQQ uptrend: {'YES' if up else 'NO - no new longs'}", f'Scanned {len(prices)} stocks', '']
-    lines.append(f"TRIGGERED ({len(res['TRIGGERED'])}) - buy tomorrow's open if CVD is positive:")
+    lines.append(f"TRIGGERED ({len(res['TRIGGERED'])}) - every rule passed, buy at tomorrow's open:")
     for x in res['TRIGGERED']:
         lines.append(f"  {x['ticker']} close {x['close']} | stop ~{x['stop']} (-{x['stop_pct']}%) | 3R {x['target_3R']} | ADX {x['adx']} | vol {x['trig_vol_x']}x")
     lines.append('')

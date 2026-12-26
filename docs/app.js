@@ -31,6 +31,7 @@ const pill = (txt, c, bg) => `<span style="display:inline-block;padding:2px 8px;
 function flags(x) {
   let h = '';
   if (x.sector_etf) h += x.sector_up ? pill(`${x.sector_etf} ↑`, 'var(--green)', 'var(--green-bg)') : pill(`${x.sector_etf} ↓`, 'var(--red)', 'var(--red-bg)');
+  if (x.cvd != null) h += x.cvd_ok ? pill('CVD +', 'var(--green)', 'var(--green-bg)') : pill('CVD −', 'var(--red)', 'var(--red-bg)');
   if (x.iwm_up === false) h += pill('IWM ↓', 'var(--red)', 'var(--red-bg)');
   if (x.earnings) h += x.earnings_days != null && x.earnings_days <= 7 ? pill(`⚠ Earnings ${day(x.earnings)}`, 'var(--red)', 'var(--red-bg)') : pill(`Earnings ${day(x.earnings)}`, 'var(--muted)', 'var(--line2)');
   return h || '<span class="muted">–</span>';
@@ -74,13 +75,13 @@ function market(s) {
   const adxOk = s.WAITING.filter(x => x.adx_ok).length;
   const lead = s.sectors.filter(x => x.state === 'Uptrend').map(x => x.name);
   return `<h1>Market</h1>${banner(s)}<div class="grid">${cards}</div>
-  <div class="grid small">${stat('Triggered', s.TRIGGERED.length, 'var(--green)', 'Buy at next open if CVD is positive', 'triggered')}
+  <div class="grid small">${stat('Triggered', s.TRIGGERED.length, 'var(--green)', 'Every rule passed: buy at the next open', 'triggered')}
   ${stat('Waiting for trigger', s.WAITING.length, 'var(--amber)', `${adxOk} with ADX 30–50`, 'waiting')}
   ${stat('Forming', s.FORMING.length, 'var(--blue)', 'Surged, not yet back to the EMAs', 'forming')}
   ${stat('Sectors in uptrend', lead.length, 'var(--text)', esc(lead.slice(0, 3).join(', ') || 'None'), 'sectors')}</div>
   <section class="card pad" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center"><div style="flex:1 1 380px">
   <h2>Today's playbook: ${s.market_uptrend ? 'uptrend' : 'no uptrend'}</h2>
-  <p class="muted" style="font-size:14px;margin-top:4px">${s.market_uptrend ? 'Take triggers that pass every rule. Check CVD on the chart before buying at the open.' : 'Mostly cash. Build the leaders list (stocks holding above their 50 SMA while the market falls) so you are ready when QQQ turns up.'}</p></div>
+  <p class="muted" style="font-size:14px;margin-top:4px">${s.market_uptrend ? 'Take triggers that pass every rule (CVD included) at the next open.' : 'Mostly cash. Build the leaders list (stocks holding above their 50 SMA while the market falls) so you are ready when QQQ turns up.'}</p></div>
   <a class="btn" href="#/swing/sectors">See leading sectors</a></section>
   ${acctCard()}`;
 }
@@ -102,14 +103,14 @@ function triggered(s) {
   const rows = s.TRIGGERED.map(x => `<tr><th>${tkLink(x.ticker)}</th><td style="white-space:normal;min-width:120px">${flags(x)}</td><td class="r">${fx(x.close)}</td><td class="r down">${fx(x.stop)}</td><td class="r">−${fx(x.stop_pct, 1)}%</td><td class="r up">${fx(x.target_3R)}</td><td class="r">${sharesCell(x.close, x.stop)}</td><td class="r">${fx(x.adx, 1)}</td><td class="r">${fx(x.trig_vol_x, 1)}×</td><td class="hide-sm">${esc(x.name)}</td></tr>`).join('');
   const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Flags</th><th class="r">Close</th><th class="r">Stop (est.)</th><th class="r">Risk</th><th class="r">3R target</th><th class="r">Shares</th><th class="r">ADX</th><th class="r">Volume</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : empty('Nothing triggered today', s.market_uptrend ? 'No stock closed above its bounce high on 1.5× volume.' : `The market filter is off. <a href="#/swing/waiting">See the ${s.WAITING.length} stocks waiting for a trigger</a>.`);
-  return `<h1>Triggered</h1>${banner(s)}${section('Triggered today', 'Every rule passed: buy at the next open if CVD is positive', 'var(--green)', body)}`;
+  return `<h1>Triggered</h1>${banner(s)}${section('Triggered today', 'Every rule passed, CVD included: buy at the next open', 'var(--green)', body)}`;
 }
 
 function waiting(s) {
   const rows = s.WAITING.map(x => `<tr><th>${tkLink(x.ticker)}</th><td style="white-space:normal;min-width:120px">${flags(x)}</td><td class="r">${fx(x.close)}</td><td class="r">${fx(x.trigger_above)}</td><td class="r">+${fx((x.trigger_above / x.close - 1) * 100, 1)}%</td><td class="r down">${x.stop ? fx(x.stop) : '–'}</td><td class="r">${x.stop ? sharesCell(x.trigger_above, x.stop) : '–'}</td><td class="r ${x.adx_ok ? 'up' : ''}" style="${x.adx_ok ? '' : 'color:var(--dim)'}">${fx(x.adx, 1)} ${x.adx_ok ? '✓' : '✕'}</td><td class="r">${big(x.need_volume)}</td><td>${day(x.bounce_date)}</td><td class="hide-sm">${esc(x.name)}</td></tr>`).join('');
   const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Flags</th><th class="r">Close</th><th class="r">Trigger above</th><th class="r">Distance</th><th class="r">Est. stop</th><th class="r">Shares at trigger</th><th class="r">ADX 30–50</th><th class="r">Volume needed</th><th>Bounce</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : empty('No bounce candles right now', 'Stocks move here from Forming when they bounce off the 9 or 21 EMA.');
-  return `<h1>Waiting for trigger</h1>${section(`${s.WAITING.length} stocks`, 'Needs a close above the bounce high on 1.5× volume within 3 days. Tap a ticker for its chart.', 'var(--amber)', body)}`;
+  return `<h1>Waiting for trigger</h1>${section(`${s.WAITING.length} stocks`, 'Needs a close above the bounce high on 1.5× volume within 3 days, with ADX 30–50 and CVD positive. Tap a ticker for its chart.', 'var(--amber)', body)}`;
 }
 
 function forming(s) {
