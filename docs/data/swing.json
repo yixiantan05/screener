@@ -1,9 +1,9 @@
 {
  "as_of": "2026-12-24",
- "built": "2026-12-26T05:55+00:00",
+ "built": "2026-12-26T06:05+00:00",
  "market": "QQQ",
  "market_uptrend": true,
- "scanned": 1957,
+ "scanned": 1956,
  "indexes": [
   {
    "ticker": "QQQ",
@@ -349,9 +349,9 @@
    "r20": 7.72,
    "r60": -14.27,
    "small_caps": {
-    "stocks": 213,
+    "stocks": 212,
     "breadth": 37,
-    "r20": 6.07,
+    "r20": 6.09,
     "subs": [
      {
       "name": "Computer peripheral equipment",
@@ -657,10 +657,10 @@
      },
      {
       "name": "Software",
-      "n": 57,
-      "r5": 1.53,
-      "r20": 0.17,
-      "r60": 4.81,
+      "n": 56,
+      "r5": 1.57,
+      "r20": 0.18,
+      "r60": 5.15,
       "breadth": 39,
       "state": "Mixed",
       "leaders": [
@@ -3837,22 +3837,16 @@
  ],
  "FORMING": [
   {
-   "ticker": "INDP",
-   "close": 3.45,
-   "adx": 27.5,
-   "surge_date": "2026-12-14",
-   "surge_gain_pct": 19.7,
-   "pct_above_ema9": -10.0,
-   "name": "Indaptus Therapeutics Inc",
-   "sector": "Health Care"
-  },
-  {
    "ticker": "PLAY",
    "close": 9.44,
    "adx": 23.8,
    "surge_date": "2026-12-15",
    "surge_gain_pct": 18.6,
    "pct_above_ema9": 21.5,
+   "ema9": 7.77,
+   "ema21": 7.13,
+   "status": "above",
+   "failed_bounce": null,
    "name": "Dave And Busters Entertainment",
    "sector": "Consumer Discretionary"
   },
@@ -3863,6 +3857,10 @@
    "surge_date": "2026-12-15",
    "surge_gain_pct": 16.5,
    "pct_above_ema9": 6.3,
+   "ema9": 24.21,
+   "ema21": 22.09,
+   "status": "above",
+   "failed_bounce": null,
    "name": "Relay Therapeutics",
    "sector": "Health Care"
   },
@@ -3873,6 +3871,10 @@
    "surge_date": "2026-12-15",
    "surge_gain_pct": 14.1,
    "pct_above_ema9": 2.2,
+   "ema9": 9.11,
+   "ema21": 8.82,
+   "status": "above",
+   "failed_bounce": null,
    "name": "Seacor Marine Holdings Inc",
    "sector": "Energy"
   },
@@ -3883,6 +3885,10 @@
    "surge_date": "2026-12-23",
    "surge_gain_pct": 11.9,
    "pct_above_ema9": 7.7,
+   "ema9": 5.23,
+   "ema21": 4.88,
+   "status": "above",
+   "failed_bounce": null,
    "name": "New Era Energy And Digital Inc",
    "sector": "Energy"
   },
@@ -3893,17 +3899,11 @@
    "surge_date": "2026-12-17",
    "surge_gain_pct": 11.7,
    "pct_above_ema9": 8.3,
+   "ema9": 4.03,
+   "ema21": 3.97,
+   "status": "above",
+   "failed_bounce": null,
    "name": "Tpg Mortgage Investment Trust Inc",
-   "sector": "Financials"
-  },
-  {
-   "ticker": "SEVN",
-   "close": 7.08,
-   "adx": 24.9,
-   "surge_date": "2026-12-11",
-   "surge_gain_pct": 11.4,
-   "pct_above_ema9": 3.6,
-   "name": "Seven Hills Realty Trust",
    "sector": "Financials"
   },
   {
@@ -3913,8 +3913,40 @@
    "surge_date": "2026-12-17",
    "surge_gain_pct": 11.0,
    "pct_above_ema9": 10.5,
+   "ema9": 10.1,
+   "ema21": 9.33,
+   "status": "above",
+   "failed_bounce": null,
    "name": "Eastman Kodak",
    "sector": "Information Technology"
+  },
+  {
+   "ticker": "SEVN",
+   "close": 7.08,
+   "adx": 24.9,
+   "surge_date": "2026-12-11",
+   "surge_gain_pct": 11.4,
+   "pct_above_ema9": 3.6,
+   "ema9": 6.83,
+   "ema21": 6.68,
+   "status": "above",
+   "failed_bounce": "2026-12-21",
+   "name": "Seven Hills Realty Trust",
+   "sector": "Financials"
+  },
+  {
+   "ticker": "INDP",
+   "close": 3.45,
+   "adx": 27.5,
+   "surge_date": "2026-12-14",
+   "surge_gain_pct": 19.7,
+   "pct_above_ema9": -10.0,
+   "ema9": 3.83,
+   "ema21": 3.8,
+   "status": "below",
+   "failed_bounce": "2026-12-18",
+   "name": "Indaptus Therapeutics Inc",
+   "sector": "Health Care"
   }
  ]
 }
