@@ -2,7 +2,7 @@
 
 A swing and day-trading screener website that updates itself on GitHub for free.
 
-- **Swing screener**: scans the Russell 2000 (`universe.csv`) after every US close (6:15am Singapore, Tue–Sat). Tabs: Market (with a position-size calculator), Triggered, Waiting, Forming, Sectors, News, History, plus a candlestick chart for each listed stock. Each stock shows its sector trend, the IWM trend and its next earnings date.
+- **Swing screener**: scans every eligible US stock after every US close (6:15am Singapore, Tue–Sat). Tabs: Market (with a position-size calculator), Triggered, Waiting, Forming, Sectors, News, History, plus a candlestick chart for each listed stock. Each stock shows its sector trend, the IWM trend and its next earnings date.
 - **Day trading screener**: a pre-market scan of all US stocks (8pm–10:20pm Singapore in US winter, Mon–Fri). Tabs: Top gappers, High-of-day momentum, News & halts. The scan uses Ross Cameron's 5 pillars.
 
 ## Set it up (about 15 minutes)
@@ -43,7 +43,8 @@ It opens full screen like an app. Data refreshes every time you open it.
 - **The day scan is pre-market only, not a live scanner.** It also can't play sounds the instant a stock breaks out. Yahoo's float figures are approximate. Use it to build your watchlist before the open, and use your broker's live scanner to enter.
 - **GitHub can start scheduled runs 5–20 minutes late.**
 - **GitHub pauses schedules after 60 days with no activity in the repository.** If the site stops updating, go to **Actions** and re-enable the workflows.
-- **Universe:** the swing scan uses the Russell 2000 list in `universe.csv`. In a 2023–2026 backtest, the same rules made +0.19R a trade on Russell 2000 stocks but −0.09R on other US stocks, so the wider scan is off by default. To try it, change `python scripts/build_swing.py` to `python scripts/build_swing.py --scope us` in `.github/workflows/swing.yml`. Refresh `universe.csv` from the iShares IWM holdings page after each Russell reconstitution.
+- **Universe (26 Dec 2026 rules):** all US-listed stocks in every sector, with market cap $100M–10B, price $2–50, US$1M+ and 200k+ shares traded a day. Stocks in the sectors that did best in the backtest (tech, industrials, energy, and health care in the Russell 2000 `universe.csv`) get a "Strong sector" badge; others get "Weak sector". Sector and market cap come from the Nasdaq symbol lists. To scan the Russell 2000 only, use `python scripts/build_swing.py --scope r2k` in `.github/workflows/swing.yml`. Refresh `universe.csv` from the iShares IWM holdings page after each Russell reconstitution.
+- **Market and money rules:** QQQ and IWM must both be in uptrends for new trades. Risk 3% a trade, stop 12–20% below entry (or the swing low in between), max 10 open and 5 new a week. Idle money goes in QQQ while QQQ is above its 200-day SMA, otherwise cash: the Market banner shows which.
 - **Changing the rules:**
   - Swing rules are in `scripts/screener.py` (`RULES`).
   - Day pillars are in `scripts/build_day.py` (`P`).

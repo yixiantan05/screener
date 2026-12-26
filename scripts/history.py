@@ -4,7 +4,7 @@ rulebook's exits, so the site keeps a live track record (docs/data/history.json)
 
 Rules applied (same as the backtest):
 - Entry at the next day's open after the signal.
-- Stop = lower of (swing low x 0.995) and (fill x 0.88), set from the actual fill.
+- Stop = lower of (swing low x 0.995) and (fill x 0.88), but no lower than fill x 0.80, set from the actual fill.
 - Sell half at fill + 3R; then the stop on the rest moves to fill + 1R.
 - A close below the 21 EMA, or 30 trading days held, sells the rest at the next open.
 - If a day's range touches both the stop and the target, the stop is assumed first (conservative).
@@ -46,7 +46,7 @@ def follow(t, d):
         return t
     fill = float(d.open.iat[0])
     sl = t.get('swing_low') or t.get('est_stop') or fill * 0.88
-    stop = min(float(sl) * 0.995 if t.get('swing_low') else float(sl), fill * 0.88)
+    stop = max(min(float(sl) * 0.995 if t.get('swing_low') else float(sl), fill * 0.88), fill * 0.80)
     risk = fill - stop
     target = fill + 3 * risk
     exits, left, half, exit_next = [], 1.0, False, None

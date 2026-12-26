@@ -1,5 +1,5 @@
 """
-yx swing screener: checks every stock in a universe file against the 18 Dec 2026 swing rules.
+yx swing screener: checks every stock in a universe file against the 26 Dec 2026 swing rules.
 
 Run after the US close:
     python screener.py                    # downloads prices from Yahoo Finance
@@ -19,10 +19,16 @@ import argparse, json, os, sys, datetime as dt
 import numpy as np, pandas as pd
 
 RULES = dict(cvd_mode='EMA', cvd_period=21, require_cvd=True,
-             min_price=2.0, max_price=50.0, min_dollar_vol=1_000_000,
+             min_price=2.0, max_price=50.0, min_dollar_vol=1_000_000, min_share_vol=200_000,
              surge_window=8, surge_vol_x=3.0, surge_min=0.10, surge_max=0.25,
-             adx_min=30, adx_max=50, trig_vol_x=1.5, min_stop=0.12,
-             risk_sgd=3000, market='QQQ')
+             adx_min=30, adx_max=50, trig_vol_x=1.5, min_stop=0.12, max_stop=0.20,
+             risk_pct=3.0, max_open=10, max_week=5, require_iwm=True,
+             market='QQQ', idle='QQQ', idle_sma=200)
+
+
+def stop_price(swing_low, entry, r=RULES):
+    """Lower of (swing low x 0.995) and 12% below entry, but never more than 20% below entry."""
+    return max(min(swing_low * 0.995, entry * (1 - r['min_stop'])), entry * (1 - r['max_stop']))
 
 
 def indicators(d):
@@ -71,6 +77,8 @@ def check(tk, d, r=RULES):
         return None
     if not (d.dvol20.iat[n - 1] >= r['min_dollar_vol']):
         return None
+    if not (d.vol20.iat[n - 1] >= r['min_share_vol']):
+        return None
     if not (x.close > x.sma50 and x.ema9 > x.ema21):
         return None
     info = dict(ticker=tk, close=round(float(x.close), 2), adx=round(float(x.adx), 1),
@@ -87,13 +95,13 @@ def check(tk, d, r=RULES):
                 and (x.cvd > 0 or not r['require_cvd']):
             hi_idx = int(np.argmax(d.high.iloc[max(0, b - 15): b + 1].values)) + max(0, b - 15)
             swing_low = float(d.low.iloc[hi_idx: b + 1].min())
-            stop = min(swing_low * 0.995, float(x.close) * (1 - r['min_stop']))
+            stop = stop_price(swing_low, float(x.close), r)
             risk_ps = float(x.close) - stop
             info.update(bounce_date=str(d.date.iat[b].date()), bounce_high=round(float(d.high.iat[b]), 2),
                         swing_low=round(swing_low, 4), stop=round(stop, 2), stop_pct=round(risk_ps / float(x.close) * 100, 1),
                         target_3R=round(float(x.close) + 3 * risk_ps, 2),
                         trig_vol_x=round(float(x.volume / x.vol20), 1),
-                        note='Est. from today\'s close: recalc stop from your actual fill (min 12% below entry).')
+                        note='Est. from today\'s close: recalc the stop from your actual fill (12–20% below entry, or the swing low in between).')
             return 'TRIGGERED', info
     # WAITING: bounce in the last 0-2 bars (could still trigger), with a recent surge
     for back in (0, 1, 2):
@@ -102,7 +110,7 @@ def check(tk, d, r=RULES):
             entry = float(d.high.iat[b])
             hi_idx = int(np.argmax(d.high.iloc[max(0, b - 15): b + 1].values)) + max(0, b - 15)
             swing_low = float(d.low.iloc[hi_idx: b + 1].min())
-            stop = min(swing_low * 0.995, entry * (1 - r['min_stop']))
+            stop = stop_price(swing_low, entry, r)
             info.update(stop=round(stop, 2), stop_pct=round((entry - stop) / entry * 100, 1),
                         target_3R=round(entry + 3 * (entry - stop), 2), swing_low=round(swing_low, 4))
             info.update(bounce_date=str(d.date.iat[b].date()), trigger_above=round(float(d.high.iat[b]), 2),

@@ -22,7 +22,7 @@ function setAcct(v) { try { localStorage.setItem(ACC_KEY, JSON.stringify(v)); } 
 function sizeFor(entry, stop) {
   const a = getAcct();
   if (!a.size || !(entry > stop)) return null;
-  const risk = a.size * (a.pct || 2) / 100, cap = Math.floor(a.size * 0.30 / entry);
+  const risk = a.size * (a.pct || 3) / 100, cap = Math.floor(a.size * 0.30 / entry);
   let sh = Math.floor(risk / (entry - stop)); const capped = sh > cap; sh = Math.min(sh, cap);
   return { sh, value: sh * entry, pct: sh * entry / a.size * 100, risk: sh * (entry - stop), capped };
 }
@@ -30,6 +30,8 @@ const sharesCell = (entry, stop) => { const z = sizeFor(entry, stop); return z ?
 const pill = (txt, c, bg) => `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;color:${c};background:${bg};margin:1px 2px 1px 0">${txt}</span>`;
 function flags(x) {
   let h = '';
+  if (x.core_sector === true) h += pill('Strong sector', 'var(--green)', 'var(--green-bg)');
+  else if (x.core_sector === false) h += pill('Weak sector', 'var(--amber)', 'var(--line2)');
   if (x.sector_etf) h += x.sector_up ? pill(`${x.sector_etf} ↑`, 'var(--green)', 'var(--green-bg)') : pill(`${x.sector_etf} ↓`, 'var(--red)', 'var(--red-bg)');
   if (x.cvd != null) h += x.cvd_ok ? pill('CVD +', 'var(--green)', 'var(--green-bg)') : pill('CVD −', 'var(--red)', 'var(--red-bg)');
   if (x.iwm_up === false) h += pill('IWM ↓', 'var(--red)', 'var(--red-bg)');
@@ -57,10 +59,15 @@ function header(mode, tab, s, d) {
 
 function banner(s) {
   const iwm = s.indexes.find(x => x.ticker === 'IWM');
-  const iwmLine = iwm ? `<p class="sub" style="margin-top:6px">IWM (small caps): <b style="color:${iwm.state === 'Uptrend' ? 'var(--green)' : 'var(--red)'}">${iwm.state}</b>${iwm.state === 'Uptrend' ? '' : ' · in the backtest, trades taken while IWM was not in an uptrend averaged −0.34R'}</p>` : '';
-  return (s.market_uptrend
-    ? `<section class="banner on"><span class="dot" style="background:var(--green);width:12px;height:12px"></span><div><p><b>Market filter on: QQQ is in an uptrend</b></p><p class="sub">Long swing trades allowed. Max 5 open positions, 3 new trades a week.</p></div></section>`
-    : `<section class="banner off"><span class="dot" style="background:var(--red);width:12px;height:12px"></span><div><p><b>Market filter off: QQQ is not in an uptrend</b></p><p class="sub">No new long swing trades. Triggers are held back until QQQ is back in an uptrend.</p></div></section>`).replace('</div></section>', iwmLine + '</div></section>');
+  const iwmUp = iwm ? iwm.state === 'Uptrend' : true;
+  const on = s.market_uptrend && iwmUp;
+  const iwmLine = iwm ? `<p class="sub" style="margin-top:6px">IWM (small caps, must be in an uptrend): <b style="color:${iwmUp ? 'var(--green)' : 'var(--red)'}">${iwm.state}</b></p>` : '';
+  const id = s.idle;
+  const idleLine = id ? `<p class="sub" style="margin-top:6px">Idle money: <b style="color:${id.hold === 'QQQ' ? 'var(--green)' : 'var(--amber)'}">${id.hold === 'QQQ' ? 'Hold QQQ' : 'Hold cash'}</b> · QQQ ${fx(id.close)} is ${id.close > id.sma200 ? 'above' : 'below'} its 200-day SMA (${fx(id.sma200)})</p>` : '';
+  const why = !s.market_uptrend ? 'QQQ is not in an uptrend' : 'IWM is not in an uptrend';
+  return (on
+    ? `<section class="banner on"><span class="dot" style="background:var(--green);width:12px;height:12px"></span><div><p><b>Market filter on: QQQ and IWM are in uptrends</b></p><p class="sub">Long swing trades allowed. Risk 3% a trade, max 10 open, 5 new trades a week.</p></div></section>`
+    : `<section class="banner off"><span class="dot" style="background:var(--red);width:12px;height:12px"></span><div><p><b>Market filter off: ${why}</b></p><p class="sub">No new long swing trades. Triggers are held back until QQQ and IWM are both in uptrends.</p></div></section>`).replace('</div></section>', iwmLine + idleLine + '</div></section>');
 }
 
 /* ---------- swing pages ---------- */
@@ -80,8 +87,8 @@ function market(s) {
   ${stat('Forming', s.FORMING.length, 'var(--blue)', 'Surged, not yet back to the EMAs', 'forming')}
   ${stat('Sectors in uptrend', lead.length, 'var(--text)', esc(lead.slice(0, 3).join(', ') || 'None'), 'sectors')}</div>
   <section class="card pad" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center"><div style="flex:1 1 380px">
-  <h2>Today's playbook: ${s.market_uptrend ? 'uptrend' : 'no uptrend'}</h2>
-  <p class="muted" style="font-size:14px;margin-top:4px">${s.market_uptrend ? 'Take triggers that pass every rule (CVD included) at the next open.' : 'Mostly cash. Build the leaders list (stocks holding above their 50 SMA while the market falls) so you are ready when QQQ turns up.'}</p></div>
+  <h2>Today's playbook: ${s.market_uptrend && s.iwm_uptrend !== false ? 'uptrend' : 'no uptrend'}</h2>
+  <p class="muted" style="font-size:14px;margin-top:4px">${s.market_uptrend ? 'Take triggers that pass every rule (CVD and IWM included) at the next open. Sell just enough QQQ to pay for each one.' : 'Mostly cash. Build the leaders list (stocks holding above their 50 SMA while the market falls) so you are ready when QQQ turns up.'}</p></div>
   <a class="btn" href="#/swing/sectors">See leading sectors</a></section>
   ${acctCard()}`;
 }
@@ -89,14 +96,14 @@ function acctCard() {
   const a = getAcct();
   setTimeout(() => {
     const f = document.getElementById('acct');
-    if (f) f.onsubmit = e => { e.preventDefault(); setAcct({ size: +f.size.value || 0, pct: +f.pct.value || 2 }); route(); };
+    if (f) f.onsubmit = e => { e.preventDefault(); setAcct({ size: +f.size.value || 0, pct: +f.pct.value || 3 }); route(); };
   });
   return `<section class="card pad"><h2>Position size</h2><p class="muted" style="margin:4px 0 12px">Used for the share counts on Triggered, Waiting and each chart: shares = account × risk % ÷ (entry − stop), capped so no position is over 30% of the account. Saved on this device only.</p>
   <form id="acct" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
     <label class="muted">Account size (US$)<br><input name="size" type="number" inputmode="decimal" min="0" step="100" value="${a.size || ''}" placeholder="e.g. 145000" style="margin-top:4px;padding:10px;border-radius:8px;border:1px solid var(--btn);background:var(--bg);color:var(--text);width:160px;font:inherit"></label>
-    <label class="muted">Risk per trade (%)<br><input name="pct" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" value="${a.pct || 2}" style="margin-top:4px;padding:10px;border-radius:8px;border:1px solid var(--btn);background:var(--bg);color:var(--text);width:100px;font:inherit"></label>
+    <label class="muted">Risk per trade (%)<br><input name="pct" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" value="${a.pct || 3}" style="margin-top:4px;padding:10px;border-radius:8px;border:1px solid var(--btn);background:var(--bg);color:var(--text);width:100px;font:inherit"></label>
     <button class="btn" type="submit" style="background:var(--accent);border-color:var(--accent);color:#fff">Save</button>
-  </form>${a.size ? `<p class="muted" style="margin-top:10px">Risking about US$${Math.round(a.size * (a.pct || 2) / 100).toLocaleString()} a trade.</p>` : ''}</section>`;
+  </form>${a.size ? `<p class="muted" style="margin-top:10px">Risking about US$${Math.round(a.size * (a.pct || 3) / 100).toLocaleString()} a trade.</p>` : ''}</section>`;
 }
 
 function triggered(s) {
@@ -253,7 +260,7 @@ async function chartPage(s, tk) {
   const plan = L ? `<section class="card pad"><h2 style="margin-bottom:12px">Trade plan if it triggers</h2><div class="plan">
       ${mk('Entry (est.)', fx(L.entry))}${mk(`Stop (−${fx((1 - L.stop / L.entry) * 100, 1)}%)`, fx(L.stop), 'var(--red)')}
       ${mk('Sell half at 3R', fx(L.target), 'var(--green)')}${mk('Risk per share', fx(L.entry - L.stop))}${(() => { const z = sizeFor(L.entry, L.stop); return z ? mk('Shares', z.sh.toLocaleString()) + mk('Position', '$' + Math.round(z.value).toLocaleString() + ' (' + z.pct.toFixed(0) + '%)') : mk('Shares', '<a href="#/swing/market" style="font-size:14px">set account</a>'); })()}</div>
-      <p class="muted" style="margin-top:12px">Shares = your account × risk % ÷ risk per share, max 30% of the account. Recalculate the stop from your actual fill. Sell the rest on a close below the 21 EMA or after 30 days.</p></section>`
+      <p class="muted" style="margin-top:12px">Shares = your account × risk % ÷ risk per share, max 30% of the account. Recalculate the stop from your actual fill: 12–20% below it, or the swing low in between. Sell the rest on a close below the 21 EMA or after 30 days.</p></section>`
     : `<section class="card pad"><h2 style="margin-bottom:12px">What to wait for</h2><div class="plan">${mk('9 EMA', fx(c.ema_now.ema9), 'var(--blue)')}${mk('21 EMA', fx(c.ema_now.ema21), 'var(--amber)')}</div>
       <p class="muted" style="margin-top:12px">A low within 1% of either line with a close above it is a bounce candle. The stock then moves to Waiting.</p></section>`;
   const surges = c.markers.filter(m => m.kind === 'surge').map(m => day(m.time)).join(', ');

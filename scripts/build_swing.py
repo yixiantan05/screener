@@ -15,7 +15,7 @@ import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import screener as s
 from summarise import why_it_matters
-from universe import load_universe, industries
+from universe import load_universe, industries, eligible, is_core
 import history as H
 
 INDEXES = {'QQQ': 'Nasdaq 100', 'SPY': 'S&P 500', 'IWM': 'Russell 2000'}
@@ -43,11 +43,11 @@ def trend(d):
 
 
 def stop_for(d, b, entry):
-    """Stop under the pullback swing low (swing high within 15 bars before the bounce), at least 12% below entry."""
+    """Stop under the pullback swing low (swing high within 15 bars before the bounce), 12–20% below entry."""
     lo = max(0, b - 15)
     hi_idx = int(np.argmax(d.high.iloc[lo:b + 1].values)) + lo
     swing_low = float(d.low.iloc[hi_idx:b + 1].min())
-    return min(swing_low * 0.995, entry * (1 - s.RULES['min_stop']))
+    return s.stop_price(swing_low, entry)
 
 
 def chart_json(tk, d, info, kind, name, market_up):
@@ -65,6 +65,9 @@ def chart_json(tk, d, info, kind, name, market_up):
     adx_ok = s.RULES['adx_min'] <= x.adx <= s.RULES['adx_max']
     checks = [[f"Price ${s.RULES['min_price']:g}–${s.RULES['max_price']:g}", f'{x.close:.2f}', 'ok'],
               ['US$1M+ traded a day', f'${d.dvol20.iat[n - 1] / 1e6:.1f}M', 'ok'],
+              ['200k+ shares a day', f'{d.vol20.iat[n - 1] / 1e3:,.0f}k', 'ok'],
+              ['Market cap $100M–10B', f"{'$' + format(info['mcap'] / 1e9, '.2f') + 'B' if info.get('mcap') else 'Russell 2000 member'}", 'ok'],
+              ['Strong backtest sector (tech, industrials, energy; health care in the Russell 2000)', info.get('nsector', '') or '–', 'ok' if info.get('core_sector') else 'no'],
               ['Above 50 SMA, 9 EMA > 21 EMA', '', 'ok'],
               ['Surge in last 8 days (3×, +10–25%)', '', 'ok']]
     if kind in ('waiting', 'triggered'):
@@ -93,7 +96,7 @@ def chart_json(tk, d, info, kind, name, market_up):
         checks.append(['ADX 30–50', f'{x.adx:.1f}', 'ok' if adx_ok else 'no'])
     if info.get('sector_etf'):
         checks.append([f"Sector ({info['sector_etf']}) in uptrend", 'yes' if info.get('sector_up') else 'no', 'ok' if info.get('sector_up') else 'no'])
-    checks.append(['IWM uptrend', 'yes' if info.get('iwm_up') else 'no', 'ok' if info.get('iwm_up') else 'no'])
+    checks.append(['IWM uptrend (must)', 'yes' if info.get('iwm_up') else 'no', 'ok' if info.get('iwm_up') else 'no'])
     if info.get('earnings'):
         dd = info.get('earnings_days')
         checks.append(['No earnings within 7 trading days', f"{pd.Timestamp(info['earnings']).strftime('%-d %b')} (in {dd} days)", 'no' if dd is not None and dd <= 7 else 'ok'])
@@ -205,16 +208,25 @@ def fetch_news(tags, max_per=3, days=7):
 def main():
     ap = argparse.ArgumentParser()
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    ap.add_argument('--scope', default='r2k', choices=['r2k', 'us'],
-                    help='r2k = the Russell 2000 list in universe.csv (default; backtested). us = all US stocks $1.5–55 '
-                         '(tested worse: stocks outside the Russell 2000 averaged −0.09R a trade with these rules)')
+    ap.add_argument('--scope', default='us', choices=['r2k', 'us'],
+                    help='us = all US stocks, every sector (default), r2k = the Russell 2000 list in universe.csv only. '
+                         'Either way only stocks with a market cap of $100M–10B are scanned. Sectors that did well in the '
+                         'backtest are marked with a badge, not filtered')
     ap.add_argument('--local', help='folder of CSVs instead of downloading (no news)')
     ap.add_argument('--out', default=os.path.join(root, 'docs', 'data'))
     a = ap.parse_args()
     u = load_universe(root, 'r2k' if a.local else a.scope)
     u = u[~u.Ticker.isin(['nan', '-'])]
+    n0 = len(u)
+    u = eligible(u)
+    print(f'universe: {n0} stocks, {len(u)} pass the market-cap rule')
+    mcaps = dict(zip(u.Ticker, pd.to_numeric(u.get('MarketCap'), errors='coerce'))) if 'MarketCap' in u else {}
+    nsec = dict(zip(u.Ticker, u.NSector))
+    inr2k = dict(zip(u.Ticker, u.InR2K)) if 'InR2K' in u else {}
     names = dict(zip(u.Ticker, u.Name.astype(str)))
-    sectors = dict(zip(u.Ticker, u.Sector.fillna('').astype(str)))
+    NASDAQ_TO_GICS = {'Technology': 'Information Technology', 'Finance': 'Financials', 'Basic Materials': 'Materials',
+                      'Telecommunications': 'Communication'}
+    sectors = {t: (x if x in GICS_TO_ETF else NASDAQ_TO_GICS.get(x, x)) for t, x in zip(u.Ticker, u.Sector.fillna('').astype(str))}
     tickers = sorted(set(u.Ticker))
     hist_path = os.path.join(a.out, 'history.json')
     hist = H.load(hist_path)
@@ -238,15 +250,19 @@ def main():
         if hit:
             hit[1]['name'] = names.get(t, t)
             hit[1]['sector'] = sectors.get(t, '')
+            hit[1]['nsector'] = nsec.get(t, '')
+            hit[1]['core_sector'] = is_core(nsec.get(t, ''), inr2k.get(t, False))
+            mc = mcaps.get(t)
+            hit[1]['mcap'] = None if mc is None or pd.isna(mc) else float(mc)
             res[hit[0]].append(hit[1])
             data[t] = d
-    if not up:
-        res['TRIGGERED'] = []
+    iwm_up = 'IWM' in mkt and trend(mkt['IWM'])['state'] == 'Uptrend'
+    if not up or (s.RULES['require_iwm'] and not iwm_up):
+        res['TRIGGERED'] = []  # market rule: QQQ and IWM must both be in uptrends
     res['WAITING'].sort(key=lambda x: (not x['adx_ok'], x['trigger_above'] / x['close']))
     order = {'above': 0, 'between': 1, 'below': 2}
     res['FORMING'] = sorted(res['FORMING'], key=lambda x: (order.get(x.get('status'), 0), x.get('failed_bounce') is not None, -x['surge_gain_pct']))[:25]
 
-    iwm_up = 'IWM' in mkt and trend(mkt['IWM'])['state'] == 'Uptrend'
     sec_state = {etf: trend(mkt[etf])['state'] for etf in SECTORS if etf in mkt}
     listed = res['TRIGGERED'] + res['WAITING'] + res['FORMING']
     ed = {} if a.local else earnings_dates([x['ticker'] for x in listed])
@@ -274,6 +290,10 @@ def main():
     out = dict(as_of=str(last.date()), built=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),
                market=s.RULES['market'], market_uptrend=up, scanned=len(prices), indexes=idx, sectors=sec, **res)
     out['iwm_uptrend'] = iwm_up
+    q = mkt[s.RULES['idle']].close
+    sma = q.rolling(s.RULES['idle_sma']).mean().iat[-1]
+    out['idle'] = dict(ticker=s.RULES['idle'], close=r2(q.iat[-1]), sma200=r2(sma),
+                       hold=s.RULES['idle'] if not pd.isna(sma) and q.iat[-1] > sma else 'Cash')
     H.add_signals(hist, res['TRIGGERED'], out['as_of'], dict(iwm_up=iwm_up))
     for t in hist['trades']:
         if t['status'] != 'closed' and t['ticker'] in data_all:
@@ -296,7 +316,8 @@ def main():
         json.dump(dict(built=out['built'], items=news), open(os.path.join(a.out, 'news.json'), 'w'), indent=1)
         print(f'news: {len(news)} items')
 
-    lines = [f'Swing screener {out["as_of"]}', f"QQQ uptrend: {'YES' if up else 'NO - no new longs'}", '']
+    lines = [f'Swing screener {out["as_of"]}', f"QQQ uptrend: {'YES' if up else 'NO - no new longs'}",
+             f"IWM uptrend: {'YES' if iwm_up else 'NO - no new longs'}", f"Idle money: {out['idle']['hold']}", '']
     for k in res:
         lines.append(f'{k} ({len(res[k])}): ' + ', '.join(x['ticker'] for x in res[k]))
     site = os.environ.get('SITE_URL')
