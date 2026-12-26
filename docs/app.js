@@ -118,7 +118,7 @@ function forming(s) {
   const rows = s.FORMING.map(x => { const st = ST[x.status] || ST.above; return `<tr><th>${tkLink(x.ticker)}</th><td><span style="color:${st[1]};font-weight:600">${st[0]}</span><div class="muted" style="font-size:12px">${st[2]}${x.failed_bounce ? ` · bounce on ${day(x.failed_bounce)} failed` : ''}</div></td><td style="white-space:normal;min-width:110px">${flags(x)}</td><td class="r">${fx(x.close)}</td><td class="r">${fx(x.pct_above_ema9, 1)}%</td><td>${day(x.surge_date)}</td><td class="r up">+${fx(x.surge_gain_pct, 1)}%</td><td class="r">${fx(x.adx, 1)}</td><td class="hide-sm">${esc(x.name)}</td></tr>`; }).join('');
   const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Where it is</th><th>Flags</th><th class="r">Close</th><th class="r">vs 9 EMA</th><th>Surge day</th><th class="r">Surge gain</th><th class="r">ADX</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : empty('No recent surges', 'Stocks appear here the day they surge on 3× volume and +10–25%.');
-  return `<h1>Forming</h1>${section(`${s.FORMING.length} stocks`, 'Surged in the last 10 days. Sorted by setup quality: above the EMAs first, then between them, then below the 21 EMA. Tap a ticker for its chart.', 'var(--blue)', body)}`;
+  return `<h1>Forming</h1>${section(`${s.FORMING.length} stocks`, 'Surged in the last 8 days. Sorted by setup quality: above the EMAs first, then between them, then below the 21 EMA. Tap a ticker for its chart.', 'var(--blue)', body)}`;
 }
 
 function sectors(s) {

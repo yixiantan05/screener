@@ -66,7 +66,7 @@ def chart_json(tk, d, info, kind, name, market_up):
     checks = [[f"Price ${s.RULES['min_price']:g}–${s.RULES['max_price']:g}", f'{x.close:.2f}', 'ok'],
               ['US$1M+ traded a day', f'${d.dvol20.iat[n - 1] / 1e6:.1f}M', 'ok'],
               ['Above 50 SMA, 9 EMA > 21 EMA', '', 'ok'],
-              ['Surge in last 10 days (3×, +10–25%)', '', 'ok']]
+              ['Surge in last 8 days (3×, +10–25%)', '', 'ok']]
     if kind in ('waiting', 'triggered'):
         b = int(d.index[d.date.dt.strftime('%Y-%m-%d') == info['bounce_date']][0])
         out['markers'].append(dict(time=info['bounce_date'], kind='bounce'))

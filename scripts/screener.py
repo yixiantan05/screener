@@ -20,7 +20,7 @@ import numpy as np, pandas as pd
 
 RULES = dict(cvd_mode='EMA', cvd_period=21, require_cvd=True,
              min_price=2.0, max_price=50.0, min_dollar_vol=1_000_000,
-             surge_window=10, surge_vol_x=3.0, surge_min=0.10, surge_max=0.25,
+             surge_window=8, surge_vol_x=3.0, surge_min=0.10, surge_max=0.25,
              adx_min=30, adx_max=50, trig_vol_x=1.5, min_stop=0.12,
              risk_sgd=3000, market='QQQ')
 
@@ -109,7 +109,7 @@ def check(tk, d, r=RULES):
                         need_volume=int(r['trig_vol_x'] * x.vol20),
                         adx_ok=bool(r['adx_min'] <= x.adx <= r['adx_max']))
             return 'WAITING', info
-    # FORMING: surge in the last 10 days, uptrend, not yet back at the EMAs
+    # FORMING: surge in the last 8 days, uptrend, not yet back at the EMAs
     if d.surge.iloc[n - r['surge_window']: n + 1].any():
         sidx = int(np.where(d.surge.iloc[n - r['surge_window']: n + 1].values)[0][-1]) + n - r['surge_window']
         e9, e21, c = float(x.ema9), float(x.ema21), float(x.close)
