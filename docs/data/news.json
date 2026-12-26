@@ -1,14 +1,50 @@
 {
- "built": "2026-12-25T02:39+00:00",
+ "built": "2026-12-26T02:24+00:00",
  "items": [
   {
    "ticker": "SPY",
    "tag": "Market",
-   "title": "S&P 500 Gains For Second Straight Week As Investors Brace For Year-End Rally \u2014 SPCX, MRNA, ANT, BE, VKTX In Focus",
-   "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-gains-for-second-straight-week-as-investors-brace-for-year-end-rally-spcx-mrna-ant-be-vktx-in-focus/cNdlBNYRaJH",
-   "source": "Stocktwits",
-   "time": "2026-12-24T23:48:01+00:00",
-   "summary": "President Donald Trump told NBC News on Thursday that he does not plan to veto the sweeping export-control legislation."
+   "title": "Harry Markowitz Would Win a Nobel Prize for the Math of Investing. For His Own Retirement Account, He Skipped the Math and Split It 50/50",
+   "url": "https://247wallst.com/personal-finance/2026/12/25/harry-markowitz-would-win-a-nobel-prize-for-the-math-of-investing-for-his-own-retirement-account-he-skipped-the-math-and-split-it-50-50/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-25T20:59:03+00:00",
+   "summary": "He had the formulas that won him a Nobel Prize, yet when his own retirement money was on the line, he reached for something far simpler. His reason had nothing to do with math, and it may explain why your portfolio looks different than you planned."
+  },
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "The VIX Just Fell 59% in Five Weeks, the Biggest Five-Week Drop on Weekly Closes Since 1990",
+   "url": "https://247wallst.com/investing/2026/12/25/the-vix-just-fell-59-in-five-weeks-the-biggest-five-week-drop-on-weekly-closes-since-1990/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-25T20:32:44+00:00",
+   "summary": "Wall Street's fear gauge has collapsed at a pace not seen on weekly closes in 36 years, and history says stocks usually rally afterward. A few overlooked cases tell a darker story, and a January test looms."
+  },
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "Strategist Warns the S&P 500 Could Fall 15% Back to Its March Lows",
+   "url": "https://247wallst.com/investing/2026/12/25/strategist-warns-the-sp-500-could-fall-15-back-to-its-march-lows/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-25T18:32:33+00:00",
+   "summary": "The index just ripped higher in seven sessions, yet one veteran strategist sees a trap forming: rising rates, a stalling economy, and earnings that hinge on two chipmakers. Her case has a surprising twist for 2027."
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "Invesco QQQ in 5 Years: What a $10,000 Stake Could Grow Into",
+   "url": "https://www.fool.com/investing/2026/12/25/invesco-qqq-in-5-years-what-a-usd10-000-stake-could-grow-into/",
+   "source": "Motley Fool",
+   "time": "2026-12-25T14:36:02+00:00",
+   "summary": "How much investors make on the fund over the next five years may depend in part on how well chipmakers hold on to their extraordinary profits."
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "$10,000 In A Savings Account Earned Just $37 In 2026. It Still Beat Bitcoin, Gold And Several Big Tech Stocks.",
+   "url": "https://www.ibtimes.com/savings-account-outperformed-bitcoin-gold-nvidia-2026-3811217",
+   "source": "International Business Times",
+   "time": "2026-12-25T11:11:01+00:00",
+   "summary": "Apple was the best-performing asset examined, while Ethereum produced the largest loss."
   },
   {
    "ticker": "KODK",
@@ -20,15 +56,6 @@
    "summary": "Retail investors pile into Xerox and Eastman Kodak Company shares as cyberattack fears fuel bets on paper records and microfilm backups."
   },
   {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "Halliburton Stock Is Up 7 Days in a Row and Still 29% Off Its High. Buy the Dip?",
-   "url": "https://247wallst.com/investing/2026/12/24/halliburton-stock-is-up-7-days-in-a-row-and-still-29-off-its-high-buy-the-dip/",
-   "source": "24/7 Wall St.",
-   "time": "2026-12-24T17:13:25+00:00",
-   "summary": "Halliburton has rallied seven straight sessions, and Wall Street sees plenty of room to run. But the stock's history of brutal collapses, plus a CEO handoff at a delicate moment, raises a harder question about what that gap is really worth."
-  },
-  {
    "ticker": "QQQ",
    "tag": "Market",
    "title": "Exchange-Traded Funds Higher as US Equities Rise Ahead of Holiday Weekend",
@@ -36,33 +63,6 @@
    "source": "MT Newswires",
    "time": "2026-12-24T17:12:08+00:00",
    "summary": "Broad Market Indicators Broad-market exchange-traded funds IWM and IVV rose. Actively traded I"
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "When Do I Have to Start Taking IRA Withdrawals?",
-   "url": "https://www.trefis.com/stock/spy/articles/638383/when-do-i-have-to-start-taking-ira-withdrawals/2026-12-24",
-   "source": "Trefis",
-   "time": "2026-12-24T16:55:24+00:00",
-   "summary": "If you're in your late fifties to early seventies and much of your savings sits in a traditional IRA, the tax rules will one day make you take some out each year. That day is close for some of you and years off for others. Unless you have already started, this December is for planning when your withdrawals begin, what a missed one costs and how you could take them."
-  },
-  {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "Can You Retire On The Nasdaq-100 Fund QQQ Alone?",
-   "url": "https://www.trefis.com/stock/qqq/articles/638384/can-you-retire-on-the-nasdaq-100-fund-qqq-alone/2026-12-24",
-   "source": "Trefis",
-   "time": "2026-12-24T16:50:12+00:00",
-   "summary": "You may be in your sixties, or close, with much of your savings in the Nasdaq-100 fund, QQQ. It holds the largest companies listed on the Nasdaq stock exchange. Once the paychecks stop, the question is whether it can pay your bills, and whether one fund should carry your whole retirement."
-  },
-  {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "Cliff Cornell and the Truth About Zoomer Wealth",
-   "url": "https://www.etf.com/sections/advisor-center/cliff-cornell-and-truth-about-zoomer-wealth?utm_source=yahoo-finance&utm_medium=rss&utm_campaign=yahoo-finance-rss",
-   "source": "etf.com",
-   "time": "2026-12-24T15:45:17+00:00",
-   "summary": "Five takeaways from Cliff Cornell, a 27-year-old advisor whose clients are 20-something professionals with big dreams and minimal assets."
   },
   {
    "ticker": "NUAI",
@@ -117,15 +117,6 @@
    "source": "Zacks",
    "time": "2026-12-23T16:00:05+00:00",
    "summary": "Does Seacor Marine (SMHI) have what it takes to be a top stock pick for momentum investors? Let's find out."
-  },
-  {
-   "ticker": "MITT",
-   "tag": "Forming",
-   "title": "TPG Mortgage Investment Trust (MITT) Stock Fair Value Moves Lower After Analyst Target Cuts",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/tpg-mortgage-investment-trust-mitt-021102186.html",
-   "source": "Simply Wall St.",
-   "time": "2026-12-19T02:11:02+00:00",
-   "summary": "Price targets for TPG Mortgage Investment Trust have shifted, with several firms now clustering in the US$5.50 to US$8.50 range and an updated fair value estimate of about US$7.17 instead of US$9.00. Analysts link these lower targets to a tougher mortgage market backdrop, tighter valuation assumptions and a more cautious stance on execution even as some still highlight company specific upside drivers. As you read on, you will see how this evolving narrative fits into your own view of risk,..."
   }
  ]
 }
