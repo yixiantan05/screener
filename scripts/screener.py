@@ -99,8 +99,12 @@ def check(tk, d, r=RULES):
     # FORMING: surge in the last 10 days, uptrend, not yet back at the EMAs
     if d.surge.iloc[n - r['surge_window']: n + 1].any():
         sidx = int(np.where(d.surge.iloc[n - r['surge_window']: n + 1].values)[0][-1]) + n - r['surge_window']
+        e9, e21, c = float(x.ema9), float(x.ema21), float(x.close)
+        status = 'above' if c > e9 * 1.01 else ('between' if c > e21 else 'below')
+        failed = [str(d.date.iat[i].date()) for i in range(sidx, n - 2) if d.bounce.iat[i]]
         info.update(surge_date=str(d.date.iat[sidx].date()), surge_gain_pct=round(float(d.ret.iat[sidx]) * 100, 1),
-                    pct_above_ema9=round(float(x.close / x.ema9 - 1) * 100, 1))
+                    pct_above_ema9=round((c / e9 - 1) * 100, 1), ema9=round(e9, 2), ema21=round(e21, 2),
+                    status=status, failed_bounce=failed[-1] if failed else None)
         return 'FORMING', info
     return None
 

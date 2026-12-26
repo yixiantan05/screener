@@ -80,7 +80,15 @@ def chart_json(tk, d, info, kind, name, market_up):
             checks.append(['Closed above bounce high on 1.5× volume', f"{info['trig_vol_x']}×", 'ok'])
     else:
         out['ema_now'] = dict(ema9=r2(x.ema9), ema21=r2(x.ema21))
-        checks.append(['Pullback to 9 or 21 EMA', f"{info['pct_above_ema9']}% above 9 EMA", 'wait'])
+        st = info.get('status', 'above')
+        if st == 'above':
+            checks.append(['Pullback to 9 or 21 EMA', f"{info['pct_above_ema9']}% above 9 EMA", 'wait'])
+        elif st == 'between':
+            checks.append(['Pullback to 9 or 21 EMA', f"between the EMAs: watch the 21 EMA ({info['ema21']:.2f})", 'wait'])
+        else:
+            checks.append(['Pullback to 9 or 21 EMA', f"below both: needs a close back above the 21 EMA ({info['ema21']:.2f})", 'no'])
+        if info.get('failed_bounce'):
+            checks.append(['Earlier bounce', f"{pd.Timestamp(info['failed_bounce']).strftime('%-d %b')} did not trigger", 'no'])
         checks.append(['ADX 30–50', f'{x.adx:.1f}', 'ok' if adx_ok else 'no'])
     checks.append(['CVD positive', 'check on chart', 'info'])
     checks.append(['QQQ uptrend', 'yes' if market_up else 'no', 'ok' if market_up else 'no'])
@@ -207,7 +215,8 @@ def main():
     if not up:
         res['TRIGGERED'] = []
     res['WAITING'].sort(key=lambda x: (not x['adx_ok'], x['trigger_above'] / x['close']))
-    res['FORMING'] = sorted(res['FORMING'], key=lambda x: -x['surge_gain_pct'])[:25]
+    order = {'above': 0, 'between': 1, 'below': 2}
+    res['FORMING'] = sorted(res['FORMING'], key=lambda x: (order.get(x.get('status'), 0), x.get('failed_bounce') is not None, -x['surge_gain_pct']))[:25]
 
     os.makedirs(os.path.join(a.out, 'charts'), exist_ok=True)
     for f in glob.glob(os.path.join(a.out, 'charts', '*.json')):
