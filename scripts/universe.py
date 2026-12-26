@@ -12,7 +12,7 @@ SRC = 'https://raw.githubusercontent.com/rreichel3/US-Stock-Symbols/main/{0}/{0}
 BAD = r'\bFund\b|Municipal|Acquisition Corp|Warrant|Units?\b|Rights?\b|Preferred|Notes|Debenture|Subordinated|Fixed|Floating'
 
 
-def us_stocks(min_price=1.5, max_price=25.0, min_dollar_vol=300_000):
+def us_stocks(min_price=1.5, max_price=55.0, min_dollar_vol=300_000):
     """DataFrame: Ticker, Name, Sector for US common stocks priced min–max with some trading."""
     rows = []
     for ex in ('nasdaq', 'nyse', 'amex'):

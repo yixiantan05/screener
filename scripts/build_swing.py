@@ -62,7 +62,7 @@ def chart_json(tk, d, info, kind, name, market_up):
                       for k in ('ema9', 'ema21', 'sma50')},
                markers=[dict(time=day(r.date), kind='surge') for r in t.itertuples() if r.surge])
     adx_ok = s.RULES['adx_min'] <= x.adx <= s.RULES['adx_max']
-    checks = [['Price $2–$20', f'{x.close:.2f}', 'ok'],
+    checks = [[f"Price ${s.RULES['min_price']:g}–${s.RULES['max_price']:g}", f'{x.close:.2f}', 'ok'],
               ['US$1M+ traded a day', f'${d.dvol20.iat[n - 1] / 1e6:.1f}M', 'ok'],
               ['Above 50 SMA, 9 EMA > 21 EMA', '', 'ok'],
               ['Surge in last 10 days (3×, +10–25%)', '', 'ok']]
@@ -174,7 +174,7 @@ def main():
     ap = argparse.ArgumentParser()
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ap.add_argument('--scope', default='r2k', choices=['r2k', 'us'],
-                    help='r2k = the Russell 2000 list in universe.csv (default; backtested). us = all US stocks $1.5–25 '
+                    help='r2k = the Russell 2000 list in universe.csv (default; backtested). us = all US stocks $1.5–55 '
                          '(tested worse: stocks outside the Russell 2000 averaged −0.09R a trade with these rules)')
     ap.add_argument('--local', help='folder of CSVs instead of downloading (no news)')
     ap.add_argument('--out', default=os.path.join(root, 'docs', 'data'))

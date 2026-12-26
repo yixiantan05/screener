@@ -18,7 +18,7 @@ Lists:
 import argparse, json, os, sys, datetime as dt
 import numpy as np, pandas as pd
 
-RULES = dict(min_price=2.0, max_price=20.0, min_dollar_vol=1_000_000,
+RULES = dict(min_price=2.0, max_price=50.0, min_dollar_vol=1_000_000,
              surge_window=10, surge_vol_x=3.0, surge_min=0.10, surge_max=0.25,
              adx_min=30, adx_max=50, trig_vol_x=1.5, min_stop=0.12,
              risk_sgd=3000, market='QQQ')
