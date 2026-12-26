@@ -16,6 +16,25 @@ const ago = iso => {
   const m = Math.round((Date.now() - new Date(iso)) / 60000);
   return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`;
 };
+const ACC_KEY = 'yx_account';
+function getAcct() { try { return JSON.parse(localStorage.getItem(ACC_KEY)) || {}; } catch (e) { return {}; } }
+function setAcct(v) { try { localStorage.setItem(ACC_KEY, JSON.stringify(v)); } catch (e) {} }
+function sizeFor(entry, stop) {
+  const a = getAcct();
+  if (!a.size || !(entry > stop)) return null;
+  const risk = a.size * (a.pct || 2) / 100, cap = Math.floor(a.size * 0.30 / entry);
+  let sh = Math.floor(risk / (entry - stop)); const capped = sh > cap; sh = Math.min(sh, cap);
+  return { sh, value: sh * entry, pct: sh * entry / a.size * 100, risk: sh * (entry - stop), capped };
+}
+const sharesCell = (entry, stop) => { const z = sizeFor(entry, stop); return z ? `<b>${z.sh.toLocaleString()}</b><div class="muted" style="font-size:12px">$${Math.round(z.value).toLocaleString()} · ${z.pct.toFixed(0)}%${z.capped ? ' (30% cap)' : ''}</div>` : '<a href="#/swing/market" style="font-size:12px">set account</a>'; };
+const pill = (txt, c, bg) => `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;color:${c};background:${bg};margin:1px 2px 1px 0">${txt}</span>`;
+function flags(x) {
+  let h = '';
+  if (x.sector_etf) h += x.sector_up ? pill(`${x.sector_etf} ↑`, 'var(--green)', 'var(--green-bg)') : pill(`${x.sector_etf} ↓`, 'var(--red)', 'var(--red-bg)');
+  if (x.iwm_up === false) h += pill('IWM ↓', 'var(--red)', 'var(--red-bg)');
+  if (x.earnings) h += x.earnings_days != null && x.earnings_days <= 7 ? pill(`⚠ Earnings ${day(x.earnings)}`, 'var(--red)', 'var(--red-bg)') : pill(`Earnings ${day(x.earnings)}`, 'var(--muted)', 'var(--line2)');
+  return h || '<span class="muted">–</span>';
+}
 const tkLink = t => `<a class="tk" href="#/swing/chart/${esc(t)}">${esc(t)} ↗</a>`;
 const section = (title, sub, color, body) => `<section class="card" style="overflow:hidden">
   <div class="sec-head"><span class="dot" style="background:${color}"></span><h2>${title}</h2><span class="muted">${sub}</span></div>${body}</section>`;
@@ -23,7 +42,7 @@ const empty = (title, text) => `<div class="empty"><b>${title}</b><p>${text}</p>
 
 const SWING_TABS = s => [
   ['market', 'Market'], ['triggered', `Triggered (${s ? s.TRIGGERED.length : '–'})`], ['waiting', `Waiting (${s ? s.WAITING.length : '–'})`],
-  ['forming', `Forming (${s ? s.FORMING.length : '–'})`], ['sectors', 'Sectors'], ['news', 'News']];
+  ['forming', `Forming (${s ? s.FORMING.length : '–'})`], ['sectors', 'Sectors'], ['news', 'News'], ['history', `History${s && s.history ? ` (${s.history.signals})` : ''}`]];
 const DAY_TABS = [['gappers', 'Top gappers'], ['momentum', 'High-of-day momentum'], ['news', 'News & halts']];
 
 function header(mode, tab, s, d) {
@@ -36,9 +55,11 @@ function header(mode, tab, s, d) {
 }
 
 function banner(s) {
-  return s.market_uptrend
+  const iwm = s.indexes.find(x => x.ticker === 'IWM');
+  const iwmLine = iwm ? `<p class="sub" style="margin-top:6px">IWM (small caps): <b style="color:${iwm.state === 'Uptrend' ? 'var(--green)' : 'var(--red)'}">${iwm.state}</b>${iwm.state === 'Uptrend' ? '' : ' · in the backtest, trades taken while IWM was not in an uptrend averaged −0.34R'}</p>` : '';
+  return (s.market_uptrend
     ? `<section class="banner on"><span class="dot" style="background:var(--green);width:12px;height:12px"></span><div><p><b>Market filter on: QQQ is in an uptrend</b></p><p class="sub">Long swing trades allowed. Max 5 open positions, 3 new trades a week.</p></div></section>`
-    : `<section class="banner off"><span class="dot" style="background:var(--red);width:12px;height:12px"></span><div><p><b>Market filter off: QQQ is not in an uptrend</b></p><p class="sub">No new long swing trades. Triggers are held back until QQQ is back in an uptrend.</p></div></section>`;
+    : `<section class="banner off"><span class="dot" style="background:var(--red);width:12px;height:12px"></span><div><p><b>Market filter off: QQQ is not in an uptrend</b></p><p class="sub">No new long swing trades. Triggers are held back until QQQ is back in an uptrend.</p></div></section>`).replace('</div></section>', iwmLine + '</div></section>');
 }
 
 /* ---------- swing pages ---------- */
@@ -60,27 +81,41 @@ function market(s) {
   <section class="card pad" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center"><div style="flex:1 1 380px">
   <h2>Today's playbook: ${s.market_uptrend ? 'uptrend' : 'no uptrend'}</h2>
   <p class="muted" style="font-size:14px;margin-top:4px">${s.market_uptrend ? 'Take triggers that pass every rule. Check CVD on the chart before buying at the open.' : 'Mostly cash. Build the leaders list (stocks holding above their 50 SMA while the market falls) so you are ready when QQQ turns up.'}</p></div>
-  <a class="btn" href="#/swing/sectors">See leading sectors</a></section>`;
+  <a class="btn" href="#/swing/sectors">See leading sectors</a></section>
+  ${acctCard()}`;
+}
+function acctCard() {
+  const a = getAcct();
+  setTimeout(() => {
+    const f = document.getElementById('acct');
+    if (f) f.onsubmit = e => { e.preventDefault(); setAcct({ size: +f.size.value || 0, pct: +f.pct.value || 2 }); route(); };
+  });
+  return `<section class="card pad"><h2>Position size</h2><p class="muted" style="margin:4px 0 12px">Used for the share counts on Triggered, Waiting and each chart: shares = account × risk % ÷ (entry − stop), capped so no position is over 30% of the account. Saved on this device only.</p>
+  <form id="acct" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+    <label class="muted">Account size (US$)<br><input name="size" type="number" inputmode="decimal" min="0" step="100" value="${a.size || ''}" placeholder="e.g. 145000" style="margin-top:4px;padding:10px;border-radius:8px;border:1px solid var(--btn);background:var(--bg);color:var(--text);width:160px;font:inherit"></label>
+    <label class="muted">Risk per trade (%)<br><input name="pct" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" value="${a.pct || 2}" style="margin-top:4px;padding:10px;border-radius:8px;border:1px solid var(--btn);background:var(--bg);color:var(--text);width:100px;font:inherit"></label>
+    <button class="btn" type="submit" style="background:var(--accent);border-color:var(--accent);color:#fff">Save</button>
+  </form>${a.size ? `<p class="muted" style="margin-top:10px">Risking about US$${Math.round(a.size * (a.pct || 2) / 100).toLocaleString()} a trade.</p>` : ''}</section>`;
 }
 
 function triggered(s) {
-  const rows = s.TRIGGERED.map(x => `<tr><th>${tkLink(x.ticker)}</th><td class="hide-sm">${esc(x.name)}</td><td class="r">${fx(x.close)}</td><td class="r down">${fx(x.stop)}</td><td class="r">−${fx(x.stop_pct, 1)}%</td><td class="r up">${fx(x.target_3R)}</td><td class="r">${fx(x.adx, 1)}</td><td class="r">${fx(x.trig_vol_x, 1)}×</td></tr>`).join('');
-  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th class="hide-sm">Name</th><th class="r">Close</th><th class="r">Stop (est.)</th><th class="r">Risk</th><th class="r">3R target</th><th class="r">ADX</th><th class="r">Volume</th></tr></thead><tbody>${rows}</tbody></table></div>`
+  const rows = s.TRIGGERED.map(x => `<tr><th>${tkLink(x.ticker)}</th><td style="white-space:normal;min-width:120px">${flags(x)}</td><td class="r">${fx(x.close)}</td><td class="r down">${fx(x.stop)}</td><td class="r">−${fx(x.stop_pct, 1)}%</td><td class="r up">${fx(x.target_3R)}</td><td class="r">${sharesCell(x.close, x.stop)}</td><td class="r">${fx(x.adx, 1)}</td><td class="r">${fx(x.trig_vol_x, 1)}×</td><td class="hide-sm">${esc(x.name)}</td></tr>`).join('');
+  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Flags</th><th class="r">Close</th><th class="r">Stop (est.)</th><th class="r">Risk</th><th class="r">3R target</th><th class="r">Shares</th><th class="r">ADX</th><th class="r">Volume</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : empty('Nothing triggered today', s.market_uptrend ? 'No stock closed above its bounce high on 1.5× volume.' : `The market filter is off. <a href="#/swing/waiting">See the ${s.WAITING.length} stocks waiting for a trigger</a>.`);
   return `<h1>Triggered</h1>${banner(s)}${section('Triggered today', 'Every rule passed: buy at the next open if CVD is positive', 'var(--green)', body)}`;
 }
 
 function waiting(s) {
-  const rows = s.WAITING.map(x => `<tr><th>${tkLink(x.ticker)}</th><td class="hide-sm">${esc(x.name)}</td><td class="r">${fx(x.close)}</td><td class="r">${fx(x.trigger_above)}</td><td class="r">+${fx((x.trigger_above / x.close - 1) * 100, 1)}%</td><td class="r">${big(x.need_volume)}</td><td class="r ${x.adx_ok ? 'up' : ''}" style="${x.adx_ok ? '' : 'color:var(--dim)'}">${fx(x.adx, 1)} ${x.adx_ok ? '✓' : '✕'}</td><td>${day(x.bounce_date)}</td></tr>`).join('');
-  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th class="hide-sm">Name</th><th class="r">Close</th><th class="r">Trigger above</th><th class="r">Distance</th><th class="r">Volume needed</th><th class="r">ADX 30–50</th><th>Bounce</th></tr></thead><tbody>${rows}</tbody></table></div>`
+  const rows = s.WAITING.map(x => `<tr><th>${tkLink(x.ticker)}</th><td style="white-space:normal;min-width:120px">${flags(x)}</td><td class="r">${fx(x.close)}</td><td class="r">${fx(x.trigger_above)}</td><td class="r">+${fx((x.trigger_above / x.close - 1) * 100, 1)}%</td><td class="r down">${x.stop ? fx(x.stop) : '–'}</td><td class="r">${x.stop ? sharesCell(x.trigger_above, x.stop) : '–'}</td><td class="r ${x.adx_ok ? 'up' : ''}" style="${x.adx_ok ? '' : 'color:var(--dim)'}">${fx(x.adx, 1)} ${x.adx_ok ? '✓' : '✕'}</td><td class="r">${big(x.need_volume)}</td><td>${day(x.bounce_date)}</td><td class="hide-sm">${esc(x.name)}</td></tr>`).join('');
+  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Flags</th><th class="r">Close</th><th class="r">Trigger above</th><th class="r">Distance</th><th class="r">Est. stop</th><th class="r">Shares at trigger</th><th class="r">ADX 30–50</th><th class="r">Volume needed</th><th>Bounce</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : empty('No bounce candles right now', 'Stocks move here from Forming when they bounce off the 9 or 21 EMA.');
   return `<h1>Waiting for trigger</h1>${section(`${s.WAITING.length} stocks`, 'Needs a close above the bounce high on 1.5× volume within 3 days. Tap a ticker for its chart.', 'var(--amber)', body)}`;
 }
 
 function forming(s) {
   const ST = { above: ['Above the EMAs', 'var(--blue)', 'waiting for a pullback'], between: ['Between the EMAs', 'var(--amber)', 'watch the 21 EMA'], below: ['Below the 21 EMA', 'var(--red)', 'needs a close back above it'] };
-  const rows = s.FORMING.map(x => { const st = ST[x.status] || ST.above; return `<tr><th>${tkLink(x.ticker)}</th><td><span style="color:${st[1]};font-weight:600">${st[0]}</span><div class="muted" style="font-size:12px">${st[2]}${x.failed_bounce ? ` · bounce on ${day(x.failed_bounce)} failed` : ''}</div></td><td class="r">${fx(x.close)}</td><td class="r">${fx(x.pct_above_ema9, 1)}%</td><td>${day(x.surge_date)}</td><td class="r up">+${fx(x.surge_gain_pct, 1)}%</td><td class="r">${fx(x.adx, 1)}</td><td class="hide-sm">${esc(x.name)}</td></tr>`; }).join('');
-  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Where it is</th><th class="r">Close</th><th class="r">vs 9 EMA</th><th>Surge day</th><th class="r">Surge gain</th><th class="r">ADX</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
+  const rows = s.FORMING.map(x => { const st = ST[x.status] || ST.above; return `<tr><th>${tkLink(x.ticker)}</th><td><span style="color:${st[1]};font-weight:600">${st[0]}</span><div class="muted" style="font-size:12px">${st[2]}${x.failed_bounce ? ` · bounce on ${day(x.failed_bounce)} failed` : ''}</div></td><td style="white-space:normal;min-width:110px">${flags(x)}</td><td class="r">${fx(x.close)}</td><td class="r">${fx(x.pct_above_ema9, 1)}%</td><td>${day(x.surge_date)}</td><td class="r up">+${fx(x.surge_gain_pct, 1)}%</td><td class="r">${fx(x.adx, 1)}</td><td class="hide-sm">${esc(x.name)}</td></tr>`; }).join('');
+  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Where it is</th><th>Flags</th><th class="r">Close</th><th class="r">vs 9 EMA</th><th>Surge day</th><th class="r">Surge gain</th><th class="r">ADX</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : empty('No recent surges', 'Stocks appear here the day they surge on 3× volume and +10–25%.');
   return `<h1>Forming</h1>${section(`${s.FORMING.length} stocks`, 'Surged in the last 10 days. Sorted by setup quality: above the EMAs first, then between them, then below the 21 EMA. Tap a ticker for its chart.', 'var(--blue)', body)}`;
 }
@@ -119,6 +154,24 @@ function sectorPage(s, etf) {
   </div>
   ${section('Sub-sectors', 'Ranked by median 20-day return of the stocks in each', 'var(--green)', `<div class="tw"><table><thead><tr><th>Sub-sector</th><th class="r">Stocks</th><th class="r">5 days</th><th class="r">20 days</th><th class="r">60 days</th><th class="r">In uptrend</th><th>Trend</th><th>Leaders (20 days)</th><th>On your lists</th></tr></thead><tbody>${rows}</tbody></table></div>`)}
   <p class="muted">Returns are the median of the stocks in each sub-sector, so one big mover can't skew them. Trend: Uptrend = 60%+ of its stocks in an uptrend, Downtrend = 30% or less. Sub-sectors with fewer than 4 stocks are grouped under Other. Industry labels come from Nasdaq's listings.</p>`;
+}
+
+function historyPage(h) {
+  if (!h || !h.trades || !h.trades.length) return `<h1>Signal history</h1>${section('No signals yet', '', 'var(--blue)', empty('Nothing recorded yet', 'Every Triggered signal is saved here from now on and followed day by day with your exit rules: stop, half at 3R, then the 21 EMA or 30 days.'))}`;
+  const m = h.summary || {};
+  const stat = (l, v, sub) => `<div class="card stat"><span class="muted">${l}</span><b>${v}</b><span class="muted">${sub}</span></div>`;
+  const chip = st => st === 'closed' ? pill('Closed', 'var(--muted)', 'var(--line2)') : st === 'open' ? pill('Open', 'var(--blue)', 'rgba(88,166,255,.15)') : pill('Buys at next open', 'var(--amber)', 'var(--amber-bg)');
+  const rows = h.trades.slice().sort((a, b) => b.signal_date.localeCompare(a.signal_date)).map(t => {
+    const r = t.status === 'closed' ? t.result_R : t.open_R;
+    const rTxt = r == null ? '–' : `<b class="${r >= 0 ? 'up' : 'down'}">${r >= 0 ? '+' : ''}${fx(r, 2)}R</b>${t.status === 'open' ? '<div class="muted" style="font-size:12px">open</div>' : ''}`;
+    const ex = (t.exits || []).map(e => `${day(e.date)} ${esc(e.reason)} @ ${fx(e.price)}`).join('<br>') || '<span class="muted">–</span>';
+    const fl = [t.iwm_up === false ? pill('IWM ↓', 'var(--red)', 'var(--red-bg)') : t.iwm_up ? pill('IWM ↑', 'var(--green)', 'var(--green-bg)') : '', t.sector_up === false ? pill('Sector ↓', 'var(--red)', 'var(--red-bg)') : t.sector_up ? pill('Sector ↑', 'var(--green)', 'var(--green-bg)') : '', t.earnings_days != null && t.earnings_days <= 7 ? pill('Earnings ≤7d', 'var(--red)', 'var(--red-bg)') : ''].join('');
+    return `<tr><th><a class="tk" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(t.ticker)}" target="_blank" rel="noopener">${esc(t.ticker)}</a></th><td>${chip(t.status)}</td><td class="r">${rTxt}</td><td>${day(t.signal_date)}</td><td class="r">${fx(t.fill)}</td><td class="r down">${fx(t.stop)}</td><td style="white-space:normal;min-width:200px;font-size:13px">${ex}</td><td style="white-space:normal;min-width:110px">${fl || '<span class="muted">–</span>'}</td></tr>`;
+  }).join('');
+  return `<h1>Signal history</h1>
+  <div class="grid small">${stat('Signals', m.signals ?? 0, `${m.open || 0} open · ${m.pending || 0} waiting to fill`)}${stat('Win rate', m.win_rate == null ? '–' : m.win_rate + '%', `${m.closed || 0} closed · backtest 45%`)}${stat('Average R', m.avg_R == null ? '–' : (m.avg_R >= 0 ? '+' : '') + fx(m.avg_R, 2) + 'R', 'backtest +0.29R')}${stat('Total R', m.total_R == null ? '–' : (m.total_R >= 0 ? '+' : '') + fx(m.total_R, 2) + 'R', 'closed trades')}</div>
+  ${section('Every Triggered signal', 'Followed with your rules from the next open. Newest first.', 'var(--blue)', `<div class="tw"><table><thead><tr><th>Ticker</th><th>Status</th><th class="r">Result</th><th>Signal</th><th class="r">Fill</th><th class="r">Stop</th><th>Exits</th><th>At signal</th></tr></thead><tbody>${rows}</tbody></table></div>`)}
+  <p class="muted">Fills are the next day's open; if a day touches both the stop and 3R, the stop is assumed first. Judge it after about 30 closed trades, not before.</p>`;
 }
 
 function newsList(items, link) {
@@ -198,8 +251,8 @@ async function chartPage(s, tk) {
   const L = c.levels, mk = (l, v, col) => `<div><span class="muted">${l}</span><b class="num" style="color:${col || 'var(--text)'}">${v}</b></div>`;
   const plan = L ? `<section class="card pad"><h2 style="margin-bottom:12px">Trade plan if it triggers</h2><div class="plan">
       ${mk('Entry (est.)', fx(L.entry))}${mk(`Stop (−${fx((1 - L.stop / L.entry) * 100, 1)}%)`, fx(L.stop), 'var(--red)')}
-      ${mk('Sell half at 3R', fx(L.target), 'var(--green)')}${mk('Risk per share', fx(L.entry - L.stop))}</div>
-      <p class="muted" style="margin-top:12px">Shares = 2% of your account ÷ risk per share. Recalculate the stop from your actual fill. Sell the rest on a close below the 21 EMA or after 30 days.</p></section>`
+      ${mk('Sell half at 3R', fx(L.target), 'var(--green)')}${mk('Risk per share', fx(L.entry - L.stop))}${(() => { const z = sizeFor(L.entry, L.stop); return z ? mk('Shares', z.sh.toLocaleString()) + mk('Position', '$' + Math.round(z.value).toLocaleString() + ' (' + z.pct.toFixed(0) + '%)') : mk('Shares', '<a href="#/swing/market" style="font-size:14px">set account</a>'); })()}</div>
+      <p class="muted" style="margin-top:12px">Shares = your account × risk % ÷ risk per share, max 30% of the account. Recalculate the stop from your actual fill. Sell the rest on a close below the 21 EMA or after 30 days.</p></section>`
     : `<section class="card pad"><h2 style="margin-bottom:12px">What to wait for</h2><div class="plan">${mk('9 EMA', fx(c.ema_now.ema9), 'var(--blue)')}${mk('21 EMA', fx(c.ema_now.ema21), 'var(--amber)')}</div>
       <p class="muted" style="margin-top:12px">A low within 1% of either line with a close above it is a bounce candle. The stock then moves to Waiting.</p></section>`;
   const surges = c.markers.filter(m => m.kind === 'surge').map(m => day(m.time)).join(', ');
@@ -267,7 +320,7 @@ async function route() {
       const s = await load('swing.json');
       header('swing', tab === 'sector' ? 'sectors' : tab === 'chart' ? (s.WAITING.some(x => x.ticker === arg) ? 'waiting' : s.FORMING.some(x => x.ticker === arg) ? 'forming' : 'triggered') : tab, s);
       view.innerHTML = { market, triggered, waiting, forming, sectors }[tab]?.(s)
-        ?? (tab === 'sector' ? sectorPage(s, arg) : tab === 'news' ? newsPage(await load('news.json', true)) : tab === 'chart' ? await chartPage(s, decodeURIComponent(arg || '')) : market(s));
+        ?? (tab === 'history' ? historyPage(await load('history.json', true)) : tab === 'sector' ? sectorPage(s, arg) : tab === 'news' ? newsPage(await load('news.json', true)) : tab === 'chart' ? await chartPage(s, decodeURIComponent(arg || '')) : market(s));
     }
   } catch (e) {
     view.innerHTML = `<h1>Something went wrong</h1><p class="muted">${esc(e.message)}</p>`;

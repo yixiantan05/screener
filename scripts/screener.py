@@ -83,7 +83,7 @@ def check(tk, d, r=RULES):
             stop = min(swing_low * 0.995, float(x.close) * (1 - r['min_stop']))
             risk_ps = float(x.close) - stop
             info.update(bounce_date=str(d.date.iat[b].date()), bounce_high=round(float(d.high.iat[b]), 2),
-                        stop=round(stop, 2), stop_pct=round(risk_ps / float(x.close) * 100, 1),
+                        swing_low=round(swing_low, 4), stop=round(stop, 2), stop_pct=round(risk_ps / float(x.close) * 100, 1),
                         target_3R=round(float(x.close) + 3 * risk_ps, 2),
                         trig_vol_x=round(float(x.volume / x.vol20), 1),
                         note='Est. from today\'s close: recalc stop from your actual fill (min 12% below entry). Check CVD is positive.')
@@ -92,6 +92,12 @@ def check(tk, d, r=RULES):
     for back in (0, 1, 2):
         b = n - back
         if d.bounce.iat[b] and d.surge.iloc[max(0, b - r['surge_window']): b + 1].any():
+            entry = float(d.high.iat[b])
+            hi_idx = int(np.argmax(d.high.iloc[max(0, b - 15): b + 1].values)) + max(0, b - 15)
+            swing_low = float(d.low.iloc[hi_idx: b + 1].min())
+            stop = min(swing_low * 0.995, entry * (1 - r['min_stop']))
+            info.update(stop=round(stop, 2), stop_pct=round((entry - stop) / entry * 100, 1),
+                        target_3R=round(entry + 3 * (entry - stop), 2), swing_low=round(swing_low, 4))
             info.update(bounce_date=str(d.date.iat[b].date()), trigger_above=round(float(d.high.iat[b]), 2),
                         need_volume=int(r['trig_vol_x'] * x.vol20),
                         adx_ok=bool(r['adx_min'] <= x.adx <= r['adx_max']))

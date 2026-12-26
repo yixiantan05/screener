@@ -2,7 +2,7 @@
 
 A swing and day-trading screener website that updates itself on GitHub for free.
 
-- **Swing screener**: scans the Russell 2000 (`universe.csv`) after every US close (6:15am Singapore, Tue–Sat). Tabs: Market, Triggered, Waiting, Forming, Sectors, News, plus a candlestick chart for each listed stock.
+- **Swing screener**: scans the Russell 2000 (`universe.csv`) after every US close (6:15am Singapore, Tue–Sat). Tabs: Market (with a position-size calculator), Triggered, Waiting, Forming, Sectors, News, History, plus a candlestick chart for each listed stock. Each stock shows its sector trend, the IWM trend and its next earnings date.
 - **Day trading screener**: a pre-market scan of all US stocks (8pm–10:20pm Singapore in US winter, Mon–Fri). Tabs: Top gappers, High-of-day momentum, News & halts. The scan uses Ross Cameron's 5 pillars.
 
 ## Set it up (about 15 minutes)
@@ -56,6 +56,7 @@ It opens full screen like an app. Data refreshes every time you open it.
 | --- | --- |
 | `scripts/screener.py` | Your swing rules: Triggered / Waiting / Forming |
 | `scripts/build_swing.py` | Runs the rules, index and sector trends, charts, news → `docs/data/` |
+| `scripts/history.py` | Signal history: follows every Triggered signal with your exit rules → `docs/data/history.json` |
 | `scripts/universe.py` | Builds the all-US stock list (optional wider scan, and the day scan's fallback list) |
 | `scripts/build_day.py` | Pre-market gapper scan → `docs/data/day.json` |
 | `scripts/summarise.py` | Optional Claude "Why it matters" lines |

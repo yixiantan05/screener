@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import screener as s
 from summarise import why_it_matters
 from universe import load_universe, industries
+import history as H
 
 INDEXES = {'QQQ': 'Nasdaq 100', 'SPY': 'S&P 500', 'IWM': 'Russell 2000'}
 GICS_TO_ETF = {'Information Technology': 'XLK', 'Health Care': 'XLV', 'Financials': 'XLF', 'Industrials': 'XLI',
@@ -90,6 +91,12 @@ def chart_json(tk, d, info, kind, name, market_up):
         if info.get('failed_bounce'):
             checks.append(['Earlier bounce', f"{pd.Timestamp(info['failed_bounce']).strftime('%-d %b')} did not trigger", 'no'])
         checks.append(['ADX 30–50', f'{x.adx:.1f}', 'ok' if adx_ok else 'no'])
+    if info.get('sector_etf'):
+        checks.append([f"Sector ({info['sector_etf']}) in uptrend", 'yes' if info.get('sector_up') else 'no', 'ok' if info.get('sector_up') else 'no'])
+    checks.append(['IWM uptrend', 'yes' if info.get('iwm_up') else 'no', 'ok' if info.get('iwm_up') else 'no'])
+    if info.get('earnings'):
+        dd = info.get('earnings_days')
+        checks.append(['No earnings within 7 trading days', f"{pd.Timestamp(info['earnings']).strftime('%-d %b')} (in {dd} days)", 'no' if dd is not None and dd <= 7 else 'ok'])
     checks.append(['CVD positive', 'check on chart', 'info'])
     checks.append(['QQQ uptrend', 'yes' if market_up else 'no', 'ok' if market_up else 'no'])
     out['checks'] = checks
@@ -132,6 +139,22 @@ def sub_sectors(prices, sectors, names, lists, min_stocks=4):
                              on_lists=[dict(ticker=t, list=lists[t]) for t in h.ticker if t in lists]))
         subs.sort(key=lambda r: (r['name'] == 'Other', -(r['r20'] or 0)))
         out[GICS_TO_ETF[sec]] = dict(stocks=len(g), breadth=round(g.up.mean() * 100), r20=r2(g.r20.median()), subs=subs)
+    return out
+
+
+def earnings_dates(tickers):
+    """{ticker: next earnings date 'YYYY-MM-DD'} from Yahoo's calendar; missing when Yahoo has none."""
+    import yfinance as yf
+    out = {}
+    for t in tickers:
+        try:
+            ed = (yf.Ticker(t).calendar or {}).get('Earnings Date') or []
+            ed = [pd.Timestamp(x) for x in ed if pd.Timestamp(x) >= pd.Timestamp.now().normalize() - pd.Timedelta(days=1)]
+            if ed:
+                out[t] = str(min(ed).date())
+        except Exception as e:
+            print('earnings failed', t, e)
+        time.sleep(0.2)
     return out
 
 
@@ -192,6 +215,9 @@ def main():
     names = dict(zip(u.Ticker, u.Name.astype(str)))
     sectors = dict(zip(u.Ticker, u.Sector.fillna('').astype(str)))
     tickers = sorted(set(u.Ticker))
+    hist_path = os.path.join(a.out, 'history.json')
+    hist = H.load(hist_path)
+    tickers = sorted(set(tickers) | {t['ticker'] for t in hist['trades'] if t['status'] != 'closed'})
     extra = list(INDEXES) + list(SECTORS)
     if a.local:
         prices = {t: s.load_local(a.local, t) for t in tickers + extra}
@@ -199,6 +225,7 @@ def main():
     else:
         prices = s.download(tickers + extra)
     mkt = {t: prices.pop(t) for t in extra if t in prices}
+    data_all = prices
     up, m = s.market_up(mkt[s.RULES['market']])
     last = m.date.iat[-1]
     res = {'TRIGGERED': [], 'WAITING': [], 'FORMING': []}
@@ -218,6 +245,19 @@ def main():
     order = {'above': 0, 'between': 1, 'below': 2}
     res['FORMING'] = sorted(res['FORMING'], key=lambda x: (order.get(x.get('status'), 0), x.get('failed_bounce') is not None, -x['surge_gain_pct']))[:25]
 
+    iwm_up = 'IWM' in mkt and trend(mkt['IWM'])['state'] == 'Uptrend'
+    sec_state = {etf: trend(mkt[etf])['state'] for etf in SECTORS if etf in mkt}
+    listed = res['TRIGGERED'] + res['WAITING'] + res['FORMING']
+    ed = {} if a.local else earnings_dates([x['ticker'] for x in listed])
+    for x in listed:
+        etf = GICS_TO_ETF.get(x.get('sector', ''))
+        x['sector_etf'] = etf
+        x['sector_up'] = (sec_state.get(etf) == 'Uptrend') if etf else None
+        x['iwm_up'] = iwm_up
+        if x['ticker'] in ed:
+            x['earnings'] = ed[x['ticker']]
+            x['earnings_days'] = int(np.busday_count(last.date(), pd.Timestamp(ed[x['ticker']]).date()))
+
     os.makedirs(os.path.join(a.out, 'charts'), exist_ok=True)
     for f in glob.glob(os.path.join(a.out, 'charts', '*.json')):
         os.remove(f)
@@ -232,6 +272,15 @@ def main():
     sec = sorted([dict(ticker=t, name=n, **trend(mkt[t]), small_caps=subs.get(t)) for t, n in SECTORS.items() if t in mkt], key=lambda r: -(r['r20'] or 0))
     out = dict(as_of=str(last.date()), built=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),
                market=s.RULES['market'], market_uptrend=up, scanned=len(prices), indexes=idx, sectors=sec, **res)
+    out['iwm_uptrend'] = iwm_up
+    H.add_signals(hist, res['TRIGGERED'], out['as_of'], dict(iwm_up=iwm_up))
+    for t in hist['trades']:
+        if t['status'] != 'closed' and t['ticker'] in data_all:
+            H.follow(t, s.indicators(data_all[t['ticker']].copy()))
+    hist['summary'] = H.summary(hist)
+    hist['built'] = out['built']
+    json.dump(hist, open(hist_path, 'w'), indent=1)
+    out['history'] = hist['summary']
     json.dump(out, open(os.path.join(a.out, 'swing.json'), 'w'), indent=1)
     print(f"{out['as_of']}: QQQ up={up} | triggered {len(res['TRIGGERED'])}, waiting {len(res['WAITING'])}, forming {len(res['FORMING'])}")
 
