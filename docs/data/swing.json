@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-24",
- "built": "2026-12-26T07:10+00:00",
+ "built": "2026-12-26T07:26+00:00",
  "market": "QQQ",
  "market_uptrend": true,
  "scanned": 1957,
@@ -1427,12 +1427,7 @@
         "r20": 7.96
        }
       ],
-      "on_lists": [
-       {
-        "ticker": "OPI",
-        "list": "Waiting"
-       }
-      ]
+      "on_lists": []
      },
      {
       "name": "Other",
@@ -2243,12 +2238,7 @@
         "r20": 20.62
        }
       ],
-      "on_lists": [
-       {
-        "ticker": "NAVN",
-        "list": "Waiting"
-       }
-      ]
+      "on_lists": []
      }
     ]
    }
@@ -2453,10 +2443,6 @@
       "on_lists": [
        {
         "ticker": "MITT",
-        "list": "Forming"
-       },
-       {
-        "ticker": "SEVN",
         "list": "Forming"
        }
       ]
@@ -3254,10 +3240,6 @@
       ],
       "on_lists": [
        {
-        "ticker": "ARTV",
-        "list": "Waiting"
-       },
-       {
         "ticker": "RLAY",
         "list": "Forming"
        }
@@ -3769,70 +3751,6 @@
    "earnings_days": 50
   },
   {
-   "ticker": "NAVN",
-   "close": 32.7,
-   "adx": 23.9,
-   "cvd": 490875.0,
-   "cvd_ok": true,
-   "stop": 28.79,
-   "stop_pct": 12.0,
-   "target_3R": 44.49,
-   "swing_low": 29.561,
-   "bounce_date": "2026-12-23",
-   "trigger_above": 32.72,
-   "need_volume": 7266442,
-   "adx_ok": false,
-   "name": "Navan Class A",
-   "sector": "Consumer Discretionary",
-   "sector_etf": "XLY",
-   "sector_up": true,
-   "iwm_up": false,
-   "earnings": "2027-03-24",
-   "earnings_days": 64
-  },
-  {
-   "ticker": "OPI",
-   "close": 14.84,
-   "adx": 19.2,
-   "cvd": 102255.0,
-   "cvd_ok": true,
-   "stop": 13.19,
-   "stop_pct": 12.0,
-   "target_3R": 20.39,
-   "swing_low": 14.32,
-   "bounce_date": "2026-12-24",
-   "trigger_above": 14.99,
-   "need_volume": 607455,
-   "adx_ok": false,
-   "name": "Office Properties Income Trust Com",
-   "sector": "Real Estate",
-   "sector_etf": "XLRE",
-   "sector_up": true,
-   "iwm_up": false
-  },
-  {
-   "ticker": "ARTV",
-   "close": 4.5,
-   "adx": 28.4,
-   "cvd": -302784.0,
-   "cvd_ok": false,
-   "stop": 4.0,
-   "stop_pct": 12.0,
-   "target_3R": 6.18,
-   "swing_low": 4.46,
-   "bounce_date": "2026-12-24",
-   "trigger_above": 4.55,
-   "need_volume": 2099092,
-   "adx_ok": false,
-   "name": "Artiva Biotherapeutics Inc",
-   "sector": "Health Care",
-   "sector_etf": "XLV",
-   "sector_up": false,
-   "iwm_up": false,
-   "earnings": "2027-03-31",
-   "earnings_days": 69
-  },
-  {
    "ticker": "PRM",
    "close": 31.26,
    "adx": 21.2,
@@ -4047,27 +3965,6 @@
    "iwm_up": false,
    "earnings": "2027-03-11",
    "earnings_days": 55
-  },
-  {
-   "ticker": "SEVN",
-   "close": 7.08,
-   "adx": 24.9,
-   "cvd": 30832.0,
-   "cvd_ok": true,
-   "surge_date": "2026-12-11",
-   "surge_gain_pct": 11.4,
-   "pct_above_ema9": 3.6,
-   "ema9": 6.83,
-   "ema21": 6.68,
-   "status": "above",
-   "failed_bounce": "2026-12-21",
-   "name": "Seven Hills Realty Trust",
-   "sector": "Financials",
-   "sector_etf": "XLF",
-   "sector_up": false,
-   "iwm_up": false,
-   "earnings": "2027-02-17",
-   "earnings_days": 39
   },
   {
    "ticker": "INDP",
