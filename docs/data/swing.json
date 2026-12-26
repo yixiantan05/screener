@@ -1,9 +1,9 @@
 {
  "as_of": "2026-12-24",
- "built": "2026-12-26T06:05+00:00",
+ "built": "2026-12-26T06:21+00:00",
  "market": "QQQ",
  "market_uptrend": true,
- "scanned": 1956,
+ "scanned": 1957,
  "indexes": [
   {
    "ticker": "QQQ",
@@ -349,9 +349,9 @@
    "r20": 7.72,
    "r60": -14.27,
    "small_caps": {
-    "stocks": 212,
+    "stocks": 213,
     "breadth": 37,
-    "r20": 6.09,
+    "r20": 6.07,
     "subs": [
      {
       "name": "Computer peripheral equipment",
@@ -657,10 +657,10 @@
      },
      {
       "name": "Software",
-      "n": 56,
-      "r5": 1.57,
-      "r20": 0.18,
-      "r60": 5.15,
+      "n": 57,
+      "r5": 1.53,
+      "r20": 0.17,
+      "r60": 4.81,
       "breadth": 39,
       "state": "Mixed",
       "leaders": [
@@ -3750,89 +3750,159 @@
    "ticker": "IRD",
    "close": 5.98,
    "adx": 36.7,
+   "stop": 5.33,
+   "stop_pct": 12.0,
+   "target_3R": 8.24,
+   "swing_low": 5.62,
    "bounce_date": "2026-12-23",
    "trigger_above": 6.06,
    "need_volume": 3398362,
    "adx_ok": true,
    "name": "Opus Genetics Inc",
-   "sector": "Health Care"
+   "sector": "Health Care",
+   "sector_etf": "XLV",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-04",
+   "earnings_days": 50
   },
   {
    "ticker": "NAVN",
    "close": 32.7,
    "adx": 23.9,
+   "stop": 28.79,
+   "stop_pct": 12.0,
+   "target_3R": 44.49,
+   "swing_low": 29.561,
    "bounce_date": "2026-12-23",
    "trigger_above": 32.72,
    "need_volume": 7266442,
    "adx_ok": false,
    "name": "Navan Class A",
-   "sector": "Consumer Discretionary"
+   "sector": "Consumer Discretionary",
+   "sector_etf": "XLY",
+   "sector_up": true,
+   "iwm_up": false,
+   "earnings": "2027-03-24",
+   "earnings_days": 64
   },
   {
    "ticker": "OPI",
    "close": 14.84,
    "adx": 19.2,
+   "stop": 13.19,
+   "stop_pct": 12.0,
+   "target_3R": 20.39,
+   "swing_low": 14.32,
    "bounce_date": "2026-12-24",
    "trigger_above": 14.99,
    "need_volume": 607455,
    "adx_ok": false,
    "name": "Office Properties Income Trust Com",
-   "sector": "Real Estate"
+   "sector": "Real Estate",
+   "sector_etf": "XLRE",
+   "sector_up": true,
+   "iwm_up": false
   },
   {
    "ticker": "ARTV",
    "close": 4.5,
    "adx": 28.4,
+   "stop": 4.0,
+   "stop_pct": 12.0,
+   "target_3R": 6.18,
+   "swing_low": 4.46,
    "bounce_date": "2026-12-24",
    "trigger_above": 4.55,
    "need_volume": 2099092,
    "adx_ok": false,
    "name": "Artiva Biotherapeutics Inc",
-   "sector": "Health Care"
+   "sector": "Health Care",
+   "sector_etf": "XLV",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-31",
+   "earnings_days": 69
   },
   {
    "ticker": "PRM",
    "close": 31.26,
    "adx": 21.2,
+   "stop": 28.19,
+   "stop_pct": 12.0,
+   "target_3R": 43.56,
+   "swing_low": 29.34,
    "bounce_date": "2026-12-24",
    "trigger_above": 32.03,
    "need_volume": 4854735,
    "adx_ok": false,
    "name": "Perimeter Group",
-   "sector": "Materials"
+   "sector": "Materials",
+   "sector_etf": "XLB",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-01",
+   "earnings_days": 47
   },
   {
    "ticker": "FBYD",
    "close": 6.61,
    "adx": 26.8,
+   "stop": 5.91,
+   "stop_pct": 14.6,
+   "target_3R": 9.95,
+   "swing_low": 5.94,
    "bounce_date": "2026-12-24",
    "trigger_above": 6.92,
    "need_volume": 671430,
    "adx_ok": false,
    "name": "Falcon S Beyond Global Inc Class A",
-   "sector": "Industrials"
+   "sector": "Industrials",
+   "sector_etf": "XLI",
+   "sector_up": true,
+   "iwm_up": false,
+   "earnings": "2027-03-29",
+   "earnings_days": 67
   },
   {
    "ticker": "SPTX",
    "close": 20.98,
    "adx": 17.6,
+   "stop": 19.11,
+   "stop_pct": 13.5,
+   "target_3R": 31.06,
+   "swing_low": 19.21,
    "bounce_date": "2026-12-24",
    "trigger_above": 22.1,
    "need_volume": 516000,
    "adx_ok": false,
    "name": "Seaport Therapeutics Inc",
-   "sector": "Health Care"
+   "sector": "Health Care",
+   "sector_etf": "XLV",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-18",
+   "earnings_days": 60
   },
   {
    "ticker": "PRLD",
    "close": 4.35,
    "adx": 20.6,
+   "stop": 4.0,
+   "stop_pct": 16.3,
+   "target_3R": 7.12,
+   "swing_low": 4.02,
    "bounce_date": "2026-12-24",
    "trigger_above": 4.78,
    "need_volume": 720187,
    "adx_ok": false,
    "name": "Prelude Therapeutics Inc",
-   "sector": "Health Care"
+   "sector": "Health Care",
+   "sector_etf": "XLV",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-09",
+   "earnings_days": 53
   }
  ],
  "FORMING": [
@@ -3848,7 +3918,12 @@
    "status": "above",
    "failed_bounce": null,
    "name": "Dave And Busters Entertainment",
-   "sector": "Consumer Discretionary"
+   "sector": "Consumer Discretionary",
+   "sector_etf": "XLY",
+   "sector_up": true,
+   "iwm_up": false,
+   "earnings": "2027-03-31",
+   "earnings_days": 69
   },
   {
    "ticker": "RLAY",
@@ -3862,7 +3937,12 @@
    "status": "above",
    "failed_bounce": null,
    "name": "Relay Therapeutics",
-   "sector": "Health Care"
+   "sector": "Health Care",
+   "sector_etf": "XLV",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-02-25",
+   "earnings_days": 45
   },
   {
    "ticker": "SMHI",
@@ -3876,7 +3956,12 @@
    "status": "above",
    "failed_bounce": null,
    "name": "Seacor Marine Holdings Inc",
-   "sector": "Energy"
+   "sector": "Energy",
+   "sector_etf": "XLE",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-02-24",
+   "earnings_days": 44
   },
   {
    "ticker": "NUAI",
@@ -3890,7 +3975,12 @@
    "status": "above",
    "failed_bounce": null,
    "name": "New Era Energy And Digital Inc",
-   "sector": "Energy"
+   "sector": "Energy",
+   "sector_etf": "XLE",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-11",
+   "earnings_days": 55
   },
   {
    "ticker": "MITT",
@@ -3904,7 +3994,12 @@
    "status": "above",
    "failed_bounce": null,
    "name": "Tpg Mortgage Investment Trust Inc",
-   "sector": "Financials"
+   "sector": "Financials",
+   "sector_etf": "XLF",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-02-16",
+   "earnings_days": 38
   },
   {
    "ticker": "KODK",
@@ -3918,7 +4013,12 @@
    "status": "above",
    "failed_bounce": null,
    "name": "Eastman Kodak",
-   "sector": "Information Technology"
+   "sector": "Information Technology",
+   "sector_etf": "XLK",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-11",
+   "earnings_days": 55
   },
   {
    "ticker": "SEVN",
@@ -3932,7 +4032,12 @@
    "status": "above",
    "failed_bounce": "2026-12-21",
    "name": "Seven Hills Realty Trust",
-   "sector": "Financials"
+   "sector": "Financials",
+   "sector_etf": "XLF",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-02-17",
+   "earnings_days": 39
   },
   {
    "ticker": "INDP",
@@ -3946,7 +4051,20 @@
    "status": "below",
    "failed_bounce": "2026-12-18",
    "name": "Indaptus Therapeutics Inc",
-   "sector": "Health Care"
+   "sector": "Health Care",
+   "sector_etf": "XLV",
+   "sector_up": false,
+   "iwm_up": false
   }
- ]
+ ],
+ "iwm_uptrend": false,
+ "history": {
+  "signals": 0,
+  "closed": 0,
+  "open": 0,
+  "pending": 0,
+  "win_rate": null,
+  "avg_R": null,
+  "total_R": null
+ }
 }

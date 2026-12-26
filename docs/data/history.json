@@ -1,0 +1,13 @@
+{
+ "trades": [],
+ "summary": {
+  "signals": 0,
+  "closed": 0,
+  "open": 0,
+  "pending": 0,
+  "win_rate": null,
+  "avg_R": null,
+  "total_R": null
+ },
+ "built": "2026-12-26T06:21+00:00"
+}
