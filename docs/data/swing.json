@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-24",
- "built": "2026-12-26T02:24+00:00",
+ "built": "2026-12-26T05:55+00:00",
  "market": "QQQ",
  "market_uptrend": true,
  "scanned": 1957,
@@ -2243,7 +2243,12 @@
         "r20": 20.62
        }
       ],
-      "on_lists": []
+      "on_lists": [
+       {
+        "ticker": "NAVN",
+        "list": "Waiting"
+       }
+      ]
      }
     ]
    }
@@ -3215,6 +3220,10 @@
        {
         "ticker": "PRLD",
         "list": "Waiting"
+       },
+       {
+        "ticker": "SPTX",
+        "list": "Waiting"
        }
       ]
      },
@@ -3247,6 +3256,10 @@
        {
         "ticker": "ARTV",
         "list": "Waiting"
+       },
+       {
+        "ticker": "RLAY",
+        "list": "Forming"
        }
       ]
      },
@@ -3484,7 +3497,12 @@
         "r20": 20.25
        }
       ],
-      "on_lists": []
+      "on_lists": [
+       {
+        "ticker": "PRM",
+        "list": "Waiting"
+       }
+      ]
      },
      {
       "name": "Paper",
@@ -3740,6 +3758,17 @@
    "sector": "Health Care"
   },
   {
+   "ticker": "NAVN",
+   "close": 32.7,
+   "adx": 23.9,
+   "bounce_date": "2026-12-23",
+   "trigger_above": 32.72,
+   "need_volume": 7266442,
+   "adx_ok": false,
+   "name": "Navan Class A",
+   "sector": "Consumer Discretionary"
+  },
+  {
    "ticker": "OPI",
    "close": 14.84,
    "adx": 19.2,
@@ -3762,6 +3791,17 @@
    "sector": "Health Care"
   },
   {
+   "ticker": "PRM",
+   "close": 31.26,
+   "adx": 21.2,
+   "bounce_date": "2026-12-24",
+   "trigger_above": 32.03,
+   "need_volume": 4854735,
+   "adx_ok": false,
+   "name": "Perimeter Group",
+   "sector": "Materials"
+  },
+  {
    "ticker": "FBYD",
    "close": 6.61,
    "adx": 26.8,
@@ -3771,6 +3811,17 @@
    "adx_ok": false,
    "name": "Falcon S Beyond Global Inc Class A",
    "sector": "Industrials"
+  },
+  {
+   "ticker": "SPTX",
+   "close": 20.98,
+   "adx": 17.6,
+   "bounce_date": "2026-12-24",
+   "trigger_above": 22.1,
+   "need_volume": 516000,
+   "adx_ok": false,
+   "name": "Seaport Therapeutics Inc",
+   "sector": "Health Care"
   },
   {
    "ticker": "PRLD",
@@ -3804,6 +3855,16 @@
    "pct_above_ema9": 21.5,
    "name": "Dave And Busters Entertainment",
    "sector": "Consumer Discretionary"
+  },
+  {
+   "ticker": "RLAY",
+   "close": 25.74,
+   "adx": 29.6,
+   "surge_date": "2026-12-15",
+   "surge_gain_pct": 16.5,
+   "pct_above_ema9": 6.3,
+   "name": "Relay Therapeutics",
+   "sector": "Health Care"
   },
   {
    "ticker": "SMHI",

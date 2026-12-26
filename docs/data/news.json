@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T02:24+00:00",
+ "built": "2026-12-26T05:55+00:00",
  "items": [
   {
    "ticker": "SPY",
@@ -117,6 +117,33 @@
    "source": "Zacks",
    "time": "2026-12-23T16:00:05+00:00",
    "summary": "Does Seacor Marine (SMHI) have what it takes to be a top stock pick for momentum investors? Let's find out."
+  },
+  {
+   "ticker": "RLAY",
+   "tag": "Forming",
+   "title": "Relay Therapeutics (RLAY) Could Be 18% Below Fair Value On FDA Pathway And Phase 2 Data",
+   "url": "https://finance.yahoo.com/healthcare/articles/relay-therapeutics-rlay-could-18-041809569.html",
+   "source": "Simply Wall St.",
+   "time": "2026-12-23T04:18:09+00:00",
+   "summary": "Relay Therapeutics (RLAY) drew fresh attention after releasing updated Phase 2 ReInspire data on zovegalisib, including a 75% volumetric response rate and confirmation of FDA eligibility for a potential accelerated approval pathway. That clinical update landed after a powerful run in the shares, with Relay Therapeutics posting a 30 day share price return of 58.25% and a year to date share price gain of 211.86%, while the 1 year total shareholder return of 206.98% and 3 year total shareholder..."
+  },
+  {
+   "ticker": "NAVN",
+   "tag": "Waiting",
+   "title": "Tech Billionaire Marc Andreessen\u2019s Firm Has 92% of Its $19.89 Billion Stock Portfolio in Just One Stock",
+   "url": "https://247wallst.com/investing/2026/12/19/tech-billionaire-marc-andreessens-firm-has-92-of-its-19-89-billion-stock-portfolio-in-just-one-stock/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-19T21:03:50+00:00",
+   "summary": "A venture giant's latest filing looks like the boldest bet in finance, but the story behind it is far more ordinary. Before you copy that kind of concentration, see what it really says about risk, and where smaller investors can find space exposure."
+  },
+  {
+   "ticker": "RLAY",
+   "tag": "Forming",
+   "title": "Relay Therapeutics Drug Posts 75% Response Rate as Company Eyes Accelerated Approval",
+   "url": "https://www.marketbeat.com/instant-alerts/event-relay-therapeutics-drug-posts-75-response-rate-as-company-eyes-accelerated-approval-2026-12-19/?utm_source=yahoofinance&utm_medium=yahoofinance",
+   "source": "MarketBeat",
+   "time": "2026-12-19T07:12:10+00:00",
+   "summary": "Relay Therapeutics (NASDAQ:RLAY) said its experimental drug zovegalisib produced lesion shrinkage in 75% of patients in a small study of vascular anomalies, as the company outlined a potential path toward accelerated U.S. approval. The company plans to report top-line registrational data by the end"
   }
  ]
 }
