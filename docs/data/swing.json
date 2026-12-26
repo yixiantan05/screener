@@ -1,9 +1,9 @@
 {
  "as_of": "2026-12-24",
- "built": "2026-12-26T07:26+00:00",
+ "built": "2026-12-26T09:30+00:00",
  "market": "QQQ",
  "market_uptrend": true,
- "scanned": 1957,
+ "scanned": 2577,
  "indexes": [
   {
    "ticker": "QQQ",
@@ -59,9 +59,9 @@
    "r20": 12.37,
    "r60": 6.71,
    "small_caps": {
-    "stocks": 74,
-    "breadth": 51,
-    "r20": 8.02,
+    "stocks": 86,
+    "breadth": 57,
+    "r20": 8.39,
     "subs": [
      {
       "name": "Data processing software",
@@ -118,28 +118,28 @@
       "on_lists": []
      },
      {
-      "name": "IT services",
-      "n": 6,
-      "r5": 6.17,
-      "r20": 18.88,
-      "r60": 16.53,
-      "breadth": 50,
-      "state": "Mixed",
+      "name": "Cable & Other Pay Television Services",
+      "n": 7,
+      "r5": 5.54,
+      "r20": 12.83,
+      "r60": 28.74,
+      "breadth": 71,
+      "state": "Uptrend",
       "leaders": [
        {
-        "ticker": "LFTO",
-        "name": "Liftoff Mobile Inc",
-        "r20": 41.7
+        "ticker": "LBTYK",
+        "name": "Liberty Global Ltd.",
+        "r20": 20.06
        },
        {
-        "ticker": "CARS",
-        "name": "Cars.Com Inc",
-        "r20": 33.94
+        "ticker": "LBTYA",
+        "name": "Liberty Global Ltd.",
+        "r20": 19.19
        },
        {
-        "ticker": "SSTK",
-        "name": "Shutterstock",
-        "r20": 29.63
+        "ticker": "LILA",
+        "name": "Liberty Latin America Class A",
+        "r20": 13.28
        }
       ],
       "on_lists": []
@@ -173,12 +173,12 @@
      },
      {
       "name": "Telecommunications Equipment",
-      "n": 11,
-      "r5": 2.12,
-      "r20": 8.76,
-      "r60": -1.38,
-      "breadth": 55,
-      "state": "Mixed",
+      "n": 19,
+      "r5": 2.37,
+      "r20": 8.64,
+      "r60": 0.0,
+      "breadth": 63,
+      "state": "Uptrend",
       "leaders": [
        {
         "ticker": "CCOI",
@@ -194,6 +194,33 @@
         "ticker": "ATEX",
         "name": "Anterix",
         "r20": 39.63
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "IT services",
+      "n": 5,
+      "r5": 8.6,
+      "r20": 8.14,
+      "r60": 26.55,
+      "breadth": 60,
+      "state": "Uptrend",
+      "leaders": [
+       {
+        "ticker": "LFTO",
+        "name": "Liftoff Mobile Inc",
+        "r20": 41.7
+       },
+       {
+        "ticker": "CARS",
+        "name": "Cars.Com Inc",
+        "r20": 33.94
+       },
+       {
+        "ticker": "FIRY",
+        "name": "Firy Inc Class A",
+        "r20": 8.14
        }
       ],
       "on_lists": []
@@ -221,33 +248,6 @@
         "ticker": "ANGI",
         "name": "Angi Inc Class A",
         "r20": 7.89
-       }
-      ],
-      "on_lists": []
-     },
-     {
-      "name": "Cable & Other Pay Television Services",
-      "n": 5,
-      "r5": 5.16,
-      "r20": 7.27,
-      "r60": 4.13,
-      "breadth": 60,
-      "state": "Uptrend",
-      "leaders": [
-       {
-        "ticker": "LILA",
-        "name": "Liberty Latin America Class A",
-        "r20": 13.28
-       },
-       {
-        "ticker": "LILAK",
-        "name": "Liberty Latin America Class C",
-        "r20": 12.83
-       },
-       {
-        "ticker": "AMCX",
-        "name": "Amc Global Media Class A",
-        "r20": 7.27
        }
       ],
       "on_lists": []
@@ -308,27 +308,27 @@
      },
      {
       "name": "Other",
-      "n": 11,
-      "r5": -0.75,
-      "r20": -1.26,
-      "r60": -7.05,
-      "breadth": 27,
-      "state": "Downtrend",
+      "n": 14,
+      "r5": -0.08,
+      "r20": 2.11,
+      "r60": -5.81,
+      "breadth": 43,
+      "state": "Mixed",
       "leaders": [
+       {
+        "ticker": "SILC",
+        "name": "Silicom Ltd",
+        "r20": 98.21
+       },
+       {
+        "ticker": "ALLT",
+        "name": "Allot Ltd.",
+        "r20": 24.01
+       },
        {
         "ticker": "BAND",
         "name": "Bandwidth Class A",
         "r20": 17.02
-       },
-       {
-        "ticker": "WBTN",
-        "name": "Webtoon Entertainment",
-        "r20": 9.52
-       },
-       {
-        "ticker": "IMAX",
-        "name": "Imax",
-        "r20": 6.47
        }
       ],
       "on_lists": []
@@ -349,37 +349,10 @@
    "r20": 7.72,
    "r60": -14.27,
    "small_caps": {
-    "stocks": 213,
-    "breadth": 37,
-    "r20": 6.07,
+    "stocks": 302,
+    "breadth": 41,
+    "r20": 6.33,
     "subs": [
-     {
-      "name": "Computer peripheral equipment",
-      "n": 5,
-      "r5": 1.59,
-      "r20": 33.41,
-      "r60": 2.23,
-      "breadth": 60,
-      "state": "Uptrend",
-      "leaders": [
-       {
-        "ticker": "XRX",
-        "name": "Xerox Holdings Corp",
-        "r20": 81.94
-       },
-       {
-        "ticker": "IMMR",
-        "name": "Immersion Corp",
-        "r20": 43.21
-       },
-       {
-        "ticker": "EVLV",
-        "name": "Evolv Technologies Holdings Class",
-        "r20": 33.41
-       }
-      ],
-      "on_lists": []
-     },
      {
       "name": "Computer Communications Equipment",
       "n": 4,
@@ -409,11 +382,11 @@
      },
      {
       "name": "Communications equipment",
-      "n": 7,
-      "r5": 6.5,
-      "r20": 17.69,
-      "r60": -18.53,
-      "breadth": 57,
+      "n": 10,
+      "r5": 6.05,
+      "r20": 16.13,
+      "r60": -20.92,
+      "breadth": 50,
       "state": "Mixed",
       "leaders": [
        {
@@ -435,28 +408,55 @@
       "on_lists": []
      },
      {
+      "name": "Electronic Components",
+      "n": 4,
+      "r5": -2.12,
+      "r20": 15.22,
+      "r60": -10.42,
+      "breadth": 75,
+      "state": "Uptrend",
+      "leaders": [
+       {
+        "ticker": "QMCO",
+        "name": "Quantum Corporation",
+        "r20": 72.54
+       },
+       {
+        "ticker": "ITRN",
+        "name": "Ituran Location and Control Ltd.",
+        "r20": 21.49
+       },
+       {
+        "ticker": "RELL",
+        "name": "Richardson Electronics Ltd",
+        "r20": 8.96
+       }
+      ],
+      "on_lists": []
+     },
+     {
       "name": "Industrial machinery",
-      "n": 13,
-      "r5": -2.05,
-      "r20": 12.18,
-      "r60": -18.36,
-      "breadth": 46,
+      "n": 16,
+      "r5": -1.18,
+      "r20": 13.83,
+      "r60": -18.54,
+      "breadth": 56,
       "state": "Mixed",
       "leaders": [
+       {
+        "ticker": "SHMD",
+        "name": "SCHMID Group N.V.",
+        "r20": 40.74
+       },
        {
         "ticker": "KODK",
         "name": "Eastman Kodak",
         "r20": 36.6
        },
        {
-        "ticker": "PI",
-        "name": "Impinj",
-        "r20": 30.89
-       },
-       {
-        "ticker": "NOVT",
-        "name": "Novanta",
-        "r20": 29.82
+        "ticker": "NANO",
+        "name": "Forge Nano Holdings Inc.",
+        "r20": 34.01
        }
       ],
       "on_lists": [
@@ -465,33 +465,6 @@
         "list": "Forming"
        }
       ]
-     },
-     {
-      "name": "IT services",
-      "n": 23,
-      "r5": 1.19,
-      "r20": 11.24,
-      "r60": -13.78,
-      "breadth": 39,
-      "state": "Mixed",
-      "leaders": [
-       {
-        "ticker": "SHAZ",
-        "name": "Sharonai Holdings Inc Class A",
-        "r20": 89.89
-       },
-       {
-        "ticker": "OOMA",
-        "name": "Ooma",
-        "r20": 45.87
-       },
-       {
-        "ticker": "TLS",
-        "name": "Telos Corporation Corp",
-        "r20": 44.83
-       }
-      ],
-      "on_lists": []
      },
      {
       "name": "Finance: Consumer Services",
@@ -522,13 +495,18 @@
      },
      {
       "name": "Semiconductors",
-      "n": 29,
-      "r5": -4.37,
-      "r20": 7.7,
-      "r60": -34.38,
+      "n": 42,
+      "r5": -4.42,
+      "r20": 7.29,
+      "r60": -32.44,
       "breadth": 31,
       "state": "Mixed",
       "leaders": [
+       {
+        "ticker": "LAES",
+        "name": "SEALSQ Corp",
+        "r20": 120.56
+       },
        {
         "ticker": "QUIK",
         "name": "Quicklogic Corp",
@@ -538,23 +516,77 @@
         "ticker": "WOLF",
         "name": "Wolfspeed Inc",
         "r20": 49.89
+       }
+      ],
+      "on_lists": [
+       {
+        "ticker": "LAES",
+        "list": "Forming"
+       }
+      ]
+     },
+     {
+      "name": "IT services",
+      "n": 46,
+      "r5": 3.43,
+      "r20": 7.16,
+      "r60": -4.28,
+      "breadth": 48,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "SHAZ",
+        "name": "Sharonai Holdings Inc Class A",
+        "r20": 89.89
        },
        {
-        "ticker": "AMBQ",
-        "name": "Ambiq Micro",
-        "r20": 32.53
+        "ticker": "PSQL",
+        "name": "Pasqal Holding SA",
+        "r20": 63.32
+       },
+       {
+        "ticker": "OOMA",
+        "name": "Ooma",
+        "r20": 45.87
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Retail: Computer Software & Peripheral Equipment",
+      "n": 4,
+      "r5": 4.85,
+      "r20": 6.36,
+      "r60": 9.35,
+      "breadth": 75,
+      "state": "Uptrend",
+      "leaders": [
+       {
+        "ticker": "CLMB",
+        "name": "Climb Global Solutions Inc",
+        "r20": 10.68
+       },
+       {
+        "ticker": "PLUS",
+        "name": "Eplus",
+        "r20": 7.92
+       },
+       {
+        "ticker": "SCSC",
+        "name": "Scansource",
+        "r20": 4.8
        }
       ],
       "on_lists": []
      },
      {
       "name": "Data processing software",
-      "n": 5,
-      "r5": 1.39,
+      "n": 19,
+      "r5": 3.46,
       "r20": 6.1,
-      "r60": -28.25,
-      "breadth": 20,
-      "state": "Downtrend",
+      "r60": -2.35,
+      "breadth": 47,
+      "state": "Mixed",
       "leaders": [
        {
         "ticker": "CSQR",
@@ -562,14 +594,41 @@
         "r20": 18.11
        },
        {
+        "ticker": "SNAP",
+        "name": "Snap Inc.",
+        "r20": 16.07
+       },
+       {
         "ticker": "CEVA",
         "name": "Ceva",
         "r20": 13.17
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Computer peripheral equipment",
+      "n": 7,
+      "r5": 2.36,
+      "r20": 5.69,
+      "r60": 2.23,
+      "breadth": 57,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "XRX",
+        "name": "Xerox Holdings Corp",
+        "r20": 81.94
        },
        {
-        "ticker": "RXT",
-        "name": "Rackspace Technology Inc",
-        "r20": 6.1
+        "ticker": "IMMR",
+        "name": "Immersion Corp",
+        "r20": 43.21
+       },
+       {
+        "ticker": "EVLV",
+        "name": "Evolv Technologies Holdings Class",
+        "r20": 33.41
        }
       ],
       "on_lists": []
@@ -657,57 +716,67 @@
      },
      {
       "name": "Software",
-      "n": 57,
-      "r5": 1.53,
-      "r20": 0.17,
-      "r60": 4.81,
-      "breadth": 39,
+      "n": 84,
+      "r5": 1.57,
+      "r20": 0.39,
+      "r60": 3.52,
+      "breadth": 40,
       "state": "Mixed",
       "leaders": [
        {
-        "ticker": "BLZE",
-        "name": "Backblaze Inc Class A",
-        "r20": 54.36
+        "ticker": "RPGL",
+        "name": "Republic Power Group Limited",
+        "r20": 152.05
        },
        {
-        "ticker": "RPD",
-        "name": "Rapid7",
-        "r20": 37.04
+        "ticker": "IQMX",
+        "name": "IQM Quantum Computers Oyj",
+        "r20": 103.94
        },
        {
-        "ticker": "FSLY",
-        "name": "Fastly Class A",
-        "r20": 29.22
+        "ticker": "ARQQ",
+        "name": "Arqit Quantum Inc.",
+        "r20": 73.76
        }
       ],
-      "on_lists": []
+      "on_lists": [
+       {
+        "ticker": "IQMX",
+        "list": "Forming"
+       }
+      ]
      },
      {
       "name": "Other",
-      "n": 29,
-      "r5": 0.28,
+      "n": 25,
+      "r5": 0.16,
       "r20": 5.01,
-      "r60": -15.67,
-      "breadth": 34,
+      "r60": -17.37,
+      "breadth": 32,
       "state": "Mixed",
       "leaders": [
        {
-        "ticker": "QMCO",
-        "name": "Quantum Corporation",
-        "r20": 72.54
+        "ticker": "XNDU",
+        "name": "Xanadu Quantum Technologies Limited",
+        "r20": 72.2
+       },
+       {
+        "ticker": "OSS",
+        "name": "One Stop Systems Inc.",
+        "r20": 40.89
        },
        {
         "ticker": "APPS",
         "name": "Digital Turbine",
         "r20": 39.2
-       },
-       {
-        "ticker": "ADEA",
-        "name": "Adeia",
-        "r20": 26.99
        }
       ],
-      "on_lists": []
+      "on_lists": [
+       {
+        "ticker": "XNDU",
+        "list": "Waiting"
+       }
+      ]
      }
     ]
    }
@@ -725,17 +794,17 @@
    "r20": 4.46,
    "r60": 1.94,
    "small_caps": {
-    "stocks": 255,
-    "breadth": 37,
-    "r20": 2.65,
+    "stocks": 323,
+    "breadth": 38,
+    "r20": 3.38,
     "subs": [
      {
       "name": "Military/Government/Technical",
-      "n": 16,
+      "n": 20,
       "r5": 3.9,
-      "r20": 10.69,
-      "r60": -13.42,
-      "breadth": 38,
+      "r20": 11.99,
+      "r60": -12.52,
+      "breadth": 40,
       "state": "Mixed",
       "leaders": [
        {
@@ -744,14 +813,41 @@
         "r20": 31.21
        },
        {
+        "ticker": "KRMN",
+        "name": "Karman Holdings Inc.",
+        "r20": 29.79
+       },
+       {
         "ticker": "VOYG",
         "name": "Voyager Technologies Class A",
         "r20": 25.96
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Water Sewer Pipeline Comm & Power Line Construction",
+      "n": 4,
+      "r5": 1.73,
+      "r20": 11.38,
+      "r60": -15.56,
+      "breadth": 50,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "ITG",
+        "name": "Itg Class A Inc",
+        "r20": 47.31
        },
        {
-        "ticker": "AADX",
-        "name": "Applied Aerospace And Defense Inc",
-        "r20": 21.39
+        "ticker": "MYRG",
+        "name": "Myr Group Inc",
+        "r20": 23.04
+       },
+       {
+        "ticker": "PLPC",
+        "name": "Preformed Line Products",
+        "r20": -0.29
        }
       ],
       "on_lists": []
@@ -785,13 +881,18 @@
      },
      {
       "name": "Industrial machinery",
-      "n": 44,
-      "r5": 3.12,
-      "r20": 8.98,
-      "r60": -12.27,
-      "breadth": 45,
+      "n": 57,
+      "r5": 3.07,
+      "r20": 8.42,
+      "r60": -8.75,
+      "breadth": 46,
       "state": "Mixed",
       "leaders": [
+       {
+        "ticker": "AGLT",
+        "name": "Agility Robotics Inc.",
+        "r20": 175.19
+       },
        {
         "ticker": "EROC",
         "name": "Erock Inc Class A",
@@ -801,24 +902,51 @@
         "ticker": "NNBR",
         "name": "Nn Inc",
         "r20": 55.94
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Metal Fabrications",
+      "n": 14,
+      "r5": 2.4,
+      "r20": 7.93,
+      "r60": -15.37,
+      "breadth": 50,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "ELMT",
+        "name": "Elmet Group",
+        "r20": 33.78
        },
        {
-        "ticker": "CHPT",
-        "name": "Chargepoint Holdings Inc Class A",
-        "r20": 45.38
+        "ticker": "TSAT",
+        "name": "Telesat Corporation",
+        "r20": 31.48
+       },
+       {
+        "ticker": "PRLB",
+        "name": "Proto Labs",
+        "r20": 31.09
        }
       ],
       "on_lists": []
      },
      {
       "name": "Aerospace",
-      "n": 8,
-      "r5": 7.69,
-      "r20": 6.55,
-      "r60": -29.33,
-      "breadth": 38,
+      "n": 10,
+      "r5": 9.08,
+      "r20": 7.35,
+      "r60": -9.16,
+      "breadth": 50,
       "state": "Mixed",
       "leaders": [
+       {
+        "ticker": "SIF",
+        "name": "SIFCO Industries Inc.",
+        "r20": 121.49
+       },
        {
         "ticker": "AVEX",
         "name": "Aevex Corp Class A",
@@ -828,11 +956,60 @@
         "ticker": "TATT",
         "name": "Tat Technologies Ltd",
         "r20": 26.78
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Mining & Quarrying of Nonmetallic Minerals (No Fuels)",
+      "n": 5,
+      "r5": 4.6,
+      "r20": 6.32,
+      "r60": 1.27,
+      "breadth": 20,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "FEAM",
+        "name": "5E Advanced Materials Inc.",
+        "r20": 113.44
        },
        {
-        "ticker": "EVEX",
-        "name": "Eve Holding",
-        "r20": 8.06
+        "ticker": "ELVR",
+        "name": "Elevra Lithium Limited American Depository Shares",
+        "r20": 9.18
+       },
+       {
+        "ticker": "GAU",
+        "name": "Galiano Gold Inc.",
+        "r20": 6.32
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Lab instruments",
+      "n": 5,
+      "r5": 0.36,
+      "r20": 5.58,
+      "r60": -10.12,
+      "breadth": 20,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "SEER",
+        "name": "Seer Inc.",
+        "r20": 33.56
+       },
+       {
+        "ticker": "QTRX",
+        "name": "Quanterix Corporation",
+        "r20": 30.13
+       },
+       {
+        "ticker": "TRLN",
+        "name": "Treeline Biosciences Inc.",
+        "r20": 5.58
        }
       ],
       "on_lists": []
@@ -892,6 +1069,33 @@
       "on_lists": []
      },
      {
+      "name": "Building Materials",
+      "n": 4,
+      "r5": 2.67,
+      "r20": 3.93,
+      "r60": -12.47,
+      "breadth": 50,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "SMID",
+        "name": "Smith-Midland Corporation",
+        "r20": 41.57
+       },
+       {
+        "ticker": "LOMA",
+        "name": "Loma Negra Compania Industrial Argentina Sociedad Anonima ADS",
+        "r20": 14.04
+       },
+       {
+        "ticker": "RMIX",
+        "name": "Suncrete Inc.",
+        "r20": -6.17
+       }
+      ],
+      "on_lists": []
+     },
+     {
       "name": "Construction/Ag Equipment/Trucks",
       "n": 11,
       "r5": 3.07,
@@ -919,28 +1123,28 @@
       "on_lists": []
      },
      {
-      "name": "Metal Fabrications",
-      "n": 11,
-      "r5": 2.02,
-      "r20": 3.38,
-      "r60": -13.64,
-      "breadth": 45,
-      "state": "Mixed",
+      "name": "Precious Metals",
+      "n": 4,
+      "r5": 1.99,
+      "r20": 3.3,
+      "r60": -17.29,
+      "breadth": 25,
+      "state": "Downtrend",
       "leaders": [
        {
-        "ticker": "ELMT",
-        "name": "Elmet Group",
-        "r20": 33.78
+        "ticker": "TFPM",
+        "name": "Triple Flag Precious Metals Corp.",
+        "r20": 6.13
        },
        {
-        "ticker": "PRLB",
-        "name": "Proto Labs",
-        "r20": 31.09
+        "ticker": "VMET",
+        "name": "Versamet Royalties Corporation",
+        "r20": 3.74
        },
        {
-        "ticker": "IMSR",
-        "name": "Terrestrial Energy Inc",
-        "r20": 23.56
+        "ticker": "ASA",
+        "name": "ASA  Gold and Precious Metals Limited",
+        "r20": 2.85
        }
       ],
       "on_lists": []
@@ -1000,6 +1204,60 @@
       "on_lists": []
      },
      {
+      "name": "Steel/Iron Ore",
+      "n": 8,
+      "r5": 2.28,
+      "r20": 0.57,
+      "r60": -8.83,
+      "breadth": 38,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "WOR",
+        "name": "Worthington Enterprises",
+        "r20": 15.05
+       },
+       {
+        "ticker": "ASTL",
+        "name": "Algoma Steel Group Inc.",
+        "r20": 12.23
+       },
+       {
+        "ticker": "TX",
+        "name": "Ternium S.A. Ternium S.A.",
+        "r20": 9.23
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Industrial Specialties",
+      "n": 9,
+      "r5": 1.72,
+      "r20": 0.15,
+      "r60": -6.0,
+      "breadth": 33,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "FOIL",
+        "name": "Londian Wason New Energy Tech Inc.",
+        "r20": 28.26
+       },
+       {
+        "ticker": "CDRE",
+        "name": "Cadre Holdings",
+        "r20": 5.66
+       },
+       {
+        "ticker": "ASLE",
+        "name": "Aersale Corp",
+        "r20": 4.37
+       }
+      ],
+      "on_lists": []
+     },
+     {
       "name": "IT services",
       "n": 9,
       "r5": 0.45,
@@ -1022,33 +1280,6 @@
         "ticker": "IBEX",
         "name": "Ibex Ltd",
         "r20": 5.88
-       }
-      ],
-      "on_lists": []
-     },
-     {
-      "name": "Steel/Iron Ore",
-      "n": 5,
-      "r5": 1.77,
-      "r20": -0.41,
-      "r60": -15.35,
-      "breadth": 20,
-      "state": "Downtrend",
-      "leaders": [
-       {
-        "ticker": "WOR",
-        "name": "Worthington Enterprises",
-        "r20": 15.05
-       },
-       {
-        "ticker": "TWI",
-        "name": "Titan International Inc",
-        "r20": 1.54
-       },
-       {
-        "ticker": "NWPX",
-        "name": "Nwpx Infrastructure",
-        "r20": -0.41
        }
       ],
       "on_lists": []
@@ -1081,28 +1312,28 @@
       "on_lists": []
      },
      {
-      "name": "Industrial Specialties",
+      "name": "Major Chemicals",
       "n": 8,
-      "r5": 1.79,
-      "r20": -0.5,
-      "r60": -11.47,
-      "breadth": 25,
-      "state": "Downtrend",
+      "r5": 2.26,
+      "r20": -0.76,
+      "r60": -5.6,
+      "breadth": 38,
+      "state": "Mixed",
       "leaders": [
        {
-        "ticker": "CDRE",
-        "name": "Cadre Holdings",
-        "r20": 5.66
+        "ticker": "ARQ",
+        "name": "Arq Inc.",
+        "r20": 9.54
        },
        {
-        "ticker": "ASLE",
-        "name": "Aersale Corp",
-        "r20": 4.37
+        "ticker": "NL",
+        "name": "Nli Holdings Inc",
+        "r20": 9.2
        },
        {
-        "ticker": "PKOH",
-        "name": "Park Ohio Holdings Corp",
-        "r20": 3.0
+        "ticker": "ESI",
+        "name": "Element Solutions Inc.",
+        "r20": 3.33
        }
       ],
       "on_lists": []
@@ -1135,12 +1366,39 @@
       "on_lists": []
      },
      {
-      "name": "Trucking Freight/Courier Services",
+      "name": "Auto Manufacturing",
       "n": 7,
-      "r5": 0.77,
-      "r20": -1.0,
-      "r60": -8.89,
-      "breadth": 14,
+      "r5": 7.04,
+      "r20": -1.12,
+      "r60": -10.66,
+      "breadth": 43,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "VFS",
+        "name": "VinFast Auto Ltd.",
+        "r20": 14.23
+       },
+       {
+        "ticker": "FSS",
+        "name": "Federal Signal",
+        "r20": 7.51
+       },
+       {
+        "ticker": "XPEV",
+        "name": "XPeng Inc. American depositary shares each representing two",
+        "r20": 7.12
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Trucking Freight/Courier Services",
+      "n": 8,
+      "r5": 0.95,
+      "r20": -1.38,
+      "r60": -10.64,
+      "breadth": 12,
       "state": "Downtrend",
       "leaders": [
        {
@@ -1157,6 +1415,33 @@
         "ticker": "ARCB",
         "name": "Arcbest",
         "r20": -0.95
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Professional Services",
+      "n": 12,
+      "r5": 1.52,
+      "r20": -2.82,
+      "r60": -6.08,
+      "breadth": 33,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "HQI",
+        "name": "Hirequest Inc",
+        "r20": 19.35
+       },
+       {
+        "ticker": "TBI",
+        "name": "Trueblue Inc",
+        "r20": 5.46
+       },
+       {
+        "ticker": "EXPO",
+        "name": "Exponent",
+        "r20": 3.18
        }
       ],
       "on_lists": []
@@ -1216,33 +1501,6 @@
       "on_lists": []
      },
      {
-      "name": "Professional Services",
-      "n": 13,
-      "r5": 1.46,
-      "r20": -4.38,
-      "r60": -6.23,
-      "breadth": 31,
-      "state": "Mixed",
-      "leaders": [
-       {
-        "ticker": "HQI",
-        "name": "Hirequest Inc",
-        "r20": 19.35
-       },
-       {
-        "ticker": "TBI",
-        "name": "Trueblue Inc",
-        "r20": 5.46
-       },
-       {
-        "ticker": "EXPO",
-        "name": "Exponent",
-        "r20": 3.18
-       }
-      ],
-      "on_lists": []
-     },
-     {
       "name": "Air Freight/Delivery Services",
       "n": 5,
       "r5": 2.16,
@@ -1297,6 +1555,33 @@
       "on_lists": []
      },
      {
+      "name": "Railroads",
+      "n": 4,
+      "r5": 4.06,
+      "r20": -10.07,
+      "r60": -1.41,
+      "breadth": 25,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "RAIL",
+        "name": "FreightCar America Inc.",
+        "r20": 24.58
+       },
+       {
+        "ticker": "TRN",
+        "name": "Trinity Industries",
+        "r20": -6.96
+       },
+       {
+        "ticker": "GBX",
+        "name": "Greenbrier",
+        "r20": -13.19
+       }
+      ],
+      "on_lists": []
+     },
+     {
       "name": "Publishing",
       "n": 4,
       "r5": 2.58,
@@ -1325,11 +1610,11 @@
      },
      {
       "name": "Other",
-      "n": 59,
-      "r5": 2.29,
-      "r20": 1.81,
-      "r60": -2.95,
-      "breadth": 39,
+      "n": 60,
+      "r5": 2.12,
+      "r20": 1.82,
+      "r60": -3.48,
+      "breadth": 37,
       "state": "Mixed",
       "leaders": [
        {
@@ -1338,14 +1623,14 @@
         "r20": 55.9
        },
        {
-        "ticker": "ITG",
-        "name": "Itg Class A Inc",
-        "r20": 47.31
-       },
-       {
         "ticker": "CECO",
         "name": "Ceco Environmental",
         "r20": 39.29
+       },
+       {
+        "ticker": "RHLD",
+        "name": "Resolute Holdings Management Inc",
+        "r20": 25.92
        }
       ],
       "on_lists": [
@@ -1371,16 +1656,43 @@
    "r20": 3.99,
    "r60": 11.49,
    "small_caps": {
-    "stocks": 90,
+    "stocks": 114,
     "breadth": 41,
-    "r20": -1.55,
+    "r20": -1.46,
     "subs": [
      {
+      "name": "Other Consumer Services",
+      "n": 5,
+      "r5": 2.05,
+      "r20": 0.6,
+      "r60": -16.82,
+      "breadth": 20,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "AFYA",
+        "name": "Afya Limited",
+        "r20": 18.7
+       },
+       {
+        "ticker": "DAO",
+        "name": "Youdao Inc.",
+        "r20": 5.51
+       },
+       {
+        "ticker": "TAL",
+        "name": "TAL Education Group",
+        "r20": 0.6
+       }
+      ],
+      "on_lists": []
+     },
+     {
       "name": "REITs",
-      "n": 60,
-      "r5": 2.32,
-      "r20": -0.82,
-      "r60": 4.87,
+      "n": 78,
+      "r5": 2.61,
+      "r20": -0.93,
+      "r60": 5.25,
       "breadth": 50,
       "state": "Mixed",
       "leaders": [
@@ -1390,14 +1702,14 @@
         "r20": 40.29
        },
        {
+        "ticker": "ONL",
+        "name": "Orion Properties Inc.",
+        "r20": 16.81
+       },
+       {
         "ticker": "DHC",
         "name": "Diversified Healthcare Trust",
         "r20": 15.21
-       },
-       {
-        "ticker": "MPT",
-        "name": "Medical Properties Trust Reit",
-        "r20": 14.92
        }
       ],
       "on_lists": []
@@ -1431,13 +1743,18 @@
      },
      {
       "name": "Other",
-      "n": 7,
-      "r5": -0.11,
-      "r20": -3.73,
-      "r60": 4.47,
-      "breadth": 14,
+      "n": 8,
+      "r5": 0.76,
+      "r20": -3.22,
+      "r60": 0.56,
+      "breadth": 12,
       "state": "Downtrend",
       "leaders": [
+       {
+        "ticker": "IRS",
+        "name": "IRSA Inversiones Y Representaciones S.A. Global",
+        "r20": 7.97
+       },
        {
         "ticker": "RMR",
         "name": "Rmr Group Class A",
@@ -1447,11 +1764,6 @@
         "ticker": "PK",
         "name": "Park Hotels Resorts Inc",
         "r20": 1.38
-       },
-       {
-        "ticker": "SEG",
-        "name": "Seaport Entertainment Group Inc",
-        "r20": -2.7
        }
       ],
       "on_lists": []
@@ -1472,9 +1784,9 @@
    "r20": 2.62,
    "r60": 1.62,
    "small_caps": {
-    "stocks": 105,
-    "breadth": 38,
-    "r20": 5.54,
+    "stocks": 126,
+    "breadth": 39,
+    "r20": 4.93,
     "subs": [
      {
       "name": "Mining & Quarrying of Nonmetallic Minerals (No Fuels)",
@@ -1558,33 +1870,6 @@
       "on_lists": []
      },
      {
-      "name": "Natural Gas Distribution",
-      "n": 6,
-      "r5": 4.25,
-      "r20": 10.55,
-      "r60": -8.32,
-      "breadth": 67,
-      "state": "Uptrend",
-      "leaders": [
-       {
-        "ticker": "OPAL",
-        "name": "Opal Fuels Class A",
-        "r20": 22.73
-       },
-       {
-        "ticker": "SMC",
-        "name": "Summit Midstream Corp",
-        "r20": 20.28
-       },
-       {
-        "ticker": "KGS",
-        "name": "Kodiak Gas Services Inc",
-        "r20": 12.98
-       }
-      ],
-      "on_lists": []
-     },
-     {
       "name": "Marine Transportation",
       "n": 14,
       "r5": 6.76,
@@ -1618,13 +1903,18 @@
      },
      {
       "name": "Oilfield services",
-      "n": 13,
+      "n": 15,
       "r5": 6.32,
       "r20": 9.49,
       "r60": -18.66,
-      "breadth": 38,
+      "breadth": 40,
       "state": "Mixed",
       "leaders": [
+       {
+        "ticker": "WBI",
+        "name": "WaterBridge Infrastructure LLC",
+        "r20": 27.48
+       },
        {
         "ticker": "LBRT",
         "name": "Liberty Energy Class A",
@@ -1634,21 +1924,43 @@
         "ticker": "ACDC",
         "name": "Profrac Holding Class A",
         "r20": 13.87
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Natural Gas Distribution",
+      "n": 7,
+      "r5": 4.52,
+      "r20": 9.41,
+      "r60": -5.89,
+      "breadth": 71,
+      "state": "Uptrend",
+      "leaders": [
+       {
+        "ticker": "OPAL",
+        "name": "Opal Fuels Class A",
+        "r20": 22.73
        },
        {
-        "ticker": "NGS",
-        "name": "Natural Gas Services Group",
-        "r20": 13.19
+        "ticker": "SMC",
+        "name": "Summit Midstream Corp",
+        "r20": 20.28
+       },
+       {
+        "ticker": "KGS",
+        "name": "Kodiak Gas Services Inc",
+        "r20": 12.98
        }
       ],
       "on_lists": []
      },
      {
       "name": "Integrated oil",
-      "n": 4,
-      "r5": 4.42,
-      "r20": 7.16,
-      "r60": -32.49,
+      "n": 5,
+      "r5": 4.72,
+      "r20": 7.06,
+      "r60": -44.5,
       "breadth": 0,
       "state": "Downtrend",
       "leaders": [
@@ -1672,11 +1984,11 @@
      },
      {
       "name": "Oil & gas producers",
-      "n": 41,
-      "r5": 6.47,
+      "n": 57,
+      "r5": 5.75,
       "r20": -0.29,
       "r60": -10.32,
-      "breadth": 24,
+      "breadth": 28,
       "state": "Downtrend",
       "leaders": [
        {
@@ -1704,11 +2016,11 @@
      },
      {
       "name": "Other",
-      "n": 11,
-      "r5": 7.99,
-      "r20": 3.77,
-      "r60": -5.67,
-      "breadth": 36,
+      "n": 12,
+      "r5": 7.92,
+      "r20": 4.17,
+      "r60": -8.35,
+      "breadth": 42,
       "state": "Mixed",
       "leaders": [
        {
@@ -1717,14 +2029,14 @@
         "r20": 34.81
        },
        {
+        "ticker": "FPS",
+        "name": "Forgent Power Solutions Inc.",
+        "r20": 25.93
+       },
+       {
         "ticker": "EE",
         "name": "Excelerate Energy Class A",
         "r20": 19.62
-       },
-       {
-        "ticker": "VUECF",
-        "name": "Verdera Energy Corp",
-        "r20": 14.9
        }
       ],
       "on_lists": []
@@ -1745,44 +2057,103 @@
    "r20": 1.53,
    "r60": 9.6,
    "small_caps": {
-    "stocks": 206,
-    "breadth": 29,
-    "r20": -4.7,
+    "stocks": 312,
+    "breadth": 36,
+    "r20": -1.64,
     "subs": [
      {
-      "name": "Other Consumer Services",
-      "n": 13,
-      "r5": 2.1,
-      "r20": 3.02,
-      "r60": -5.22,
-      "breadth": 46,
+      "name": "Professional Services",
+      "n": 4,
+      "r5": 1.74,
+      "r20": 10.41,
+      "r60": 95.11,
+      "breadth": 50,
       "state": "Mixed",
       "leaders": [
        {
-        "ticker": "UTI",
-        "name": "Universal Technical Institute",
-        "r20": 39.84
+        "ticker": "TTEC",
+        "name": "TTEC Holdings Inc.",
+        "r20": 29.29
        },
        {
-        "ticker": "LINC",
-        "name": "Lincoln Educational Services Corp",
-        "r20": 23.58
+        "ticker": "EGG",
+        "name": "Enigmatig Limited",
+        "r20": 22.47
        },
        {
-        "ticker": "WW",
-        "name": "Ww International Inc",
-        "r20": 11.61
+        "ticker": "G",
+        "name": "Genpact Limited",
+        "r20": -1.65
+       }
+      ],
+      "on_lists": [
+       {
+        "ticker": "EGG",
+        "list": "Waiting"
+       }
+      ]
+     },
+     {
+      "name": "Marine Transportation",
+      "n": 17,
+      "r5": 5.7,
+      "r20": 9.6,
+      "r60": 1.67,
+      "breadth": 71,
+      "state": "Uptrend",
+      "leaders": [
+       {
+        "ticker": "CMBT",
+        "name": "CMB.TECH NV",
+        "r20": 19.9
+       },
+       {
+        "ticker": "AOMC",
+        "name": "American Ocean Minerals Corporation",
+        "r20": 17.36
+       },
+       {
+        "ticker": "DSX",
+        "name": "Diana Shipping inc. common stock",
+        "r20": 15.83
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Transportation Services",
+      "n": 4,
+      "r5": 2.34,
+      "r20": 7.49,
+      "r60": 13.36,
+      "breadth": 75,
+      "state": "Uptrend",
+      "leaders": [
+       {
+        "ticker": "LIND",
+        "name": "Lindblad Expeditions Holdings",
+        "r20": 27.11
+       },
+       {
+        "ticker": "BWLP",
+        "name": "BW LPG Limited",
+        "r20": 8.59
+       },
+       {
+        "ticker": "GXO",
+        "name": "GXO Logistics Inc.",
+        "r20": 6.38
        }
       ],
       "on_lists": []
      },
      {
       "name": "Services-Misc. Amusement & Recreation",
-      "n": 9,
-      "r5": -0.82,
-      "r20": 2.25,
-      "r60": -1.57,
-      "breadth": 44,
+      "n": 12,
+      "r5": 0.17,
+      "r20": 2.83,
+      "r60": -2.6,
+      "breadth": 42,
       "state": "Mixed",
       "leaders": [
        {
@@ -1805,13 +2176,18 @@
      },
      {
       "name": "Retail-Auto Dealers and Gas Stations",
-      "n": 4,
-      "r5": 3.31,
-      "r20": 1.49,
-      "r60": 2.91,
-      "breadth": 75,
+      "n": 5,
+      "r5": 3.61,
+      "r20": 2.33,
+      "r60": 8.98,
+      "breadth": 80,
       "state": "Uptrend",
       "leaders": [
+       {
+        "ticker": "KMX",
+        "name": "CarMax Inc",
+        "r20": 17.24
+       },
        {
         "ticker": "CWH",
         "name": "Camping World Holdings Inc Class A",
@@ -1821,22 +2197,125 @@
         "ticker": "ABG",
         "name": "Asbury Automotive Group Inc",
         "r20": 2.33
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Other Consumer Services",
+      "n": 16,
+      "r5": 2.49,
+      "r20": 2.32,
+      "r60": -2.4,
+      "breadth": 50,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "UTI",
+        "name": "Universal Technical Institute",
+        "r20": 39.84
        },
        {
-        "ticker": "GPI",
-        "name": "Group Automotive",
-        "r20": 0.65
+        "ticker": "LINC",
+        "name": "Lincoln Educational Services Corp",
+        "r20": 23.58
+       },
+       {
+        "ticker": "APEI",
+        "name": "American Public Education",
+        "r20": 11.52
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Catalog/Specialty Distribution",
+      "n": 16,
+      "r5": 2.38,
+      "r20": 1.61,
+      "r60": -9.64,
+      "breadth": 44,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "JMIA",
+        "name": "Jumia Technologies AG",
+        "r20": 60.9
+       },
+       {
+        "ticker": "SFIX",
+        "name": "Stitch Fix Class A",
+        "r20": 41.25
+       },
+       {
+        "ticker": "AKA",
+        "name": "a.k.a. Brands Holding Corp.",
+        "r20": 29.02
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Air Freight/Delivery Services",
+      "n": 4,
+      "r5": 1.69,
+      "r20": 1.02,
+      "r60": 4.78,
+      "breadth": 50,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "AERO",
+        "name": "Grupo Aeromexico S.A.B. de C.V.",
+        "r20": 6.93
+       },
+       {
+        "ticker": "ALK",
+        "name": "Alaska Air Group Inc.",
+        "r20": 2.88
+       },
+       {
+        "ticker": "VLRS",
+        "name": "Controladora Vuela Compania de Aviacion S.A.B. de C.V.",
+        "r20": -0.83
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Business Services",
+      "n": 13,
+      "r5": 4.21,
+      "r20": 0.28,
+      "r60": 8.06,
+      "breadth": 62,
+      "state": "Uptrend",
+      "leaders": [
+       {
+        "ticker": "ZH",
+        "name": "Zhihu Inc.",
+        "r20": 46.22
+       },
+       {
+        "ticker": "RDWR",
+        "name": "Radware Ltd.",
+        "r20": 33.32
+       },
+       {
+        "ticker": "PAYP",
+        "name": "PayPay Corporation American Depository Shares",
+        "r20": 12.15
        }
       ],
       "on_lists": []
      },
      {
       "name": "Restaurants",
-      "n": 20,
-      "r5": 2.48,
+      "n": 24,
+      "r5": 1.6,
       "r20": 0.03,
-      "r60": 18.82,
-      "breadth": 45,
+      "r60": 15.07,
+      "breadth": 42,
       "state": "Mixed",
       "leaders": [
        {
@@ -1845,14 +2324,14 @@
         "r20": 59.73
        },
        {
+        "ticker": "CHA",
+        "name": "Chagee Holdings Limited",
+        "r20": 30.08
+       },
+       {
         "ticker": "BH",
         "name": "Biglari Holdings Incinary Class B",
         "r20": 16.42
-       },
-       {
-        "ticker": "FWRG",
-        "name": "First Watch Restaurant Group",
-        "r20": 10.72
        }
       ],
       "on_lists": [
@@ -1890,66 +2369,39 @@
       "on_lists": []
      },
      {
-      "name": "Hotels/Resorts",
-      "n": 8,
-      "r5": -0.48,
-      "r20": -0.99,
-      "r60": -4.75,
-      "breadth": 38,
-      "state": "Mixed",
+      "name": "Auto Parts:O.E.M.",
+      "n": 19,
+      "r5": 5.56,
+      "r20": -0.42,
+      "r60": -9.47,
+      "breadth": 26,
+      "state": "Downtrend",
       "leaders": [
        {
-        "ticker": "PUSA",
-        "name": "Powerus",
-        "r20": 84.47
+        "ticker": "GTX",
+        "name": "Garrett Motion",
+        "r20": 10.14
        },
        {
-        "ticker": "TH",
-        "name": "Target Hospitality",
-        "r20": 11.65
+        "ticker": "VGNT",
+        "name": "Versigent Plc",
+        "r20": 9.87
        },
        {
-        "ticker": "RRR",
-        "name": "Red Rock Resorts Ors Class A",
-        "r20": 3.78
-       }
-      ],
-      "on_lists": []
-     },
-     {
-      "name": "Catalog/Specialty Distribution",
-      "n": 8,
-      "r5": -0.48,
-      "r20": -1.58,
-      "r60": 6.72,
-      "breadth": 38,
-      "state": "Mixed",
-      "leaders": [
-       {
-        "ticker": "SFIX",
-        "name": "Stitch Fix Class A",
-        "r20": 41.25
-       },
-       {
-        "ticker": "PTRN",
-        "name": "Pattern Group Series A",
-        "r20": 10.49
-       },
-       {
-        "ticker": "GCT",
-        "name": "Gigacloud Technology Inc Class A",
-        "r20": 5.85
+        "ticker": "VC",
+        "name": "Visteon",
+        "r20": 7.73
        }
       ],
       "on_lists": []
      },
      {
       "name": "Recreational Games/Products/Toys",
-      "n": 10,
-      "r5": 0.97,
+      "n": 12,
+      "r5": -0.18,
       "r20": -1.73,
-      "r60": 11.78,
-      "breadth": 30,
+      "r60": 9.58,
+      "breadth": 25,
       "state": "Downtrend",
       "leaders": [
        {
@@ -1971,28 +2423,28 @@
       "on_lists": []
      },
      {
-      "name": "Auto Parts:O.E.M.",
-      "n": 17,
-      "r5": 6.56,
-      "r20": -1.84,
-      "r60": -9.47,
-      "breadth": 24,
-      "state": "Downtrend",
+      "name": "Hotels/Resorts",
+      "n": 14,
+      "r5": 1.3,
+      "r20": -3.21,
+      "r60": 2.38,
+      "breadth": 36,
+      "state": "Mixed",
       "leaders": [
        {
-        "ticker": "GTX",
-        "name": "Garrett Motion",
-        "r20": 10.14
+        "ticker": "PUSA",
+        "name": "Powerus",
+        "r20": 84.47
        },
        {
-        "ticker": "VGNT",
-        "name": "Versigent Plc",
-        "r20": 9.87
+        "ticker": "HBNB",
+        "name": "Hotel101 Global Holdings Corp.",
+        "r20": 15.67
        },
        {
-        "ticker": "VC",
-        "name": "Visteon",
-        "r20": 7.73
+        "ticker": "TH",
+        "name": "Target Hospitality",
+        "r20": 11.65
        }
       ],
       "on_lists": []
@@ -2052,41 +2504,19 @@
       "on_lists": []
      },
      {
-      "name": "Home Furnishings",
-      "n": 7,
-      "r5": -1.94,
-      "r20": -8.97,
-      "r60": -23.92,
-      "breadth": 0,
-      "state": "Downtrend",
-      "leaders": [
-       {
-        "ticker": "BSET",
-        "name": "Bassett Furniture Industries Inc",
-        "r20": -4.14
-       },
-       {
-        "ticker": "HBB",
-        "name": "Hamilton Beach Brands Holding Comp",
-        "r20": -5.86
-       },
-       {
-        "ticker": "HELE",
-        "name": "Helen Of Troy Ltd",
-        "r20": -5.95
-       }
-      ],
-      "on_lists": []
-     },
-     {
       "name": "Other Specialty Stores",
-      "n": 15,
-      "r5": -1.0,
-      "r20": -9.0,
-      "r60": -9.07,
-      "breadth": 20,
+      "n": 20,
+      "r5": -1.13,
+      "r20": -7.26,
+      "r60": -3.6,
+      "breadth": 25,
       "state": "Downtrend",
       "leaders": [
+       {
+        "ticker": "SPWH",
+        "name": "Sportsman's Warehouse Holdings Inc.",
+        "r20": 114.84
+       },
        {
         "ticker": "BNED",
         "name": "Barnes And Noble Education Inc",
@@ -2096,21 +2526,75 @@
         "ticker": "REAL",
         "name": "The Realreal",
         "r20": 18.68
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Home Furnishings",
+      "n": 8,
+      "r5": -2.33,
+      "r20": -7.46,
+      "r60": -14.06,
+      "breadth": 12,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "ATER",
+        "name": "Aterian Inc.",
+        "r20": 94.89
        },
        {
-        "ticker": "SVV",
-        "name": "Savers Value Village",
-        "r20": 5.37
+        "ticker": "BSET",
+        "name": "Bassett Furniture Industries Inc",
+        "r20": -4.14
+       },
+       {
+        "ticker": "HBB",
+        "name": "Hamilton Beach Brands Holding Comp",
+        "r20": -5.86
+       }
+      ],
+      "on_lists": [
+       {
+        "ticker": "ATER",
+        "list": "Waiting"
+       }
+      ]
+     },
+     {
+      "name": "Apparel",
+      "n": 15,
+      "r5": -1.43,
+      "r20": -11.78,
+      "r60": -2.89,
+      "breadth": 13,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "FIGS",
+        "name": "Figs Class A",
+        "r20": 10.39
+       },
+       {
+        "ticker": "SGC",
+        "name": "Superior Group Of Companies Inc",
+        "r20": 0.89
+       },
+       {
+        "ticker": "GIL",
+        "name": "Gildan Activewear Inc.",
+        "r20": -1.43
        }
       ],
       "on_lists": []
      },
      {
       "name": "Clothing/Shoe/Accessory Stores",
-      "n": 14,
-      "r5": -0.23,
-      "r20": -13.75,
-      "r60": -14.33,
+      "n": 15,
+      "r5": -0.38,
+      "r20": -14.14,
+      "r60": -15.53,
       "breadth": 7,
       "state": "Downtrend",
       "leaders": [
@@ -2133,65 +2617,38 @@
       "on_lists": []
      },
      {
-      "name": "Apparel",
-      "n": 12,
-      "r5": -2.0,
-      "r20": -14.31,
-      "r60": -2.51,
-      "breadth": 17,
-      "state": "Downtrend",
-      "leaders": [
-       {
-        "ticker": "FIGS",
-        "name": "Figs Class A",
-        "r20": 10.39
-       },
-       {
-        "ticker": "SGC",
-        "name": "Superior Group Of Companies Inc",
-        "r20": 0.89
-       },
-       {
-        "ticker": "VRA",
-        "name": "Vera Bradley Inc",
-        "r20": -2.55
-       }
-      ],
-      "on_lists": []
-     },
-     {
-      "name": "Shoe Manufacturing",
+      "name": "Consumer Electronics/Appliances",
       "n": 4,
-      "r5": -1.56,
-      "r20": -16.6,
-      "r60": -11.31,
-      "breadth": 0,
+      "r5": -3.1,
+      "r20": -15.37,
+      "r60": -5.76,
+      "breadth": 25,
       "state": "Downtrend",
       "leaders": [
        {
-        "ticker": "WWW",
-        "name": "Wolverine World Wide",
-        "r20": -8.17
+        "ticker": "SONO",
+        "name": "Sonos",
+        "r20": 15.44
        },
        {
-        "ticker": "RCKY",
-        "name": "Rocky Brands Inc",
-        "r20": -11.73
+        "ticker": "PLBL",
+        "name": "Polibeli Group Ltd",
+        "r20": -8.68
        },
        {
-        "ticker": "CAL",
-        "name": "Caleres",
-        "r20": -21.46
+        "ticker": "WHR",
+        "name": "Whirlpool",
+        "r20": -22.07
        }
       ],
       "on_lists": []
      },
      {
       "name": "Homebuilding",
-      "n": 13,
-      "r5": -2.06,
-      "r20": -18.85,
-      "r60": -13.71,
+      "n": 14,
+      "r5": -1.87,
+      "r20": -18.88,
+      "r60": -14.22,
       "breadth": 0,
       "state": "Downtrend",
       "leaders": [
@@ -2214,28 +2671,55 @@
       "on_lists": []
      },
      {
+      "name": "Shoe Manufacturing",
+      "n": 5,
+      "r5": -1.47,
+      "r20": -20.71,
+      "r60": -12.59,
+      "breadth": 0,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "WWW",
+        "name": "Wolverine World Wide",
+        "r20": -8.17
+       },
+       {
+        "ticker": "RCKY",
+        "name": "Rocky Brands Inc",
+        "r20": -11.73
+       },
+       {
+        "ticker": "BIRK",
+        "name": "Birkenstock Holding plc",
+        "r20": -20.71
+       }
+      ],
+      "on_lists": []
+     },
+     {
       "name": "Other",
-      "n": 39,
-      "r5": 0.76,
-      "r20": -1.99,
-      "r60": 0.13,
-      "breadth": 41,
+      "n": 58,
+      "r5": 1.35,
+      "r20": -0.34,
+      "r60": -0.05,
+      "breadth": 43,
       "state": "Mixed",
       "leaders": [
        {
-        "ticker": "GRPN",
-        "name": "Groupon",
-        "r20": 31.28
+        "ticker": "JLHL",
+        "name": "Julong Holding Limited",
+        "r20": 148.48
        },
        {
-        "ticker": "LIND",
-        "name": "Lindblad Expeditions Holdings",
-        "r20": 27.11
+        "ticker": "CRTO",
+        "name": "Criteo S.A.",
+        "r20": 39.42
        },
        {
-        "ticker": "NAVN",
-        "name": "Navan Class A",
-        "r20": 20.62
+        "ticker": "ZKH",
+        "name": "ZKH Group Limited",
+        "r20": 34.3
        }
       ],
       "on_lists": []
@@ -2256,45 +2740,18 @@
    "r20": 1.01,
    "r60": 11.69,
    "small_caps": {
-    "stocks": 30,
-    "breadth": 23,
-    "r20": -3.19,
+    "stocks": 50,
+    "breadth": 34,
+    "r20": 0.65,
     "subs": [
      {
-      "name": "Oil & gas producers",
-      "n": 4,
-      "r5": 2.51,
-      "r20": 2.01,
-      "r60": 7.45,
-      "breadth": 50,
-      "state": "Mixed",
-      "leaders": [
-       {
-        "ticker": "BIP",
-        "name": "Brookfield Infrastructure Partners",
-        "r20": 15.31
-       },
-       {
-        "ticker": "RGCO",
-        "name": "Rgc Resources Inc",
-        "r20": 6.94
-       },
-       {
-        "ticker": "CPK",
-        "name": "Chesapeake Utilities",
-        "r20": -2.93
-       }
-      ],
-      "on_lists": []
-     },
-     {
       "name": "Electric Utilities: Central",
-      "n": 10,
-      "r5": 0.85,
-      "r20": -0.51,
-      "r60": -0.09,
-      "breadth": 30,
-      "state": "Downtrend",
+      "n": 24,
+      "r5": 1.2,
+      "r20": 4.53,
+      "r60": -1.18,
+      "breadth": 46,
+      "state": "Mixed",
       "leaders": [
        {
         "ticker": "FRVO",
@@ -2302,24 +2759,51 @@
         "r20": 80.56
        },
        {
-        "ticker": "HNRG",
-        "name": "Hallador Energy",
-        "r20": 8.89
+        "ticker": "EDN",
+        "name": "Empresa Distribuidora Y Comercializadora Norte S.A. (Edenor)",
+        "r20": 24.92
        },
        {
-        "ticker": "ORA",
-        "name": "Ormat Tech Inc",
-        "r20": 5.17
+        "ticker": "TAC",
+        "name": "TransAlta Corporation",
+        "r20": 20.46
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Natural Gas Distribution",
+      "n": 4,
+      "r5": 3.73,
+      "r20": 1.08,
+      "r60": -6.83,
+      "breadth": 50,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "TGS",
+        "name": "Transportadora de Gas del Sur SA TGS",
+        "r20": 21.67
+       },
+       {
+        "ticker": "AM",
+        "name": "Antero Midstream Corporation",
+        "r20": 5.29
+       },
+       {
+        "ticker": "UGI",
+        "name": "UGI Corporation",
+        "r20": -3.12
        }
       ],
       "on_lists": []
      },
      {
       "name": "Water Supply",
-      "n": 8,
+      "n": 10,
       "r5": -0.89,
-      "r20": -3.85,
-      "r60": -3.97,
+      "r20": -2.75,
+      "r60": -6.08,
       "breadth": 0,
       "state": "Downtrend",
       "leaders": [
@@ -2329,27 +2813,32 @@
         "r20": 2.02
        },
        {
+        "ticker": "ARTNA",
+        "name": "Artesian Resources Corporation",
+        "r20": -0.13
+       },
+       {
         "ticker": "AWR",
         "name": "American States Water",
         "r20": -0.15
-       },
-       {
-        "ticker": "YORW",
-        "name": "York Water",
-        "r20": -2.06
        }
       ],
       "on_lists": []
      },
      {
       "name": "Oil/Gas Transmission",
-      "n": 4,
-      "r5": 1.49,
-      "r20": -6.72,
-      "r60": 5.85,
-      "breadth": 25,
+      "n": 5,
+      "r5": 1.35,
+      "r20": -5.99,
+      "r60": 5.34,
+      "breadth": 20,
       "state": "Downtrend",
       "leaders": [
+       {
+        "ticker": "UGP",
+        "name": "Ultrapar Participacoes S.A. (New)",
+        "r20": 7.22
+       },
        {
         "ticker": "OGS",
         "name": "One Gas",
@@ -2359,38 +2848,33 @@
         "ticker": "NWN",
         "name": "Northwest Natural Holding Company",
         "r20": -5.99
-       },
-       {
-        "ticker": "NJR",
-        "name": "New Jersey Resources Corp",
-        "r20": -7.45
        }
       ],
       "on_lists": []
      },
      {
       "name": "Other",
-      "n": 4,
-      "r5": -2.25,
-      "r20": -5.17,
-      "r60": 7.15,
-      "breadth": 25,
-      "state": "Downtrend",
+      "n": 7,
+      "r5": 1.56,
+      "r20": -1.21,
+      "r60": 5.77,
+      "breadth": 43,
+      "state": "Mixed",
       "leaders": [
+       {
+        "ticker": "AUDC",
+        "name": "AudioCodes Ltd.",
+        "r20": 13.92
+       },
+       {
+        "ticker": "RGCO",
+        "name": "Rgc Resources Inc",
+        "r20": 6.94
+       },
        {
         "ticker": "GNE",
         "name": "Genie Energy Ltd Class B",
         "r20": 3.5
-       },
-       {
-        "ticker": "UTL",
-        "name": "Unitil Corp",
-        "r20": -1.21
-       },
-       {
-        "ticker": "AVA",
-        "name": "Avista",
-        "r20": -9.12
        }
       ],
       "on_lists": []
@@ -2411,17 +2895,17 @@
    "r20": -0.34,
    "r60": 5.47,
    "small_caps": {
-    "stocks": 415,
-    "breadth": 13,
-    "r20": -8.66,
+    "stocks": 547,
+    "breadth": 18,
+    "r20": -6.79,
     "subs": [
      {
       "name": "REITs",
-      "n": 23,
-      "r5": 4.58,
-      "r20": 1.4,
-      "r60": -9.05,
-      "breadth": 61,
+      "n": 22,
+      "r5": 4.66,
+      "r20": 2.18,
+      "r60": -8.52,
+      "breadth": 64,
       "state": "Uptrend",
       "leaders": [
        {
@@ -2446,6 +2930,87 @@
         "list": "Forming"
        }
       ]
+     },
+     {
+      "name": "Trusts Except Educational Religious and Charitable",
+      "n": 13,
+      "r5": 1.69,
+      "r20": 1.56,
+      "r60": -2.62,
+      "breadth": 46,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "BSTZ",
+        "name": "BlackRock Science and Technology Term Trust",
+        "r20": 12.91
+       },
+       {
+        "ticker": "GGT",
+        "name": "Gabelli Multi-Media Trust Inc. (The)",
+        "r20": 9.57
+       },
+       {
+        "ticker": "GUT",
+        "name": "Gabelli Utility Trust (The)",
+        "r20": 5.14
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Finance/Investors Services",
+      "n": 16,
+      "r5": 4.45,
+      "r20": 0.77,
+      "r60": -3.71,
+      "breadth": 38,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "GNT",
+        "name": "GAMCO Natural Resources Gold & Income Trust",
+        "r20": 5.77
+       },
+       {
+        "ticker": "BCAT",
+        "name": "BlackRock Capital Allocation Term Trust",
+        "r20": 4.83
+       },
+       {
+        "ticker": "SLRC",
+        "name": "SLR Investment Corp.",
+        "r20": 4.2
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Finance Companies",
+      "n": 12,
+      "r5": 1.25,
+      "r20": 0.7,
+      "r60": -1.59,
+      "breadth": 33,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "BST",
+        "name": "BlackRock Science and Technology Trust",
+        "r20": 13.08
+       },
+       {
+        "ticker": "CSQ",
+        "name": "Calamos Strategic Total Return",
+        "r20": 4.97
+       },
+       {
+        "ticker": "PRAA",
+        "name": "Pra Group",
+        "r20": 4.68
+       }
+      ],
+      "on_lists": []
      },
      {
       "name": "Business Services",
@@ -2502,6 +3067,60 @@
       "on_lists": []
      },
      {
+      "name": "Real Estate",
+      "n": 7,
+      "r5": 5.5,
+      "r20": -0.68,
+      "r60": -6.91,
+      "breadth": 43,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "VTMX",
+        "name": "Corporacion Inmobiliaria Vesta S.A.B de C.V.",
+        "r20": 5.86
+       },
+       {
+        "ticker": "CRESY",
+        "name": "Cresud S.A.C.I.F. y A.",
+        "r20": 5.12
+       },
+       {
+        "ticker": "EFC",
+        "name": "Ellington Financial",
+        "r20": 2.71
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Investment Managers",
+      "n": 37,
+      "r5": 2.55,
+      "r20": -0.86,
+      "r60": -3.41,
+      "breadth": 24,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "MAAS",
+        "name": "Maase Inc.",
+        "r20": 141.07
+       },
+       {
+        "ticker": "ALTI",
+        "name": "Alti Global Class A",
+        "r20": 41.22
+       },
+       {
+        "ticker": "TYG",
+        "name": "Tortoise Energy Infrastructure Corporation",
+        "r20": 10.07
+       }
+      ],
+      "on_lists": []
+     },
+     {
       "name": "IT services",
       "n": 5,
       "r5": 5.02,
@@ -2529,36 +3148,45 @@
       "on_lists": []
      },
      {
-      "name": "Specialty Insurers",
-      "n": 8,
-      "r5": 2.48,
-      "r20": -1.34,
-      "r60": -0.14,
-      "breadth": 62,
-      "state": "Uptrend",
+      "name": "Finance: Consumer Services",
+      "n": 59,
+      "r5": 3.84,
+      "r20": -1.11,
+      "r60": -10.7,
+      "breadth": 27,
+      "state": "Downtrend",
       "leaders": [
        {
-        "ticker": "LIFE",
-        "name": "Ethos Technologies Inc Class A",
-        "r20": 42.6
+        "ticker": "QFIN",
+        "name": "Qfin Holdings Inc.",
+        "r20": 69.25
        },
        {
-        "ticker": "NP",
-        "name": "Neptune Insurance Holdings Class A",
-        "r20": 5.48
+        "ticker": "USDE",
+        "name": "StablecoinX Inc.",
+        "r20": 42.67
        },
        {
-        "ticker": "ARX",
-        "name": "Accelerant Holdings Class A",
-        "r20": 0.75
+        "ticker": "BLSH",
+        "name": "Bullish",
+        "r20": 33.33
        }
       ],
-      "on_lists": []
+      "on_lists": [
+       {
+        "ticker": "BGIN",
+        "list": "Waiting"
+       },
+       {
+        "ticker": "DGXX",
+        "list": "Forming"
+       }
+      ]
      },
      {
       "name": "Property-Casualty Insurers",
-      "n": 35,
-      "r5": 3.33,
+      "n": 39,
+      "r5": 3.51,
       "r20": -2.37,
       "r60": 4.97,
       "breadth": 31,
@@ -2583,147 +3211,93 @@
       "on_lists": []
      },
      {
-      "name": "Finance Companies",
-      "n": 5,
-      "r5": 0.53,
-      "r20": -3.62,
-      "r60": -15.91,
-      "breadth": 0,
-      "state": "Downtrend",
-      "leaders": [
-       {
-        "ticker": "PRAA",
-        "name": "Pra Group",
-        "r20": 4.68
-       },
-       {
-        "ticker": "AGM",
-        "name": "Federal Agricultural Mortgage Non",
-        "r20": -1.86
-       },
-       {
-        "ticker": "ECPG",
-        "name": "Encore Capital Group",
-        "r20": -3.62
-       }
-      ],
-      "on_lists": []
-     },
-     {
-      "name": "Finance: Consumer Services",
-      "n": 32,
-      "r5": 2.26,
-      "r20": -3.97,
-      "r60": -10.5,
-      "breadth": 16,
-      "state": "Downtrend",
-      "leaders": [
-       {
-        "ticker": "PURR",
-        "name": "Hyperliquid Strategies Inc",
-        "r20": 14.17
-       },
-       {
-        "ticker": "WD",
-        "name": "Walker & Dunlop Inc",
-        "r20": 12.23
-       },
-       {
-        "ticker": "UPST",
-        "name": "Upstart Holdings",
-        "r20": 6.49
-       }
-      ],
-      "on_lists": []
-     },
-     {
-      "name": "Brokers & investment banks",
+      "name": "Specialty Insurers",
       "n": 11,
-      "r5": -0.38,
-      "r20": -4.59,
-      "r60": -25.48,
-      "breadth": 18,
-      "state": "Downtrend",
+      "r5": 2.09,
+      "r20": -2.65,
+      "r60": -1.86,
+      "breadth": 55,
+      "state": "Mixed",
       "leaders": [
        {
-        "ticker": "MIAX",
-        "name": "Miami International Holdings",
-        "r20": 5.83
+        "ticker": "LIFE",
+        "name": "Ethos Technologies Inc Class A",
+        "r20": 42.6
        },
        {
-        "ticker": "EEFT",
-        "name": "Euronet Worldwide",
-        "r20": 4.01
+        "ticker": "YB",
+        "name": "Yuanbao Inc.",
+        "r20": 11.56
        },
        {
-        "ticker": "MRX",
-        "name": "Marex Group Ltd",
-        "r20": 3.78
-       }
-      ],
-      "on_lists": []
-     },
-     {
-      "name": "Investment Managers",
-      "n": 17,
-      "r5": 2.12,
-      "r20": -5.35,
-      "r60": -10.07,
-      "breadth": 0,
-      "state": "Downtrend",
-      "leaders": [
-       {
-        "ticker": "ALTI",
-        "name": "Alti Global Class A",
-        "r20": 41.22
-       },
-       {
-        "ticker": "VALU",
-        "name": "Value Line Inc",
-        "r20": 2.66
-       },
-       {
-        "ticker": "LCLN",
-        "name": "Lincoln International Inc Class A",
-        "r20": -0.11
+        "ticker": "NP",
+        "name": "Neptune Insurance Holdings Class A",
+        "r20": 5.48
        }
       ],
       "on_lists": []
      },
      {
       "name": "Commercial Banks",
-      "n": 5,
-      "r5": 0.54,
-      "r20": -7.1,
-      "r60": -8.42,
-      "breadth": 0,
+      "n": 12,
+      "r5": 1.43,
+      "r20": -3.42,
+      "r60": -12.4,
+      "breadth": 8,
       "state": "Downtrend",
       "leaders": [
        {
-        "ticker": "BLX",
-        "name": "Bladex Inc Class E",
-        "r20": 5.07
+        "ticker": "GGAL",
+        "name": "Grupo Financiero Galicia S.A.",
+        "r20": 19.88
        },
        {
-        "ticker": "NTB",
-        "name": "Bank Of Nt Butterfield & Son Ltd",
-        "r20": -6.11
+        "ticker": "SUPV",
+        "name": "Grupo Supervielle S.A.",
+        "r20": 15.69
        },
        {
-        "ticker": "AVBH",
-        "name": "Avidbank Holdings Inc",
-        "r20": -7.1
+        "ticker": "BBAR",
+        "name": "Banco BBVA Argentina S.A. ADS",
+        "r20": 11.82
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Brokers & investment banks",
+      "n": 24,
+      "r5": 0.72,
+      "r20": -3.86,
+      "r60": -21.52,
+      "breadth": 21,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "XP",
+        "name": "XP Inc.",
+        "r20": 20.28
+       },
+       {
+        "ticker": "LSAK",
+        "name": "Lesaka Technologies Inc.",
+        "r20": 15.99
+       },
+       {
+        "ticker": "MIAX",
+        "name": "Miami International Holdings",
+        "r20": 5.83
        }
       ],
       "on_lists": []
      },
      {
       "name": "Banks (savings)",
-      "n": 22,
+      "n": 24,
       "r5": 0.01,
-      "r20": -10.04,
+      "r20": -9.66,
       "r60": -10.12,
-      "breadth": 9,
+      "breadth": 8,
       "state": "Downtrend",
       "leaders": [
        {
@@ -2746,8 +3320,8 @@
      },
      {
       "name": "Life Insurance",
-      "n": 4,
-      "r5": 2.7,
+      "n": 6,
+      "r5": 2.82,
       "r20": -10.45,
       "r60": -11.64,
       "breadth": 0,
@@ -2759,27 +3333,32 @@
         "r20": -2.24
        },
        {
+        "ticker": "LNC",
+        "name": "Lincoln National Corporation",
+        "r20": -2.65
+       },
+       {
         "ticker": "GNW",
         "name": "Genworth Financial Inc",
         "r20": -9.46
-       },
-       {
-        "ticker": "JXN",
-        "name": "Jackson Financial Class A",
-        "r20": -11.45
        }
       ],
       "on_lists": []
      },
      {
       "name": "Banks",
-      "n": 213,
-      "r5": 0.73,
-      "r20": -10.97,
-      "r60": -10.12,
+      "n": 224,
+      "r5": 0.75,
+      "r20": -10.84,
+      "r60": -10.08,
       "breadth": 1,
       "state": "Downtrend",
       "leaders": [
+       {
+        "ticker": "WSBK",
+        "name": "Winchester Bancorp Inc.",
+        "r20": 5.05
+       },
        {
         "ticker": "SRBK",
         "name": "Sr Bancorp Inc",
@@ -2789,22 +3368,17 @@
         "ticker": "BAFN",
         "name": "Bayfirst Finl Corp",
         "r20": 3.18
-       },
-       {
-        "ticker": "FINW",
-        "name": "Finwise Bancorp",
-        "r20": 1.5
        }
       ],
       "on_lists": []
      },
      {
       "name": "Other",
-      "n": 19,
-      "r5": 2.42,
-      "r20": -0.4,
-      "r60": 1.48,
-      "breadth": 42,
+      "n": 20,
+      "r5": 1.39,
+      "r20": -2.86,
+      "r60": -2.05,
+      "breadth": 35,
       "state": "Mixed",
       "leaders": [
        {
@@ -2841,9 +3415,9 @@
    "r20": -0.8,
    "r60": 8.19,
    "small_caps": {
-    "stocks": 420,
-    "breadth": 45,
-    "r20": 1.09,
+    "stocks": 482,
+    "breadth": 43,
+    "r20": 0.73,
     "subs": [
      {
       "name": "Lab instruments",
@@ -2955,13 +3529,18 @@
      },
      {
       "name": "Medical Specialities",
-      "n": 17,
-      "r5": -2.79,
-      "r20": 6.45,
-      "r60": -8.69,
-      "breadth": 47,
+      "n": 20,
+      "r5": -3.24,
+      "r20": 6.19,
+      "r60": -10.01,
+      "breadth": 45,
       "state": "Mixed",
       "leaders": [
+       {
+        "ticker": "YDES",
+        "name": "YD Bio Limited",
+        "r20": 42.77
+       },
        {
         "ticker": "VCYT",
         "name": "Veracyte",
@@ -2971,23 +3550,45 @@
         "ticker": "XGN",
         "name": "Exagen",
         "r20": 31.61
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Misc Health and Biotechnology Services",
+      "n": 4,
+      "r5": 2.83,
+      "r20": 5.7,
+      "r60": 9.07,
+      "breadth": 50,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "SHC",
+        "name": "Sotera Health Company",
+        "r20": 11.54
        },
        {
-        "ticker": "FTRE",
-        "name": "Fortrea Holdings Inc",
-        "r20": 16.28
+        "ticker": "PGNY",
+        "name": "Progyny Inc",
+        "r20": 5.71
+       },
+       {
+        "ticker": "AGL",
+        "name": "Agilon Health",
+        "r20": 5.7
        }
       ],
       "on_lists": []
      },
      {
       "name": "Medical devices",
-      "n": 49,
-      "r5": -0.11,
+      "n": 55,
+      "r5": 0.0,
       "r20": 5.65,
-      "r60": 3.36,
-      "breadth": 61,
-      "state": "Uptrend",
+      "r60": 2.72,
+      "breadth": 56,
+      "state": "Mixed",
       "leaders": [
        {
         "ticker": "BBNX",
@@ -3009,13 +3610,18 @@
      },
      {
       "name": "Medical electronics",
-      "n": 7,
+      "n": 9,
       "r5": 1.22,
       "r20": 4.71,
-      "r60": 18.39,
-      "breadth": 57,
+      "r60": -3.56,
+      "breadth": 44,
       "state": "Mixed",
       "leaders": [
+       {
+        "ticker": "FOCL",
+        "name": "EDAP TMS S.A.",
+        "r20": 14.79
+       },
        {
         "ticker": "AXGN",
         "name": "Axogen",
@@ -3025,38 +3631,6 @@
         "ticker": "CV",
         "name": "Capsovision Inc",
         "r20": 7.23
-       },
-       {
-        "ticker": "CBLL",
-        "name": "Ceribell",
-        "r20": 5.64
-       }
-      ],
-      "on_lists": []
-     },
-     {
-      "name": "Medicinal Chemicals and Botanical Products",
-      "n": 4,
-      "r5": -3.82,
-      "r20": 3.35,
-      "r60": -5.46,
-      "breadth": 50,
-      "state": "Mixed",
-      "leaders": [
-       {
-        "ticker": "OBIO",
-        "name": "Orchestra Biomed Holdings Inc",
-        "r20": 26.41
-       },
-       {
-        "ticker": "DFTX",
-        "name": "Definium Therapeutics Inc",
-        "r20": 13.86
-       },
-       {
-        "ticker": "TRLV",
-        "name": "Trulieve Cannabis Subordinate Voti",
-        "r20": -7.16
        }
       ],
       "on_lists": []
@@ -3089,6 +3663,33 @@
       "on_lists": []
      },
      {
+      "name": "Diagnostics",
+      "n": 10,
+      "r5": -1.37,
+      "r20": 1.35,
+      "r60": -8.13,
+      "breadth": 50,
+      "state": "Mixed",
+      "leaders": [
+       {
+        "ticker": "ICCC",
+        "name": "ImmuCell Corporation",
+        "r20": 16.22
+       },
+       {
+        "ticker": "ORKA",
+        "name": "Oruka Therapeutics",
+        "r20": 13.38
+       },
+       {
+        "ticker": "TKNO",
+        "name": "Alpha Teknova",
+        "r20": 8.33
+       }
+      ],
+      "on_lists": []
+     },
+     {
       "name": "Industrial Specialties",
       "n": 5,
       "r5": 3.97,
@@ -3111,33 +3712,6 @@
         "ticker": "ENOV",
         "name": "Enovis Corp",
         "r20": 1.12
-       }
-      ],
-      "on_lists": []
-     },
-     {
-      "name": "Diagnostics",
-      "n": 9,
-      "r5": -1.74,
-      "r20": 0.31,
-      "r60": -11.2,
-      "breadth": 44,
-      "state": "Mixed",
-      "leaders": [
-       {
-        "ticker": "ORKA",
-        "name": "Oruka Therapeutics",
-        "r20": 13.38
-       },
-       {
-        "ticker": "TKNO",
-        "name": "Alpha Teknova",
-        "r20": 8.33
-       },
-       {
-        "ticker": "MYGN",
-        "name": "Myriad Genetics",
-        "r20": 4.52
        }
       ],
       "on_lists": []
@@ -3171,10 +3745,10 @@
      },
      {
       "name": "Pharmaceuticals",
-      "n": 195,
-      "r5": -3.72,
-      "r20": -0.9,
-      "r60": -8.58,
+      "n": 229,
+      "r5": -3.51,
+      "r20": -0.85,
+      "r60": -8.8,
       "breadth": 39,
       "state": "Mixed",
       "leaders": [
@@ -3189,9 +3763,9 @@
         "r20": 52.15
        },
        {
-        "ticker": "BRVE",
-        "name": "Braveheart Bio",
-        "r20": 42.41
+        "ticker": "VRXA",
+        "name": "Veraxa Biotech AG",
+        "r20": 44.12
        }
       ],
       "on_lists": [
@@ -3215,11 +3789,11 @@
      },
      {
       "name": "Biotech (biologics)",
-      "n": 69,
-      "r5": -3.39,
-      "r20": -1.47,
-      "r60": -14.77,
-      "breadth": 36,
+      "n": 79,
+      "r5": -3.33,
+      "r20": -1.74,
+      "r60": -17.71,
+      "breadth": 33,
       "state": "Mixed",
       "leaders": [
        {
@@ -3233,9 +3807,9 @@
         "r20": 46.7
        },
        {
-        "ticker": "SANA",
-        "name": "Sana Biotechnology",
-        "r20": 41.36
+        "ticker": "OKYO",
+        "name": "OKYO Pharma Limited",
+        "r20": 41.67
        }
       ],
       "on_lists": [
@@ -3246,12 +3820,39 @@
       ]
      },
      {
+      "name": "Medicinal Chemicals and Botanical Products",
+      "n": 8,
+      "r5": -1.76,
+      "r20": -2.57,
+      "r60": -9.1,
+      "breadth": 25,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "OBIO",
+        "name": "Orchestra Biomed Holdings Inc",
+        "r20": 26.41
+       },
+       {
+        "ticker": "DFTX",
+        "name": "Definium Therapeutics Inc",
+        "r20": 13.86
+       },
+       {
+        "ticker": "ACB",
+        "name": "Aurora Cannabis Inc.",
+        "r20": 3.14
+       }
+      ],
+      "on_lists": []
+     },
+     {
       "name": "Other",
-      "n": 21,
-      "r5": 0.11,
-      "r20": 2.12,
+      "n": 19,
+      "r5": 0.34,
+      "r20": -1.5,
       "r60": 11.4,
-      "breadth": 43,
+      "breadth": 37,
       "state": "Mixed",
       "leaders": [
        {
@@ -3265,9 +3866,9 @@
         "r20": 24.13
        },
        {
-        "ticker": "TEM",
-        "name": "Tempus Ai Class A",
-        "r20": 21.61
+        "ticker": "HNGE",
+        "name": "Hinge Health Class A",
+        "r20": 20.36
        }
       ],
       "on_lists": []
@@ -3288,9 +3889,9 @@
    "r20": -2.09,
    "r60": 2.96,
    "small_caps": {
-    "stocks": 93,
+    "stocks": 135,
     "breadth": 24,
-    "r20": 2.14,
+    "r20": 3.52,
     "subs": [
      {
       "name": "Coal Mining",
@@ -3320,58 +3921,72 @@
       "on_lists": []
      },
      {
-      "name": "Precious Metals",
-      "n": 13,
-      "r5": 0.54,
-      "r20": 9.93,
-      "r60": -22.48,
-      "breadth": 23,
-      "state": "Downtrend",
-      "leaders": [
-       {
-        "ticker": "NVA",
-        "name": "Nova Minerals Corp",
-        "r20": 26.72
-       },
-       {
-        "ticker": "HYMC",
-        "name": "Hycroft Mining Holding Corp Class",
-        "r20": 24.71
-       },
-       {
-        "ticker": "ELE",
-        "name": "Elemental Royalty Corp",
-        "r20": 24.44
-       }
-      ],
-      "on_lists": []
-     },
-     {
       "name": "Metal Mining",
-      "n": 11,
-      "r5": 14.89,
-      "r20": 7.39,
-      "r60": -42.44,
-      "breadth": 18,
+      "n": 23,
+      "r5": 6.9,
+      "r20": 8.16,
+      "r60": -32.18,
+      "breadth": 22,
       "state": "Downtrend",
       "leaders": [
+       {
+        "ticker": "LCU",
+        "name": "Lion Copper Corp.",
+        "r20": 46.24
+       },
        {
         "ticker": "ALM",
         "name": "Almonty Industries",
         "r20": 37.91
        },
        {
-        "ticker": "ALOY",
-        "name": "Realloys Inc",
-        "r20": 19.38
-       },
-       {
-        "ticker": "LZM",
-        "name": "Lifezone Metals Ltd",
-        "r20": 17.18
+        "ticker": "CLF",
+        "name": "Cleveland-Cliffs Inc.",
+        "r20": 21.12
        }
       ],
-      "on_lists": []
+      "on_lists": [
+       {
+        "ticker": "MP",
+        "list": "Waiting"
+       }
+      ]
+     },
+     {
+      "name": "Precious Metals",
+      "n": 37,
+      "r5": 1.03,
+      "r20": 7.87,
+      "r60": -17.91,
+      "breadth": 30,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "EXK",
+        "name": "Endeavour Silver Corporation",
+        "r20": 38.44
+       },
+       {
+        "ticker": "SA",
+        "name": "Seabridge Gold Inc.",
+        "r20": 25.75
+       },
+       {
+        "ticker": "HYMC",
+        "name": "Hycroft Mining Holding Corp Class",
+        "r20": 24.71
+       }
+      ],
+      "on_lists": [
+       {
+        "ticker": "EXK",
+        "list": "Forming"
+       },
+       {
+        "ticker": "SIND",
+        "list": "Forming"
+       }
+      ]
      },
      {
       "name": "Steel/Iron Ore",
@@ -3456,11 +4071,11 @@
      },
      {
       "name": "Major Chemicals",
-      "n": 24,
-      "r5": 1.01,
-      "r20": -3.6,
-      "r60": -12.95,
-      "breadth": 17,
+      "n": 25,
+      "r5": 0.83,
+      "r20": -3.59,
+      "r60": -13.67,
+      "breadth": 16,
       "state": "Downtrend",
       "leaders": [
        {
@@ -3515,11 +4130,11 @@
      },
      {
       "name": "Other",
-      "n": 20,
-      "r5": 1.22,
-      "r20": -0.64,
-      "r60": -17.65,
-      "breadth": 15,
+      "n": 25,
+      "r5": 1.44,
+      "r20": 0.66,
+      "r60": -18.75,
+      "breadth": 12,
       "state": "Downtrend",
       "leaders": [
        {
@@ -3528,14 +4143,14 @@
         "r20": 16.56
        },
        {
+        "ticker": "DNN",
+        "name": "Denison Mines Corp",
+        "r20": 14.53
+       },
+       {
         "ticker": "MTRN",
         "name": "Materion",
         "r20": 11.43
-       },
-       {
-        "ticker": "UROY",
-        "name": "Uranium Royalty Corp",
-        "r20": 8.37
        }
       ],
       "on_lists": []
@@ -3556,19 +4171,24 @@
    "r20": -2.59,
    "r60": 11.55,
    "small_caps": {
-    "stocks": 55,
-    "breadth": 33,
-    "r20": -1.52,
+    "stocks": 76,
+    "breadth": 29,
+    "r20": -2.23,
     "subs": [
      {
       "name": "Packaged Foods",
-      "n": 10,
-      "r5": 2.54,
-      "r20": 2.92,
-      "r60": 0.55,
-      "breadth": 70,
-      "state": "Uptrend",
+      "n": 18,
+      "r5": 2.38,
+      "r20": 1.09,
+      "r60": 1.24,
+      "breadth": 44,
+      "state": "Mixed",
       "leaders": [
+       {
+        "ticker": "BYND",
+        "name": "Beyond Meat Inc.",
+        "r20": 43.15
+       },
        {
         "ticker": "BGS",
         "name": "B And G Foods",
@@ -3578,22 +4198,17 @@
         "ticker": "BRBR",
         "name": "Bellring Brands",
         "r20": 13.15
-       },
-       {
-        "ticker": "VITL",
-        "name": "Vital Farms Inc",
-        "r20": 11.59
        }
       ],
       "on_lists": []
      },
      {
       "name": "Farming/Seeds/Milling",
-      "n": 8,
-      "r5": 1.32,
-      "r20": 0.6,
-      "r60": -12.4,
-      "breadth": 25,
+      "n": 11,
+      "r5": 0.94,
+      "r20": -0.46,
+      "r60": -13.66,
+      "breadth": 18,
       "state": "Downtrend",
       "leaders": [
        {
@@ -3607,47 +4222,74 @@
         "r20": 8.54
        },
        {
-        "ticker": "AVO",
-        "name": "Mission Produce Inc",
-        "r20": 6.35
+        "ticker": "AGRO",
+        "name": "Adecoagro S.A.",
+        "r20": 6.93
        }
       ],
       "on_lists": []
      },
      {
       "name": "Beverages (Production/Distribution)",
-      "n": 7,
-      "r5": 1.01,
-      "r20": -3.27,
-      "r60": 0.0,
-      "breadth": 0,
+      "n": 12,
+      "r5": -0.77,
+      "r20": -3.76,
+      "r60": 8.18,
+      "breadth": 17,
       "state": "Downtrend",
       "leaders": [
+       {
+        "ticker": "REED",
+        "name": "Reed's Inc.",
+        "r20": 368.33
+       },
        {
         "ticker": "SUJA",
         "name": "Suja Life Inc Class A",
         "r20": 63.51
        },
        {
-        "ticker": "BRCC",
-        "name": "Brc Inc Class A",
-        "r20": -0.82
+        "ticker": "CELH",
+        "name": "Celsius Holdings Inc.",
+        "r20": 18.39
+       }
+      ],
+      "on_lists": []
+     },
+     {
+      "name": "Specialty Foods",
+      "n": 4,
+      "r5": 0.03,
+      "r20": -4.72,
+      "r60": -9.64,
+      "breadth": 25,
+      "state": "Downtrend",
+      "leaders": [
+       {
+        "ticker": "JBSS",
+        "name": "John B Sanfilippo And Son",
+        "r20": -2.71
        },
        {
-        "ticker": "WEST",
-        "name": "Westrock Coffee",
-        "r20": -0.99
+        "ticker": "JJSF",
+        "name": "J And J Snack Foods Corp",
+        "r20": -2.98
+       },
+       {
+        "ticker": "TR",
+        "name": "Tootsie Roll Industries Inc.",
+        "r20": -6.46
        }
       ],
       "on_lists": []
      },
      {
       "name": "Food Chains",
-      "n": 6,
-      "r5": 4.28,
-      "r20": -3.64,
-      "r60": -3.29,
-      "breadth": 17,
+      "n": 8,
+      "r5": 4.51,
+      "r20": -4.81,
+      "r60": -4.32,
+      "breadth": 12,
       "state": "Downtrend",
       "leaders": [
        {
@@ -3697,11 +4339,11 @@
      },
      {
       "name": "Other",
-      "n": 20,
-      "r5": 0.34,
-      "r20": -2.11,
-      "r60": -6.71,
-      "breadth": 40,
+      "n": 19,
+      "r5": 1.0,
+      "r20": -1.05,
+      "r60": -3.25,
+      "breadth": 42,
       "state": "Mixed",
       "leaders": [
        {
@@ -3744,11 +4386,110 @@
    "adx_ok": true,
    "name": "Opus Genetics Inc",
    "sector": "Health Care",
+   "nsector": "Health Care",
+   "core_sector": true,
+   "mcap": 601189970.0,
    "sector_etf": "XLV",
    "sector_up": false,
    "iwm_up": false,
    "earnings": "2027-03-04",
    "earnings_days": 50
+  },
+  {
+   "ticker": "BGIN",
+   "close": 6.64,
+   "adx": 34.1,
+   "cvd": 184974.0,
+   "cvd_ok": true,
+   "stop": 5.71,
+   "stop_pct": 15.5,
+   "target_3R": 9.91,
+   "swing_low": 5.74,
+   "bounce_date": "2026-12-24",
+   "trigger_above": 6.76,
+   "need_volume": 636210,
+   "adx_ok": true,
+   "name": "Bgin Blockchain Limited",
+   "sector": "Financials",
+   "nsector": "Finance",
+   "core_sector": false,
+   "mcap": 509111735.0,
+   "sector_etf": "XLF",
+   "sector_up": false,
+   "iwm_up": false
+  },
+  {
+   "ticker": "EGG",
+   "close": 13.0,
+   "adx": 63.7,
+   "cvd": 391280.0,
+   "cvd_ok": true,
+   "stop": 11.44,
+   "stop_pct": 12.0,
+   "target_3R": 17.68,
+   "swing_low": 11.5,
+   "bounce_date": "2026-12-24",
+   "trigger_above": 13.0,
+   "need_volume": 1096897,
+   "adx_ok": false,
+   "name": "Enigmatig Limited",
+   "sector": "Consumer Discretionary",
+   "nsector": "Consumer Discretionary",
+   "core_sector": false,
+   "mcap": 364911346.0,
+   "sector_etf": "XLY",
+   "sector_up": true,
+   "iwm_up": false
+  },
+  {
+   "ticker": "XNDU",
+   "close": 3.53,
+   "adx": 27.8,
+   "cvd": 723722.0,
+   "cvd_ok": true,
+   "stop": 3.08,
+   "stop_pct": 13.1,
+   "target_3R": 4.95,
+   "swing_low": 3.1,
+   "bounce_date": "2026-12-24",
+   "trigger_above": 3.55,
+   "need_volume": 14612235,
+   "adx_ok": false,
+   "name": "Xanadu Quantum Technologies Limited",
+   "sector": "Information Technology",
+   "nsector": "Technology",
+   "core_sector": true,
+   "mcap": 953965750.0,
+   "sector_etf": "XLK",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-03",
+   "earnings_days": 49
+  },
+  {
+   "ticker": "MP",
+   "close": 41.56,
+   "adx": 20.0,
+   "cvd": -321303.0,
+   "cvd_ok": false,
+   "stop": 36.62,
+   "stop_pct": 12.6,
+   "target_3R": 57.75,
+   "swing_low": 36.802,
+   "bounce_date": "2026-12-24",
+   "trigger_above": 41.9,
+   "need_volume": 16930132,
+   "adx_ok": false,
+   "name": "MP Materials Corp.",
+   "sector": "Materials",
+   "nsector": "Basic Materials",
+   "core_sector": false,
+   "mcap": 5913148764.0,
+   "sector_etf": "XLB",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-02-25",
+   "earnings_days": 45
   },
   {
    "ticker": "PRM",
@@ -3766,6 +4507,9 @@
    "adx_ok": false,
    "name": "Perimeter Group",
    "sector": "Materials",
+   "nsector": "Industrials",
+   "core_sector": true,
+   "mcap": 4880255086.0,
    "sector_etf": "XLB",
    "sector_up": false,
    "iwm_up": false,
@@ -3788,6 +4532,9 @@
    "adx_ok": false,
    "name": "Falcon S Beyond Global Inc Class A",
    "sector": "Industrials",
+   "nsector": "Consumer Discretionary",
+   "core_sector": false,
+   "mcap": 497725621.0,
    "sector_etf": "XLI",
    "sector_up": true,
    "iwm_up": false,
@@ -3810,6 +4557,9 @@
    "adx_ok": false,
    "name": "Seaport Therapeutics Inc",
    "sector": "Health Care",
+   "nsector": "Health Care",
+   "core_sector": true,
+   "mcap": 1047325211.0,
    "sector_etf": "XLV",
    "sector_up": false,
    "iwm_up": false,
@@ -3832,14 +4582,88 @@
    "adx_ok": false,
    "name": "Prelude Therapeutics Inc",
    "sector": "Health Care",
+   "nsector": "Health Care",
+   "core_sector": true,
+   "mcap": 325086904.0,
    "sector_etf": "XLV",
    "sector_up": false,
    "iwm_up": false,
    "earnings": "2027-03-09",
    "earnings_days": 53
+  },
+  {
+   "ticker": "ATER",
+   "close": 2.29,
+   "adx": 62.8,
+   "cvd": -118374.0,
+   "cvd_ok": false,
+   "stop": 2.72,
+   "stop_pct": 20.0,
+   "target_3R": 5.44,
+   "swing_low": 2.15,
+   "bounce_date": "2026-12-24",
+   "trigger_above": 3.4,
+   "need_volume": 2086012,
+   "adx_ok": false,
+   "name": "Aterian Inc.",
+   "sector": "Consumer Discretionary",
+   "nsector": "Consumer Discretionary",
+   "core_sector": false,
+   "mcap": 454366002.0,
+   "sector_etf": "XLY",
+   "sector_up": true,
+   "iwm_up": false,
+   "earnings": "2027-03-18",
+   "earnings_days": 60
   }
  ],
  "FORMING": [
+  {
+   "ticker": "SIND",
+   "close": 11.12,
+   "adx": 19.0,
+   "cvd": 220192.0,
+   "cvd_ok": true,
+   "surge_date": "2026-12-18",
+   "surge_gain_pct": 21.6,
+   "pct_above_ema9": 2.6,
+   "ema9": 10.84,
+   "ema21": 10.68,
+   "status": "above",
+   "failed_bounce": null,
+   "name": "Sinda Ltd.",
+   "sector": "Materials",
+   "nsector": "Basic Materials",
+   "core_sector": false,
+   "mcap": 1529156223.0,
+   "sector_etf": "XLB",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-12",
+   "earnings_days": 56
+  },
+  {
+   "ticker": "IQMX",
+   "close": 13.46,
+   "adx": 45.8,
+   "cvd": 323823.0,
+   "cvd_ok": true,
+   "surge_date": "2026-12-14",
+   "surge_gain_pct": 20.2,
+   "pct_above_ema9": 4.5,
+   "ema9": 12.89,
+   "ema21": 11.25,
+   "status": "above",
+   "failed_bounce": null,
+   "name": "IQM Quantum Computers Oyj",
+   "sector": "Information Technology",
+   "nsector": "Technology",
+   "core_sector": true,
+   "mcap": 2472953236.0,
+   "sector_etf": "XLK",
+   "sector_up": false,
+   "iwm_up": false
+  },
   {
    "ticker": "PLAY",
    "close": 9.44,
@@ -3855,6 +4679,9 @@
    "failed_bounce": null,
    "name": "Dave And Busters Entertainment",
    "sector": "Consumer Discretionary",
+   "nsector": "Consumer Discretionary",
+   "core_sector": false,
+   "mcap": 211379430.0,
    "sector_etf": "XLY",
    "sector_up": true,
    "iwm_up": false,
@@ -3876,7 +4703,34 @@
    "failed_bounce": null,
    "name": "Relay Therapeutics",
    "sector": "Health Care",
+   "nsector": "Health Care",
+   "core_sector": true,
+   "mcap": 5033456727.0,
    "sector_etf": "XLV",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-02-25",
+   "earnings_days": 45
+  },
+  {
+   "ticker": "EXK",
+   "close": 8.5,
+   "adx": 23.6,
+   "cvd": 2188410.0,
+   "cvd_ok": true,
+   "surge_date": "2026-12-16",
+   "surge_gain_pct": 16.3,
+   "pct_above_ema9": 4.7,
+   "ema9": 8.12,
+   "ema21": 7.68,
+   "status": "above",
+   "failed_bounce": null,
+   "name": "Endeavour Silver Corporation",
+   "sector": "Materials",
+   "nsector": "Basic Materials",
+   "core_sector": false,
+   "mcap": 1983241499.0,
+   "sector_etf": "XLB",
    "sector_up": false,
    "iwm_up": false,
    "earnings": "2027-02-25",
@@ -3897,11 +4751,38 @@
    "failed_bounce": null,
    "name": "Seacor Marine Holdings Inc",
    "sector": "Energy",
+   "nsector": "Consumer Discretionary",
+   "core_sector": false,
+   "mcap": 251147879.0,
    "sector_etf": "XLE",
    "sector_up": false,
    "iwm_up": false,
    "earnings": "2027-02-24",
    "earnings_days": 44
+  },
+  {
+   "ticker": "DGXX",
+   "close": 2.2,
+   "adx": 15.2,
+   "cvd": -589914.0,
+   "cvd_ok": false,
+   "surge_date": "2026-12-18",
+   "surge_gain_pct": 12.7,
+   "pct_above_ema9": 3.2,
+   "ema9": 2.13,
+   "ema21": 2.13,
+   "status": "above",
+   "failed_bounce": null,
+   "name": "Digi Power X Inc. Subordinate Voting Shares",
+   "sector": "Financials",
+   "nsector": "Finance",
+   "core_sector": false,
+   "mcap": 195695610.0,
+   "sector_etf": "XLF",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-31",
+   "earnings_days": 69
   },
   {
    "ticker": "NUAI",
@@ -3918,6 +4799,9 @@
    "failed_bounce": null,
    "name": "New Era Energy And Digital Inc",
    "sector": "Energy",
+   "nsector": "Energy",
+   "core_sector": true,
+   "mcap": 664893569.0,
    "sector_etf": "XLE",
    "sector_up": false,
    "iwm_up": false,
@@ -3939,6 +4823,9 @@
    "failed_bounce": null,
    "name": "Tpg Mortgage Investment Trust Inc",
    "sector": "Financials",
+   "nsector": "Real Estate",
+   "core_sector": false,
+   "mcap": 119581066.0,
    "sector_etf": "XLF",
    "sector_up": false,
    "iwm_up": false,
@@ -3960,6 +4847,9 @@
    "failed_bounce": null,
    "name": "Eastman Kodak",
    "sector": "Information Technology",
+   "nsector": "Consumer Discretionary",
+   "core_sector": false,
+   "mcap": 873580500.0,
    "sector_etf": "XLK",
    "sector_up": false,
    "iwm_up": false,
@@ -3981,12 +4871,45 @@
    "failed_bounce": "2026-12-18",
    "name": "Indaptus Therapeutics Inc",
    "sector": "Health Care",
+   "nsector": "Health Care",
+   "core_sector": true,
+   "mcap": 794125354.0,
    "sector_etf": "XLV",
    "sector_up": false,
    "iwm_up": false
+  },
+  {
+   "ticker": "LAES",
+   "close": 2.36,
+   "adx": 37.6,
+   "cvd": -12529815.0,
+   "cvd_ok": false,
+   "surge_date": "2026-12-18",
+   "surge_gain_pct": 12.4,
+   "pct_above_ema9": -16.2,
+   "ema9": 2.82,
+   "ema21": 2.71,
+   "status": "below",
+   "failed_bounce": "2026-12-18",
+   "name": "SEALSQ Corp",
+   "sector": "Information Technology",
+   "nsector": "Technology",
+   "core_sector": true,
+   "mcap": 898243264.0,
+   "sector_etf": "XLK",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-22",
+   "earnings_days": 62
   }
  ],
  "iwm_uptrend": false,
+ "idle": {
+  "ticker": "QQQ",
+  "close": 680.84,
+  "sma200": 686.63,
+  "hold": "Cash"
+ },
  "history": {
   "signals": 0,
   "closed": 0,
