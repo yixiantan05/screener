@@ -48,7 +48,7 @@ const empty = (title, text) => `<div class="empty"><b>${title}</b><p>${text}</p>
 const SWING_TABS = s => [
   ['market', 'Market'], ['triggered', `Triggered (${s ? s.TRIGGERED.length : '–'})`], ['waiting', `Waiting (${s ? s.WAITING.length : '–'})`],
   ['forming', `Forming (${s ? s.FORMING.length : '–'})`], ['sectors', 'Sectors'], ['news', 'News'], ['history', `History${s && s.history ? ` (${s.history.signals})` : ''}`]];
-const DAY_TABS = [['gappers', 'Top gappers'], ['momentum', 'High-of-day momentum'], ['news', 'News & halts']];
+const DAY_TABS = [['demo', 'Demo replay'], ['gappers', 'Top gappers'], ['momentum', 'High-of-day momentum'], ['news', 'News & halts']];
 
 function header(mode, tab, s, d) {
   document.querySelectorAll('.mode a').forEach(a => a.classList.toggle('on', a.dataset.mode === mode));
@@ -56,6 +56,7 @@ function header(mode, tab, s, d) {
   document.getElementById('tabs').innerHTML = tabs.map(([k, l]) => `<a href="#/${mode}/${k}" class="${k === tab ? 'on' : ''}">${esc(l)}</a>`).join('');
   const st = document.getElementById('status');
   if (mode === 'swing' && s) st.textContent = `Data as of ${day(s.as_of)} US close · ${s.scanned.toLocaleString()} stocks · updated ${ago(s.built)}`;
+  else if (mode === 'day' && d && d.demo) st.textContent = `DEMO replay · ${d.days.length} past days as of ${d.days[0] ? d.days[0].snapshot : '10:30'} ET · not live`;
   else if (mode === 'day') st.textContent = d ? `Scan at ${new Date(d.built).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })} ET (${d.session}) · ${ago(d.built)}` : 'No day scan yet';
 }
 
@@ -320,11 +321,155 @@ function dayNews(d) {
   <div class="side">${section('Trading halts', 'From Nasdaq', 'var(--red)', halts)}</div></div>`;
 }
 
+/* ---------- day-trading DEMO (replay of past days from research data) ---------- */
+const DEMO_BANNER = `<section class="banner demo"><span class="dot" style="background:var(--amber);width:12px;height:12px"></span><div><p><b>DEMO: replay of past days, not live. Day-trading rules are not proven yet.</b></p><p class="sub">Each table is what the rules would have shown at 10:30 ET (11:30pm SGT in winter) on that day, using only data up to then. Outcomes come from the rest of the morning.</p></div></section>`;
+const hm = s => s ? +s.slice(0, 2) * 60 + +s.slice(3, 5) : null;
+const sgt = (et, off) => { if (!et) return ''; let m = hm(et) + (8 - off) * 60; const nd = m >= 1440; m %= 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}${nd ? ' +1d' : ''}`; };
+const etsg = (et, off) => et ? `${et} ET <span class="muted">(${sgt(et, off)} SGT)</span>` : '–';
+const STATUS = { Setup: ['var(--green)', 'var(--green-bg)'], Watching: ['var(--amber)', 'var(--amber-bg)'], Failed: ['var(--muted)', 'var(--line2)'] };
+const statusChip = s => pill(s, ...(STATUS[s] || STATUS.Failed));
+const NEWS_G = { A: ['A', 'var(--green)', 'var(--green-bg)'], B: ['B', 'var(--blue)', 'rgba(88,166,255,.15)'], C: ['C · weak', 'var(--muted)', 'var(--line2)'], RED: ['Red flag', 'var(--red)', 'var(--red-bg)'], none: ['None', 'var(--muted)', 'var(--line2)'], 'n/a': ['No data', 'var(--dim)', 'var(--line2)'] };
+const newsPill = g => { const z = NEWS_G[g] || NEWS_G['n/a']; return pill(z[0], z[1], z[2]); };
+const PILL_NAMES = [['price', 'Price $2–20'], ['gain', 'Up 10%+'], ['float', 'Float under 20M'], ['rvol', 'RVOL 5×+'], ['news', 'No red-flag news']];
+const dots = p => `<span class="dots" title="${PILL_NAMES.map(([k, l]) => `${p[k] ? '✓' : '✕'} ${l}`).join('\n')}">${PILL_NAMES.map(([k]) => `<i class="${p[k] ? 'on' : ''}"></i>`).join('')}</span>`;
+const DEMO_COLS = [
+  ['rank', '#', 'r', x => x.rank], ['ticker', 'Ticker', '', x => x.ticker], ['status', 'Status', '', x => ({ Setup: 0, Watching: 1, Failed: 2 })[x.status]],
+  ['price', 'Price', 'r', x => x.price], ['gain', '% gain', 'r', x => x.gain], ['gap', 'Gap', 'r', x => x.gap], ['volume', 'Volume', 'r', x => x.volume],
+  ['rvol', 'RVOL', 'r', x => x.rvol], ['float', 'Float', 'r', x => x.float], ['news', 'News', '', x => ({ A: 0, B: 1, C: 2, none: 3, 'n/a': 4, RED: 5 })[x.news]],
+  ['score', 'Pillars', '', x => x.score], ['entry_time', 'Entry', '', x => hm(x.entry_time) ?? 9999], ['R', 'Outcome', 'r', x => x.R ?? -99]];
+let demoSort = { key: 'rank', dir: 1 };
+function demoRows(dd, off) {
+  const col = DEMO_COLS.find(c => c[0] === demoSort.key) || DEMO_COLS[0];
+  const rows = dd.stocks.slice().sort((a, b) => { const va = col[3](a), vb = col[3](b); return (va > vb ? 1 : va < vb ? -1 : 0) * demoSort.dir || a.rank - b.rank; });
+  return rows.map(x => `<tr><td class="r muted">${x.rank}</td><th><a class="tk" href="#/day/${dd.date}/${esc(x.ticker)}">${esc(x.ticker)} ↗</a></th><td>${statusChip(x.status)}</td>
+    <td class="r">${fx(x.price)}</td><td class="r up">+${fx(x.gain, 1)}%</td><td class="r">${pct(x.gap)}</td><td class="r">${big(x.volume)}</td>
+    <td class="r ${x.pillars.rvol ? 'up' : 'down'}">${x.rvol == null ? '–' : fx(x.rvol, 1) + '×'}</td><td class="r ${x.pillars.float ? 'up' : 'down'}">${big(x.float)}</td>
+    <td>${newsPill(x.news)}</td><td>${dots(x.pillars)} <span class="muted" style="font-size:12px">${x.score}/5</span></td>
+    <td>${x.entry_time ? `${x.entry_time} ET<div class="muted" style="font-size:12px">${sgt(x.entry_time, off)} SGT</div>` : '<span class="muted">–</span>'}</td>
+    <td class="r">${x.R == null ? '<span class="muted">–</span>' : `<b class="${x.R >= 0 ? 'up' : 'down'}">${x.R >= 0 ? '+' : ''}${fx(x.R, 2)}R</b><div class="muted" style="font-size:12px">${esc(x.result)}</div>`}</td></tr>`).join('');
+}
+function demoPage(ix, date) {
+  if (!ix || !ix.days.length) return `<h1>Day trading demo</h1>${DEMO_BANNER}${empty('No demo data', 'Run python scripts/build_day_demo.py in the Codespace.')}`;
+  const dd = ix.days.find(x => x.date === date) || ix.days[0], off = dd.et_utc_offset;
+  const picker = `<div class="chips" role="tablist" aria-label="Demo day">${ix.days.map(x => `<a href="#/day/demo/${x.date}" class="${x.date === dd.date ? 'on' : ''}">${new Date(x.date + 'T12:00:00Z').toLocaleDateString('en-SG', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} <span style="opacity:.75">· ${x.stocks.length}</span></a>`).join('')}</div>`;
+  const head = DEMO_COLS.map(([k, l, cls]) => `<th class="${cls} sort${demoSort.key === k ? ' on' : ''}" data-k="${k}" aria-sort="${demoSort.key === k ? (demoSort.dir > 0 ? 'ascending' : 'descending') : 'none'}">${l}${demoSort.key === k ? (demoSort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('');
+  setTimeout(() => document.querySelectorAll('th.sort').forEach(th => th.onclick = () => {
+    const k = th.dataset.k; demoSort = { key: k, dir: demoSort.key === k ? -demoSort.dir : (['gain', 'volume', 'rvol', 'score', 'R', 'price', 'gap'].includes(k) ? -1 : 1) };
+    view.innerHTML = demoPage(ix, dd.date);
+  }));
+  const c = dd.counts, r = ix.rules;
+  const body = dd.stocks.length ? `<div class="tw"><table class="demo"><thead><tr>${head}</tr></thead><tbody>${demoRows(dd, off)}</tbody></table></div>` : empty('No stock passed the pillars', '');
+  return `<h1>Day trading demo</h1>${DEMO_BANNER}${picker}
+  ${section(`${dd.stocks.length} stocks at ${dd.snapshot} ET (${sgt(dd.snapshot, off)} SGT)`, `${c.Setup} setup · ${c.Watching} watching · ${c.Failed} failed. Click a column to sort, a ticker for its chart.`, 'var(--amber)', body)}
+  <p class="muted">Pillars: price $2–20, up 10%+ on the previous close, float under 20M, RVOL 5×+ (volume so far at least 25% of the 50-day average daily volume), no red-flag news since the previous day's 4pm ET.
+  Setup = first pullback after a new high of day, up to ${r.max_gain_setup}%, top ${r.top} gainer, MACD above signal, entries ${esc(r.entries)}: buy 2c over the pullback candle, stop 1c under its low, ${r.R}R target, out after ${r.time_bars} bars if not above entry, flat by ${r.flat}.
+  Watching = passes all 5 pillars at ${dd.snapshot}, no setup yet. Failed = passed earlier, not at ${dd.snapshot}. Only stocks the backtest downloaded bars for are scanned (each day's biggest movers), and floats are today's figures.</p>`;
+}
+
+let dchart, mchart;
+const TF_MIN = { '1': 1, '5': 5, '30': 30, '60': 60 };
+function demoChart(s, tf) {
+  const box = document.getElementById('chart'), mbox = document.getElementById('macd');
+  [dchart, mchart].forEach(c => c && c.remove()); dchart = mchart = null;
+  mbox.style.display = tf === '1' ? '' : 'none';
+  if (!window.LightweightCharts) { box.innerHTML = '<p class="muted">Chart library did not load.</p>'; return; }
+  const off = s.et_utc_offset, intra = tf !== 'D', d = s.tf[tf];
+  if (!d) { box.innerHTML = '<p class="muted">No data for this timeframe.</p>'; return; }
+  const p2 = n => String(n).padStart(2, '0');
+  const fmt = t => { if (typeof t !== 'number') return typeof t === 'string' ? t : `${t.year}-${p2(t.month)}-${p2(t.day)}`; const z = new Date(t * 1000), et = `${p2(z.getUTCHours())}:${p2(z.getUTCMinutes())}`; return `${et} ET (${sgt(et, off)} SGT)`; };
+  const opts = { autoSize: true, layout: { background: { color: '#161B22' }, textColor: '#8B949E', fontFamily: 'Inter, sans-serif' },
+    grid: { vertLines: { visible: false }, horzLines: { color: '#20262F' } }, rightPriceScale: { borderColor: '#262C36', minimumWidth: 70 },
+    timeScale: { borderColor: '#262C36', timeVisible: intra, secondsVisible: false }, crosshair: { mode: 0 }, localization: { timeFormatter: fmt } };
+  dchart = LightweightCharts.createChart(box, opts);
+  const T = d.t, bars = T.map((t, i) => ({ time: t, open: d.o[i], high: d.h[i], low: d.l[i], close: d.c[i] }));
+  const cs = dchart.addCandlestickSeries({ upColor: '#3FB950', downColor: '#F85149', borderVisible: false, wickUpColor: '#3FB950', wickDownColor: '#F85149', priceLineVisible: false, priceFormat: { type: 'price', precision: d.c[d.c.length - 1] < 5 ? 3 : 2, minMove: 0.001 } });
+  cs.setData(bars);
+  const vs = dchart.addHistogramSeries({ priceScaleId: '', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false });
+  vs.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+  vs.setData(T.map((t, i) => ({ time: t, value: d.v[i], color: d.c[i] >= d.o[i] ? 'rgba(63,185,80,.45)' : 'rgba(248,81,73,.45)' })));
+  cs.priceScale().applyOptions({ scaleMargins: { top: 0.06, bottom: 0.24 } });
+  const line = (k, color, style = 0) => d[k] && dchart.addLineSeries({ color, lineWidth: k === 'vw' ? 1 : 2, lineStyle: style, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false })
+    .setData(T.map((t, i) => ({ time: t, value: d[k][i] })).filter(x => x.value != null));
+  line('e50', '#A371F7'); line('e21', '#D29922'); line('e9', '#58A6FF'); if (intra) line('vw', '#E6EDF3', 2);
+  const P = s.plan, O = s.outcome;
+  if (P) {
+    cs.createPriceLine({ price: P.entry, color: '#3FB950', lineStyle: 2, lineWidth: 1, title: 'Entry', axisLabelVisible: intra });
+    cs.createPriceLine({ price: P.stop, color: '#F85149', lineStyle: 2, lineWidth: 1, title: 'Stop', axisLabelVisible: intra });
+    cs.createPriceLine({ price: P.target, color: '#58A6FF', lineStyle: 2, lineWidth: 1, title: '2R', axisLabelVisible: intra });
+    const at = et => { if (!intra) return s.date; const m = hm(et), step = TF_MIN[tf]; const base = Date.UTC(+s.date.slice(0, 4), +s.date.slice(5, 7) - 1, +s.date.slice(8, 10)) / 1000; const t = base + Math.floor(m / step) * step * 60; let k = 0; while (k < T.length - 1 && T[k + 1] <= t) k++; return T[k]; };
+    const mk = [{ time: at(P.entry_time), position: 'belowBar', color: '#3FB950', shape: 'arrowUp', text: `Entry ${fx(P.entry, 2)}` }];
+    if (O) mk.push({ time: at(O.exit_time), position: O.R >= 0 ? 'aboveBar' : 'belowBar', color: O.R >= 0 ? '#58A6FF' : '#F85149', shape: O.R >= 0 ? 'arrowDown' : 'arrowUp', text: `${O.result} ${O.R >= 0 ? '+' : ''}${fx(O.R, 1)}R` });
+    if (!intra) mk.length = 1, mk[0].text = 'Trade day';
+    cs.setMarkers(mk.sort((a, b) => (a.time > b.time ? 1 : -1)));
+  } else if (!intra) cs.setMarkers([{ time: s.date, position: 'aboveBar', color: '#D29922', shape: 'arrowDown', text: 'Demo day' }]);
+  const ts = dchart.timeScale(), base = Date.UTC(+s.date.slice(0, 4), +s.date.slice(5, 7) - 1, +s.date.slice(8, 10)) / 1000;
+  if (tf === '1') ts.setVisibleRange({ from: base + 7 * 3600, to: base + 11.5 * 3600 });
+  else if (tf === '5') ts.setVisibleRange({ from: base + 4 * 3600, to: base + 16 * 3600 });
+  else if (tf === 'D') ts.setVisibleLogicalRange({ from: T.length - 70, to: T.length + 2 });
+  else ts.fitContent();
+  if (tf === '1' && d.macd) {
+    mchart = LightweightCharts.createChart(mbox, { ...opts, rightPriceScale: { borderColor: '#262C36', minimumWidth: 70 } });
+    mchart.addHistogramSeries({ lastValueVisible: false, priceLineVisible: false, priceFormat: { type: 'price', precision: 3, minMove: 0.001 } })
+      .setData(T.map((t, i) => ({ time: t, value: d.hist[i], color: d.hist[i] >= 0 ? 'rgba(63,185,80,.6)' : 'rgba(248,81,73,.6)' })));
+    mchart.addLineSeries({ color: '#58A6FF', lineWidth: 1, lastValueVisible: false, priceLineVisible: false }).setData(T.map((t, i) => ({ time: t, value: d.macd[i] })));
+    mchart.addLineSeries({ color: '#D29922', lineWidth: 1, lastValueVisible: false, priceLineVisible: false }).setData(T.map((t, i) => ({ time: t, value: d.sig[i] })));
+    let busy = false;
+    const sync = (a, b) => a.timeScale().subscribeVisibleLogicalRangeChange(r => { if (busy || !r) return; busy = true; b.timeScale().setVisibleLogicalRange(r); busy = false; });
+    sync(dchart, mchart); sync(mchart, dchart);
+    mchart.timeScale().setVisibleLogicalRange(ts.getVisibleLogicalRange());
+  }
+}
+
+async function demoStock(ix, date, tk) {
+  const s = await load(`day_demo/${date}_${tk}.json`, true);
+  const dd = ix && ix.days.find(x => x.date === date);
+  if (!s || !dd) return `<h1>${esc(tk)}</h1>${DEMO_BANNER}${empty('Not in the demo', 'Pick a stock from the demo table.')}`;
+  const off = s.et_utc_offset, x = s.row, P = s.plan, O = s.outcome;
+  const list = dd.stocks.slice().sort((a, b) => a.rank - b.rank).map(z => z.ticker), i = list.indexOf(tk);
+  const prv = list[(i - 1 + list.length) % list.length], nxt = list[(i + 1) % list.length];
+  const mk = (l, v, col) => `<div><span class="muted">${l}</span><b class="num" style="color:${col || 'var(--text)'}">${v}</b></div>`;
+  const plan = P ? `<section class="card pad"><h2 style="margin-bottom:12px">Trade plan (BEST rules)</h2><div class="plan">
+      ${mk('Entry', fx(P.entry, 4), 'var(--green)')}${mk('Stop', fx(P.stop, 4), 'var(--red)')}${mk('2R target', fx(P.target, 4), 'var(--blue)')}${mk('Risk per share', fx(P.risk_ps, 4))}
+      ${mk('Shares', P.shares.toLocaleString())}${mk('Risk', '$' + fx(P.risk_usd, 2))}</div>
+      <ul class="checks" style="margin-top:14px"><li><span>Signal candle</span><span>${etsg(P.signal_time, off)}</span></li><li><span>Entry filled</span><span>${etsg(P.entry_time, off)}</span></li>
+      <li><span>Buy-stop</span><span>${fx(P.trigger, 4)} = high ${fx(P.pb_high, 4)} + 2c</span></li><li><span>Stop</span><span>low ${fx(P.pb_low, 4)} − 1c</span></li></ul>
+      <p class="muted" style="margin-top:12px">Shares = 2% of a US$1,500 account ÷ risk per share, capped at the account size ($${Math.round(P.position_usd).toLocaleString()} here). No slippage or fees.</p></section>
+      <section class="card pad"><h2 style="margin-bottom:12px">Outcome that day</h2>${O ? `<div class="plan">${mk('Result', esc(O.result), O.R >= 0 ? 'var(--green)' : 'var(--red)')}${mk('R', `${O.R >= 0 ? '+' : ''}${fx(O.R, 2)}R`, O.R >= 0 ? 'var(--green)' : 'var(--red)')}${mk('Exit', fx(O.exit, 4))}${mk('P&L', `${O.pnl_usd >= 0 ? '+' : '−'}$${fx(Math.abs(O.pnl_usd), 2)}`, O.pnl_usd >= 0 ? 'var(--green)' : 'var(--red)')}</div>
+      <p class="muted" style="margin-top:10px">Exit at ${etsg(O.exit_time, off)}. Time stop = not above entry 3 bars after the fill.</p>` : '<p class="muted">–</p>'}</section>`
+    : `<section class="card pad"><h2 style="margin-bottom:8px">No setup by ${dd.snapshot} ET</h2><p class="muted">${x.status === 'Watching' ? 'Passed all 5 pillars at ' + dd.snapshot + ' but no first-pullback entry had filled.' : 'Passed all 5 pillars earlier in the morning but not at ' + dd.snapshot + '.'}</p></section>`;
+  const news = s.news.length ? `<ul class="checks">${s.news.map(n => `<li style="display:block"><div>${newsPill(n.grade)} <span class="muted" style="font-size:12px">${n.time.length === 5 ? etsg(n.time, off) : esc(n.time) + ' ET'}</span></div><div style="margin-top:4px">${esc(n.title)}</div></li>`).join('')}</ul>`
+    : `<p class="muted">${s.news_downloaded ? 'No headlines since the previous day\'s 4pm ET.' : 'No news was downloaded for this ticker in the backtest data.'}</p>`;
+  setTimeout(() => {
+    demoChart(s, '1');
+    document.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-tf]').forEach(z => z.classList.toggle('on', z === b)); demoChart(s, b.dataset.tf); });
+  });
+  return `${DEMO_BANNER}<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px"><a href="#/day/demo/${date}" style="text-decoration:none;font-size:14px">← ${day(date)} table</a><h1>${esc(tk)}</h1>${statusChip(x.status)}<span class="muted" style="font-size:14px">${day(date)} · ${fx(x.price)} at ${dd.snapshot} ET</span></div>
+    ${list.length > 1 ? `<div style="display:flex;gap:8px"><a class="btn" href="#/day/${date}/${esc(prv)}">← ${esc(prv)}</a><a class="btn" href="#/day/${date}/${esc(nxt)}">${esc(nxt)} →</a></div>` : ''}</div>
+  <div class="split"><section class="card pad main" style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${[['1', '1m'], ['5', '5m'], ['30', '30m'], ['60', '60m'], ['D', 'D']].map(([k, l]) => `<button class="pill ${k === '1' ? 'on' : ''}" data-tf="${k}">${l}</button>`).join('')}
+    <span class="muted" style="margin-left:auto;font-size:12px">Times in ET (SGT in brackets)</span></div>
+    <div class="chart-box" id="chart"></div><div class="macd-box" id="macd"></div>
+    <div class="legend"><span><span style="color:#58A6FF">━</span> 9 EMA</span><span><span style="color:#D29922">━</span> 21 EMA</span><span><span style="color:#A371F7">━</span> 50 EMA</span><span><span style="color:#E6EDF3">┅</span> VWAP (intraday)</span>
+    ${P ? `<span><span class="up">┅</span> Entry ${fx(P.entry, 2)}</span><span><span class="down">┅</span> Stop ${fx(P.stop, 2)}</span><span><span style="color:var(--blue)">┅</span> 2R ${fx(P.target, 2)}</span>` : ''}<span>MACD 12,26,9 under the 1m chart</span></div>
+    <p class="muted">Pinch or scroll to zoom, drag to move. Charts by <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</p></section>
+  <aside class="side"><section class="card pad"><h2 style="margin-bottom:12px">At ${dd.snapshot} ET</h2><div class="plan">
+      ${mk('Price', fx(x.price, 4))}${mk('Gain', `+${fx(x.gain, 1)}%`, 'var(--green)')}${mk('Gap at the open', x.gap == null ? '–' : `${x.gap >= 0 ? '+' : ''}${fx(x.gap, 1)}%`)}${mk('Float', big(x.float))}
+      ${mk('RVOL', x.rvol == null ? '–' : fx(x.rvol, 1) + '×')}${mk('Volume', big(x.volume))}</div>
+      <p class="muted" style="margin-top:10px">RVOL = volume so far ÷ 50-day average daily volume × 20 (25% of a day's volume by 10:30 ≈ 5×). Previous close ${fx(x.prev_close, 4)}.</p></section>
+    <section class="card pad"><h2 style="margin-bottom:12px">5 pillars</h2><ul class="checks">${PILL_NAMES.map(([k, l]) => `<li><span>${l}</span><span class="${x.pillars[k] ? 'ok' : 'no'}">${x.pillars[k] ? '✓' : '✕'}</span></li>`).join('')}</ul></section>
+    <section class="card pad"><h2 style="margin-bottom:12px">News ${newsPill(x.news)}</h2>${news}</section>${plan}</aside></div>`;
+}
+
 /* ---------- router ---------- */
 async function route() {
-  const [, mode = 'swing', tab = mode === 'day' ? 'gappers' : 'market', arg] = (location.hash || '#/swing/market').split('/');
+  const [, mode = 'swing', tab = mode === 'day' ? 'demo' : 'market', arg] = (location.hash || '#/swing/market').split('/');
   try {
-    if (mode === 'day') {
+    if (mode === 'day' && (tab === 'demo' || /^\d{4}-\d{2}-\d{2}$/.test(tab))) {
+      const ix = await load('day_demo/index.json', true);
+      header('day', 'demo', null, { demo: true, days: ix ? ix.days : [] });
+      view.innerHTML = tab === 'demo' ? demoPage(ix, arg) : await demoStock(ix, tab, decodeURIComponent(arg || ''));
+    } else if (mode === 'day') {
       const d = await load('day.json', true);
       header('day', tab, null, d);
       view.innerHTML = tab === 'momentum' ? momentum(d) : tab === 'news' ? dayNews(d) : gappers(d);

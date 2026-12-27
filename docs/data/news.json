@@ -1,41 +1,68 @@
 {
- "built": "2026-12-26T09:30+00:00",
+ "built": "2026-12-27T10:47+00:00",
  "items": [
   {
-   "ticker": "IQMX",
-   "tag": "Forming",
-   "title": "3 Key Takeaways Investors Should Know About IQM Quantum Computers Stock",
-   "url": "https://www.fool.com/earnings/takeaways/2026/12/26/3-key-takeaways-investors-should-know-about-iqm-quantum-computers-stock/",
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "Billionaire Nelson Peltz\u2019s Firm Slashed One Financial Stock by 83% After Helping Take a Rival Private",
+   "url": "https://247wallst.com/investing/2026/12/26/billionaire-nelson-peltzs-firm-slashed-one-financial-stock-by-83-after-helping-take-a-rival-private/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-26T21:35:12+00:00",
+   "summary": "Trian walked away from nearly all of its Invesco position just as the asset manager posted its strongest margin gain in years. Was Peltz's firm seeing a risk the numbers hide, or simply finishing a campaign that began in 2020?"
+  },
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "If a Recession Is Coming, History Says This Is the Single Best Investing Move to Make Right Now",
+   "url": "https://www.fool.com/investing/2026/12/26/if-a-recession-is-coming-history-says-this-is-the-single-best-investing-move-to-make-right-now/",
    "source": "Motley Fool",
-   "time": "2026-12-26T08:03:15+00:00",
-   "summary": "Revenue is recognized only when customers accept a system, not when it ships, so quarterly results may look lumpy even as contracts pile up."
+   "time": "2026-12-26T20:50:02+00:00",
+   "summary": "Recessions usually come with bear markets, and the best thing to do is to prepare for both in advance."
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "He Swears He\u2019ll Never Give an AI Company a Dime. His $900,000 401(k) Just Bought One Without Asking Him, and the Wrong Way Out Comes With a $120,600 Tax Bill",
+   "url": "https://247wallst.com/personal-finance/2026/12/26/he-swears-hell-never-give-an-ai-company-a-dime-his-900000-401k-just-bought-one-without-asking-him/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-26T19:03:41+00:00",
+   "summary": "One rule guided his retirement investing, and an index fund broke it without a single click from him. Before he cashes out in protest, the tax and Medicare consequences of the obvious escape route deserve a hard look."
+  },
+  {
+   "ticker": "MP",
+   "tag": "Waiting",
+   "title": "Trump Reportedly Rules Out a Veto on the China Chip Bill. SK Hynix\u2019s China Fabs Just Lost Their Way Out",
+   "url": "https://www.tikr.com/blog/trump-reportedly-rules-out-a-veto-on-the-china-chip-bill-sk-hynixs-china-fabs-just-lost-their-way-out?ref=yahoofinance&tlnk=yf-261226-q5mpgcv8",
+   "source": "TIKR",
+   "time": "2026-12-26T17:50:22+00:00",
+   "summary": "Key TakeawaysPresident Trump told NBC News on Dec. 24 that he won\u2019t veto the chip export bill Congress passed unanimously."
   },
   {
    "ticker": "SPY",
    "tag": "Market",
-   "title": "Harry Markowitz Would Win a Nobel Prize for the Math of Investing. For His Own Retirement Account, He Skipped the Math and Split It 50/50",
-   "url": "https://247wallst.com/personal-finance/2026/12/25/harry-markowitz-would-win-a-nobel-prize-for-the-math-of-investing-for-his-own-retirement-account-he-skipped-the-math-and-split-it-50-50/",
+   "title": "Regional Bank Stocks Just Hit Their Weakest Point vs. the S&P 500 in KRE\u2019s 20-Year History",
+   "url": "https://247wallst.com/investing/2026/12/26/regional-bank-stocks-just-hit-their-weakest-point-vs-the-sp-500-in-kres-20-year-history/",
    "source": "24/7 Wall St.",
-   "time": "2026-12-25T20:59:03+00:00",
-   "summary": "He had the formulas that won him a Nobel Prize, yet when his own retirement money was on the line, he reached for something far simpler. His reason had nothing to do with math, and it may explain why your portfolio looks different than you planned."
+   "time": "2026-12-26T17:43:36+00:00",
+   "summary": "Bank profits are climbing and loans are growing at the fastest pace in years, yet regional bank shares keep sinking against the market. A flat yield curve, a record losing streak and a failed Indiana lender all play a part in the puzzle."
+  },
+  {
+   "ticker": "MP",
+   "tag": "Waiting",
+   "title": "Why MP Materials Stock Soared Nearly 20% This Week",
+   "url": "https://www.fool.com/coverage/market-movers/2026/12/26/why-mp-materials-stock-soared-nearly-20-this-week/",
+   "source": "Motley Fool",
+   "time": "2026-12-26T16:12:31+00:00",
+   "summary": "Escalating U.S.-China trade tensions put America's rare-earth supply chain back in the spotlight. Here is what drove the jump and why position size matters."
   },
   {
    "ticker": "SPY",
    "tag": "Market",
-   "title": "The VIX Just Fell 59% in Five Weeks, the Biggest Five-Week Drop on Weekly Closes Since 1990",
-   "url": "https://247wallst.com/investing/2026/12/25/the-vix-just-fell-59-in-five-weeks-the-biggest-five-week-drop-on-weekly-closes-since-1990/",
+   "title": "41% of S&P 500 Stocks Couldn\u2019t Beat Treasury Bills This Year",
+   "url": "https://247wallst.com/investing/2026/12/26/41-of-sp-500-stocks-couldnt-beat-treasury-bills-this-year/",
    "source": "24/7 Wall St.",
-   "time": "2026-12-25T20:32:44+00:00",
-   "summary": "Wall Street's fear gauge has collapsed at a pace not seen on weekly closes in 36 years, and history says stocks usually rally afterward. A few overlooked cases tell a darker story, and a January test looms."
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "Strategist Warns the S&P 500 Could Fall 15% Back to Its March Lows",
-   "url": "https://247wallst.com/investing/2026/12/25/strategist-warns-the-sp-500-could-fall-15-back-to-its-march-lows/",
-   "source": "24/7 Wall St.",
-   "time": "2026-12-25T18:32:33+00:00",
-   "summary": "The index just ripped higher in seven sessions, yet one veteran strategist sees a trap forming: rising rates, a stalling economy, and earnings that hinge on two chipmakers. Her case has a surprising twist for 2027."
+   "time": "2026-12-26T15:08:29+00:00",
+   "summary": "A fund holding nothing but three-month government bills quietly embarrassed a huge slice of the market this year, including some of the most celebrated AI and software names. Which famous stocks lost to cash, and can the index still win by Dec. 31?"
   },
   {
    "ticker": "MP",
@@ -56,15 +83,6 @@
    "summary": "How much investors make on the fund over the next five years may depend in part on how well chipmakers hold on to their extraordinary profits."
   },
   {
-   "ticker": "IQMX",
-   "tag": "Forming",
-   "title": "Nasdaq Stock Is Outperforming Its Namesake Index\u2014and Its Dividend Keeps Growing",
-   "url": "https://www.marketbeat.com/articles/nasdaq-stock-is-outperforming-its-namesake-indexand-its-dividend-keeps-growing/?utm_source=yahoofinance&utm_medium=yahoofinance",
-   "source": "MarketBeat",
-   "time": "2026-12-25T14:30:00+00:00",
-   "summary": "Nasdaq Inc. shares rose 23% amid the Nasdaq Composite's correction, as Q3 earnings, a 14-year dividend growth streak, and a Moderate Buy rating highlight the stock's appeal."
-  },
-  {
    "ticker": "XNDU",
    "tag": "Waiting",
    "title": "A Christmas Surprise for Xanadu Quantum (XNDU); Shares Jump Double Digits",
@@ -74,33 +92,6 @@
    "summary": "Xanadu Quantum Technologies Ltd. (NASDAQ:XNDU) is one of the 10 Stocks Investors Are Buying in this Santa Claus Rally. Xanadu Quantum snapped a three-day losing streak on Thursday, jumping 12.42 percent to close at $3.53 apiece, as investors resorted to bargain-hunting to take advantage of a 15-percent slide. The jump can also be supported by [\u2026]"
   },
   {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "$10,000 In A Savings Account Earned Just $37 In 2026. It Still Beat Bitcoin, Gold And Several Big Tech Stocks.",
-   "url": "https://www.ibtimes.com/savings-account-outperformed-bitcoin-gold-nvidia-2026-3811217",
-   "source": "International Business Times",
-   "time": "2026-12-25T11:11:01+00:00",
-   "summary": "Apple was the best-performing asset examined, while Ethereum produced the largest loss."
-  },
-  {
-   "ticker": "MP",
-   "tag": "Waiting",
-   "title": "MP Materials Sank on the China Truce. Trump\u2019s Pledge to Sign the Chip Bill Could Reverse That",
-   "url": "https://www.tikr.com/blog/mp-materials-sank-on-the-china-truce-trumps-pledge-to-sign-the-chip-bill-could-reverse-that?ref=yahoofinance&tlnk=yf-261225-gccwrmf2",
-   "source": "TIKR",
-   "time": "2026-12-25T09:46:58+00:00",
-   "summary": "Key TakeawaysMP Materials fell more than 5% on the morning of Dec. 24 after the US and China extended their trade truce by six months."
-  },
-  {
-   "ticker": "MP",
-   "tag": "Waiting",
-   "title": "USA Rare Earth Soars 6% on Chip Bill Pledge: Trump Says \u201cI\u2019m Going to Sign It\u201d",
-   "url": "https://www.tikr.com/blog/usa-rare-earth-soars-6-on-chip-bill-pledge-trump-says-im-going-to-sign-it?ref=yahoofinance&tlnk=yf-261224-c72jqfp2",
-   "source": "TIKR",
-   "time": "2026-12-24T23:14:19+00:00",
-   "summary": "Key TakeawaysUSA Rare Earth rose 6% after hours after President Trump said he will sign the chip export bill. The pledge brings back China\u2019s threat of a rare-earth export ban, which reaches MP Materials, Lam Research and Applied Materials."
-  },
-  {
    "ticker": "KODK",
    "tag": "Forming",
    "title": "Why investors are suddenly obsessed with 2 century-old analog brands",
@@ -108,15 +99,6 @@
    "source": "Fox Business",
    "time": "2026-12-24T20:31:47+00:00",
    "summary": "Retail investors pile into Xerox and Eastman Kodak Company shares as cyberattack fears fuel bets on paper records and microfilm backups."
-  },
-  {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "Exchange-Traded Funds Higher as US Equities Rise Ahead of Holiday Weekend",
-   "url": "https://finance.yahoo.com/markets/articles/exchange-traded-funds-higher-us-171208951.html",
-   "source": "MT Newswires",
-   "time": "2026-12-24T17:12:08+00:00",
-   "summary": "Broad Market Indicators Broad-market exchange-traded funds IWM and IVV rose. Actively traded I"
   },
   {
    "ticker": "NUAI",
@@ -173,33 +155,6 @@
    "summary": "Traders are betting executives are printing phone lists to survive AI cyberattacks, but Xerox has confirmed no such demand. With nearly half its float sold short and a mountain of debt, who is really driving this run?"
   },
   {
-   "ticker": "IQMX",
-   "tag": "Forming",
-   "title": "European Equities Traded in the US as American Depositary Receipts Higher Wednesday",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/european-equities-traded-us-american-162207024.html",
-   "source": "MT Newswires",
-   "time": "2026-12-23T16:22:07+00:00",
-   "summary": "European equities traded in the US as American depositary receipts were higher on Wednesday morning,"
-  },
-  {
-   "ticker": "SMHI",
-   "tag": "Forming",
-   "title": "Seacor Marine (SMHI) is a Great Momentum Stock: Should You Buy?",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/seacor-marine-smhi-great-momentum-160005807.html",
-   "source": "Zacks",
-   "time": "2026-12-23T16:00:05+00:00",
-   "summary": "Does Seacor Marine (SMHI) have what it takes to be a top stock pick for momentum investors? Let's find out."
-  },
-  {
-   "ticker": "RLAY",
-   "tag": "Forming",
-   "title": "Relay Therapeutics (RLAY) Could Be 18% Below Fair Value On FDA Pathway And Phase 2 Data",
-   "url": "https://finance.yahoo.com/healthcare/articles/relay-therapeutics-rlay-could-18-041809569.html",
-   "source": "Simply Wall St.",
-   "time": "2026-12-23T04:18:09+00:00",
-   "summary": "Relay Therapeutics (RLAY) drew fresh attention after releasing updated Phase 2 ReInspire data on zovegalisib, including a 75% volumetric response rate and confirmation of FDA eligibility for a potential accelerated approval pathway. That clinical update landed after a powerful run in the shares, with Relay Therapeutics posting a 30 day share price return of 58.25% and a year to date share price gain of 211.86%, while the 1 year total shareholder return of 206.98% and 3 year total shareholder..."
-  },
-  {
    "ticker": "XNDU",
    "tag": "Waiting",
    "title": "Canadian Stock Market Today: TSX Futures Edge Higher On Fed Inflation Gauge Watch",
@@ -207,15 +162,6 @@
    "source": "Simply Wall St.",
    "time": "2026-12-21T13:06:39+00:00",
    "summary": "The Morning Bull - Canadian Market Morning Update Monday, 21 Dec 2026 Canadian stocks are set for a mildly positive open, with the S&P/TSX 60 futures edging higher alongside firm U.S. equity futures. The single force steering sentiment is U.S. Federal Reserve policy expectations tied to coming inflation data. Markets already price a high chance of a January Fed hike as U.S. growth and inflation have kept pressure on policy, even with the 10 year Treasury yield only easing 1 basis point to..."
-  },
-  {
-   "ticker": "LAES",
-   "tag": "Forming",
-   "title": "What Could SEALSQ (LAES) Change With Its Post Quantum Chip Partnership?",
-   "url": "https://finance.yahoo.com/technology/ai/articles/could-sealsq-laes-change-post-150943698.html",
-   "source": "Simply Wall St.",
-   "time": "2026-12-19T15:09:43+00:00",
-   "summary": "SEALSQ (NasdaqGS: LAES) has signed purchase, license, and development agreements with Texas Instruments for post quantum secure semiconductor products. The collaboration covers post quantum cryptography integrated circuits, including technology transfer and licensing of SEALSQ intellectual property to TI. SEALSQ estimates potential revenue from the Texas Instruments partnership of up to US$50 million over a seven year period. The SEALSQ and Texas Instruments post quantum cryptography deal is..."
   }
  ]
 }

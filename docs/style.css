@@ -109,3 +109,14 @@ td a.tk, th a.tk { color: var(--blue); text-decoration: none; font-weight: 600; 
   th, td { padding: 10px; }
   .hide-sm { display: none; }
 }
+
+/* day-trading demo */
+.banner.demo { background: var(--amber-bg); border: 2px solid var(--amber); }
+.banner.demo p b { color: var(--amber); font-size: 16px; }
+table.demo th.sort { cursor: pointer; user-select: none; }
+table.demo th.sort:hover, table.demo th.sort.on { color: var(--text); }
+.dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--btn); display: block; }
+.dots i.on { background: var(--green); }
+.macd-box { position: relative; width: 100%; height: 150px; }
+@media (max-width: 700px) { .macd-box { height: 120px; } }

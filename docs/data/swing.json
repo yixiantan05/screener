@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-24",
- "built": "2026-12-26T09:30+00:00",
+ "built": "2026-12-27T10:47+00:00",
  "market": "QQQ",
  "market_uptrend": true,
  "scanned": 2577,
@@ -739,12 +739,7 @@
         "r20": 73.76
        }
       ],
-      "on_lists": [
-       {
-        "ticker": "IQMX",
-        "list": "Forming"
-       }
-      ]
+      "on_lists": []
      },
      {
       "name": "Other",
@@ -1894,12 +1889,7 @@
         "r20": 16.35
        }
       ],
-      "on_lists": [
-       {
-        "ticker": "SMHI",
-        "list": "Forming"
-       }
-      ]
+      "on_lists": []
      },
      {
       "name": "Oilfield services",
@@ -2334,12 +2324,7 @@
         "r20": 16.42
        }
       ],
-      "on_lists": [
-       {
-        "ticker": "PLAY",
-        "list": "Forming"
-       }
-      ]
+      "on_lists": []
      },
      {
       "name": "Industrial machinery",
@@ -3770,10 +3755,6 @@
       ],
       "on_lists": [
        {
-        "ticker": "INDP",
-        "list": "Forming"
-       },
-       {
         "ticker": "IRD",
         "list": "Waiting"
        },
@@ -3812,12 +3793,7 @@
         "r20": 41.67
        }
       ],
-      "on_lists": [
-       {
-        "ticker": "RLAY",
-        "list": "Forming"
-       }
-      ]
+      "on_lists": []
      },
      {
       "name": "Medicinal Chemicals and Botanical Products",
@@ -4376,12 +4352,15 @@
    "adx": 36.7,
    "cvd": -201027.0,
    "cvd_ok": false,
-   "stop": 5.33,
+   "stop": 5.25,
    "stop_pct": 12.0,
-   "target_3R": 8.24,
-   "swing_low": 5.62,
-   "bounce_date": "2026-12-23",
-   "trigger_above": 6.06,
+   "target_3R": 8.12,
+   "swing_low": 5.68,
+   "add_at": 6.69,
+   "grade": "A",
+   "risk_pct": 4.0,
+   "bounce_date": "2026-12-22",
+   "trigger_above": 5.97,
    "need_volume": 3398362,
    "adx_ok": true,
    "name": "Opus Genetics Inc",
@@ -4405,6 +4384,9 @@
    "stop_pct": 15.5,
    "target_3R": 9.91,
    "swing_low": 5.74,
+   "add_at": 7.81,
+   "grade": "A",
+   "risk_pct": 4.0,
    "bounce_date": "2026-12-24",
    "trigger_above": 6.76,
    "need_volume": 636210,
@@ -4424,12 +4406,15 @@
    "adx": 63.7,
    "cvd": 391280.0,
    "cvd_ok": true,
-   "stop": 11.44,
+   "stop": 11.4,
    "stop_pct": 12.0,
-   "target_3R": 17.68,
+   "target_3R": 17.61,
    "swing_low": 11.5,
-   "bounce_date": "2026-12-24",
-   "trigger_above": 13.0,
+   "add_at": 14.5,
+   "grade": "B",
+   "risk_pct": 2.0,
+   "bounce_date": "2026-12-23",
+   "trigger_above": 12.95,
    "need_volume": 1096897,
    "adx_ok": false,
    "name": "Enigmatig Limited",
@@ -4451,6 +4436,9 @@
    "stop_pct": 13.1,
    "target_3R": 4.95,
    "swing_low": 3.1,
+   "add_at": 4.02,
+   "grade": "A",
+   "risk_pct": 4.0,
    "bounce_date": "2026-12-24",
    "trigger_above": 3.55,
    "need_volume": 14612235,
@@ -4476,6 +4464,9 @@
    "stop_pct": 12.6,
    "target_3R": 57.75,
    "swing_low": 36.802,
+   "add_at": 47.18,
+   "grade": "A",
+   "risk_pct": 4.0,
    "bounce_date": "2026-12-24",
    "trigger_above": 41.9,
    "need_volume": 16930132,
@@ -4497,12 +4488,15 @@
    "adx": 21.2,
    "cvd": -956016.0,
    "cvd_ok": false,
-   "stop": 28.19,
+   "stop": 28.27,
    "stop_pct": 12.0,
-   "target_3R": 43.56,
+   "target_3R": 43.68,
    "swing_low": 29.34,
-   "bounce_date": "2026-12-24",
-   "trigger_above": 32.03,
+   "add_at": 35.97,
+   "grade": "A",
+   "risk_pct": 4.0,
+   "bounce_date": "2026-12-22",
+   "trigger_above": 32.12,
    "need_volume": 4854735,
    "adx_ok": false,
    "name": "Perimeter Group",
@@ -4526,6 +4520,9 @@
    "stop_pct": 14.6,
    "target_3R": 9.95,
    "swing_low": 5.94,
+   "add_at": 7.93,
+   "grade": "A",
+   "risk_pct": 4.0,
    "bounce_date": "2026-12-24",
    "trigger_above": 6.92,
    "need_volume": 671430,
@@ -4551,6 +4548,9 @@
    "stop_pct": 13.5,
    "target_3R": 31.06,
    "swing_low": 19.21,
+   "add_at": 25.09,
+   "grade": "A",
+   "risk_pct": 4.0,
    "bounce_date": "2026-12-24",
    "trigger_above": 22.1,
    "need_volume": 516000,
@@ -4576,6 +4576,9 @@
    "stop_pct": 16.3,
    "target_3R": 7.12,
    "swing_low": 4.02,
+   "add_at": 5.56,
+   "grade": "A",
+   "risk_pct": 4.0,
    "bounce_date": "2026-12-24",
    "trigger_above": 4.78,
    "need_volume": 720187,
@@ -4601,6 +4604,9 @@
    "stop_pct": 20.0,
    "target_3R": 5.44,
    "swing_low": 2.15,
+   "add_at": 4.08,
+   "grade": "B",
+   "risk_pct": 2.0,
    "bounce_date": "2026-12-24",
    "trigger_above": 3.4,
    "need_volume": 2086012,
@@ -4643,76 +4649,6 @@
    "earnings_days": 56
   },
   {
-   "ticker": "IQMX",
-   "close": 13.46,
-   "adx": 45.8,
-   "cvd": 323823.0,
-   "cvd_ok": true,
-   "surge_date": "2026-12-14",
-   "surge_gain_pct": 20.2,
-   "pct_above_ema9": 4.5,
-   "ema9": 12.89,
-   "ema21": 11.25,
-   "status": "above",
-   "failed_bounce": null,
-   "name": "IQM Quantum Computers Oyj",
-   "sector": "Information Technology",
-   "nsector": "Technology",
-   "core_sector": true,
-   "mcap": 2472953236.0,
-   "sector_etf": "XLK",
-   "sector_up": false,
-   "iwm_up": false
-  },
-  {
-   "ticker": "PLAY",
-   "close": 9.44,
-   "adx": 23.8,
-   "cvd": 558969.0,
-   "cvd_ok": true,
-   "surge_date": "2026-12-15",
-   "surge_gain_pct": 18.6,
-   "pct_above_ema9": 21.5,
-   "ema9": 7.77,
-   "ema21": 7.13,
-   "status": "above",
-   "failed_bounce": null,
-   "name": "Dave And Busters Entertainment",
-   "sector": "Consumer Discretionary",
-   "nsector": "Consumer Discretionary",
-   "core_sector": false,
-   "mcap": 211379430.0,
-   "sector_etf": "XLY",
-   "sector_up": true,
-   "iwm_up": false,
-   "earnings": "2027-03-31",
-   "earnings_days": 69
-  },
-  {
-   "ticker": "RLAY",
-   "close": 25.74,
-   "adx": 29.6,
-   "cvd": 1719842.0,
-   "cvd_ok": true,
-   "surge_date": "2026-12-15",
-   "surge_gain_pct": 16.5,
-   "pct_above_ema9": 6.3,
-   "ema9": 24.21,
-   "ema21": 22.09,
-   "status": "above",
-   "failed_bounce": null,
-   "name": "Relay Therapeutics",
-   "sector": "Health Care",
-   "nsector": "Health Care",
-   "core_sector": true,
-   "mcap": 5033456727.0,
-   "sector_etf": "XLV",
-   "sector_up": false,
-   "iwm_up": false,
-   "earnings": "2027-02-25",
-   "earnings_days": 45
-  },
-  {
    "ticker": "EXK",
    "close": 8.5,
    "adx": 23.6,
@@ -4735,30 +4671,6 @@
    "iwm_up": false,
    "earnings": "2027-02-25",
    "earnings_days": 45
-  },
-  {
-   "ticker": "SMHI",
-   "close": 9.31,
-   "adx": 13.4,
-   "cvd": -171780.0,
-   "cvd_ok": false,
-   "surge_date": "2026-12-15",
-   "surge_gain_pct": 14.1,
-   "pct_above_ema9": 2.2,
-   "ema9": 9.11,
-   "ema21": 8.82,
-   "status": "above",
-   "failed_bounce": null,
-   "name": "Seacor Marine Holdings Inc",
-   "sector": "Energy",
-   "nsector": "Consumer Discretionary",
-   "core_sector": false,
-   "mcap": 251147879.0,
-   "sector_etf": "XLE",
-   "sector_up": false,
-   "iwm_up": false,
-   "earnings": "2027-02-24",
-   "earnings_days": 44
   },
   {
    "ticker": "DGXX",
@@ -4855,28 +4767,6 @@
    "iwm_up": false,
    "earnings": "2027-03-11",
    "earnings_days": 55
-  },
-  {
-   "ticker": "INDP",
-   "close": 3.45,
-   "adx": 27.5,
-   "cvd": 47009.0,
-   "cvd_ok": true,
-   "surge_date": "2026-12-14",
-   "surge_gain_pct": 19.7,
-   "pct_above_ema9": -10.0,
-   "ema9": 3.83,
-   "ema21": 3.8,
-   "status": "below",
-   "failed_bounce": "2026-12-18",
-   "name": "Indaptus Therapeutics Inc",
-   "sector": "Health Care",
-   "nsector": "Health Care",
-   "core_sector": true,
-   "mcap": 794125354.0,
-   "sector_etf": "XLV",
-   "sector_up": false,
-   "iwm_up": false
   },
   {
    "ticker": "LAES",
