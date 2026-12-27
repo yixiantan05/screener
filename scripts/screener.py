@@ -20,10 +20,15 @@ import numpy as np, pandas as pd
 
 RULES = dict(cvd_mode='EMA', cvd_period=21, require_cvd=True,
              min_price=2.0, max_price=50.0, min_dollar_vol=1_000_000, min_share_vol=200_000,
-             surge_window=8, surge_vol_x=3.0, surge_min=0.10, surge_max=0.25,
+             surge_window=6, surge_vol_x=3.0, surge_min=0.10, surge_max=0.25,
              adx_min=30, adx_max=50, trig_vol_x=1.5, min_stop=0.12, max_stop=0.20,
-             risk_pct=3.0, max_open=10, max_week=5, require_iwm=True,
+             risk_a=4.0, risk_b=2.0, a_adx_max=40, max_hold=20, add_at_R=1.0, max_open=10, max_week=5, require_iwm=True,
              market='QQQ', idle='QQQ', idle_sma=200)
+
+
+def grade(adx, r=RULES):
+    """A setup = ADX 30-40 (risk 4%); B setup = ADX 40-50 (risk 2%). From the 12-year test."""
+    return 'A' if adx <= r['a_adx_max'] else 'B'
 
 
 def stop_price(swing_low, entry, r=RULES):
@@ -100,6 +105,8 @@ def check(tk, d, r=RULES):
             info.update(bounce_date=str(d.date.iat[b].date()), bounce_high=round(float(d.high.iat[b]), 2),
                         swing_low=round(swing_low, 4), stop=round(stop, 2), stop_pct=round(risk_ps / float(x.close) * 100, 1),
                         target_3R=round(float(x.close) + 3 * risk_ps, 2),
+                        add_at=round(float(x.close) + r['add_at_R'] * risk_ps, 2),
+                        grade=grade(float(x.adx), r), risk_pct=r['risk_a'] if grade(float(x.adx), r) == 'A' else r['risk_b'],
                         trig_vol_x=round(float(x.volume / x.vol20), 1),
                         note='Est. from today\'s close: recalc the stop from your actual fill (12–20% below entry, or the swing low in between).')
             return 'TRIGGERED', info
@@ -112,12 +119,14 @@ def check(tk, d, r=RULES):
             swing_low = float(d.low.iloc[hi_idx: b + 1].min())
             stop = stop_price(swing_low, entry, r)
             info.update(stop=round(stop, 2), stop_pct=round((entry - stop) / entry * 100, 1),
-                        target_3R=round(entry + 3 * (entry - stop), 2), swing_low=round(swing_low, 4))
+                        target_3R=round(entry + 3 * (entry - stop), 2), swing_low=round(swing_low, 4),
+                        add_at=round(entry + r['add_at_R'] * (entry - stop), 2),
+                        grade=grade(float(x.adx), r), risk_pct=r['risk_a'] if grade(float(x.adx), r) == 'A' else r['risk_b'])
             info.update(bounce_date=str(d.date.iat[b].date()), trigger_above=round(float(d.high.iat[b]), 2),
                         need_volume=int(r['trig_vol_x'] * x.vol20),
                         adx_ok=bool(r['adx_min'] <= x.adx <= r['adx_max']))
             return 'WAITING', info
-    # FORMING: surge in the last 8 days, uptrend, not yet back at the EMAs
+    # FORMING: surge in the last 6 days, uptrend, not yet back at the EMAs
     if d.surge.iloc[n - r['surge_window']: n + 1].any():
         sidx = int(np.where(d.surge.iloc[n - r['surge_window']: n + 1].values)[0][-1]) + n - r['surge_window']
         e9, e21, c = float(x.ema9), float(x.ema21), float(x.close)
@@ -199,7 +208,7 @@ def main():
     lines = [f'Swing screener {asof}', f"QQQ uptrend: {'YES' if up else 'NO - no new longs'}", f'Scanned {len(prices)} stocks', '']
     lines.append(f"TRIGGERED ({len(res['TRIGGERED'])}) - every rule passed, buy at tomorrow's open:")
     for x in res['TRIGGERED']:
-        lines.append(f"  {x['ticker']} close {x['close']} | stop ~{x['stop']} (-{x['stop_pct']}%) | 3R {x['target_3R']} | ADX {x['adx']} | vol {x['trig_vol_x']}x")
+        lines.append(f"  {x['ticker']} [{x.get('grade', '')} setup, {x.get('risk_pct', '')}% risk] close {x['close']} | stop ~{x['stop']} (-{x['stop_pct']}%) | add at {x.get('add_at')} | 3R {x['target_3R']} | ADX {x['adx']} | vol {x['trig_vol_x']}x")
     lines.append('')
     lines.append(f"WAITING ({len(res['WAITING'])}) - need a close above the bounce high on 1.5x volume:")
     for x in res['WAITING']:

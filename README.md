@@ -44,7 +44,7 @@ It opens full screen like an app. Data refreshes every time you open it.
 - **GitHub can start scheduled runs 5–20 minutes late.**
 - **GitHub pauses schedules after 60 days with no activity in the repository.** If the site stops updating, go to **Actions** and re-enable the workflows.
 - **Universe (26 Dec 2026 rules):** all US-listed stocks in every sector, with market cap $100M–10B, price $2–50, US$1M+ and 200k+ shares traded a day. Stocks in the sectors that did best in the backtest (tech, industrials, energy, and health care in the Russell 2000 `universe.csv`) get a "Strong sector" badge; others get "Weak sector". Sector and market cap come from the Nasdaq symbol lists. To scan the Russell 2000 only, use `python scripts/build_swing.py --scope r2k` in `.github/workflows/swing.yml`. Refresh `universe.csv` from the iShares IWM holdings page after each Russell reconstitution.
-- **Market and money rules:** QQQ and IWM must both be in uptrends for new trades. Risk 3% a trade, stop 12–20% below entry (or the swing low in between), max 10 open and 5 new a week. Idle money goes in QQQ while QQQ is above its 200-day SMA, otherwise cash: the Market banner shows which.
+- **Market and money rules:** QQQ and IWM must both be in uptrends for new trades. A setups (ADX 30–40) risk 4%, B setups (ADX 40–50) risk 2%; add the same size at +1R; max hold 20 days, stop 12–20% below entry (or the swing low in between), max 10 open and 5 new a week. Idle money goes in QQQ while QQQ is above its 200-day SMA, otherwise cash: the Market banner shows which.
 - **Changing the rules:**
   - Swing rules are in `scripts/screener.py` (`RULES`).
   - Day pillars are in `scripts/build_day.py` (`P`).

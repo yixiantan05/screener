@@ -69,13 +69,16 @@ def chart_json(tk, d, info, kind, name, market_up):
               ['Market cap $100M–10B', f"{'$' + format(info['mcap'] / 1e9, '.2f') + 'B' if info.get('mcap') else 'Russell 2000 member'}", 'ok'],
               ['Strong backtest sector (tech, industrials, energy; health care in the Russell 2000)', info.get('nsector', '') or '–', 'ok' if info.get('core_sector') else 'no'],
               ['Above 50 SMA, 9 EMA > 21 EMA', '', 'ok'],
-              ['Surge in last 8 days (3×, +10–25%)', '', 'ok']]
+              ['Surge in last 6 days (3×, +10–25%)', '', 'ok']]
     if kind in ('waiting', 'triggered'):
         b = int(d.index[d.date.dt.strftime('%Y-%m-%d') == info['bounce_date']][0])
         out['markers'].append(dict(time=info['bounce_date'], kind='bounce'))
         entry = info.get('trigger_above') or info['close']
         stop = info.get('stop') or stop_for(d, b, entry)
-        out['levels'] = dict(entry=r2(entry), stop=r2(stop), target=r2(entry + 3 * (entry - stop)))
+        g = s.grade(float(x.adx))
+        out['levels'] = dict(entry=r2(entry), stop=r2(stop), target=r2(entry + 3 * (entry - stop)),
+                             add_at=r2(entry + s.RULES['add_at_R'] * (entry - stop)), grade=g,
+                             risk_pct=s.RULES['risk_a'] if g == 'A' else s.RULES['risk_b'])
         checks.append(['Bounce candle off 9/21 EMA', pd.Timestamp(info['bounce_date']).strftime('%-d %b'), 'ok'])
         checks.append(['ADX 30–50', f'{x.adx:.1f}', 'ok' if adx_ok else 'no'])
         if kind == 'waiting':
