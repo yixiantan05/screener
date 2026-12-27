@@ -22,16 +22,18 @@ function setAcct(v) { try { localStorage.setItem(ACC_KEY, JSON.stringify(v)); } 
 function sizeFor(entry, stop, grade) {
   const a = getAcct();
   if (!a.size || !(entry > stop)) return null;
-  const pct = grade === 'B' ? (a.pctB || 2) : (a.pctA || 4);
+  const pct = grade === 'A' ? (a.pctA || 4) : (a.pctB || 2);
   const risk = a.size * pct / 100, cap = Math.floor(a.size * 0.30 / entry);
   let sh = Math.floor(risk / (entry - stop)); const capped = sh > cap; sh = Math.min(sh, cap);
   return { sh, value: sh * entry, pct: sh * entry / a.size * 100, risk: sh * (entry - stop), capped };
 }
 const sharesCell = (entry, stop, grade) => { const z = sizeFor(entry, stop, grade); return z ? `<b>${z.sh.toLocaleString()}</b><div class="muted" style="font-size:12px">$${Math.round(z.value).toLocaleString()} · ${z.pct.toFixed(0)}%${z.capped ? ' (30% cap)' : ''}</div>` : '<a href="#/swing/market" style="font-size:12px">set account</a>'; };
+const sgnPct = v => { if (v == null || !isFinite(v)) return '–'; const r = +v.toFixed(1); return `${r < 0 ? '−' : '+'}${Math.abs(r).toFixed(1)}%`; };
 const pill = (txt, c, bg) => `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;color:${c};background:${bg};margin:1px 2px 1px 0">${txt}</span>`;
 function flags(x) {
   let h = '';
   if (x.grade) h += x.grade === 'A' ? pill('A setup · 4% risk', 'var(--green)', 'var(--green-bg)') : pill('B setup · 2% risk', 'var(--amber)', 'var(--line2)');
+  else if ('grade' in x) h += pill(`No grade · ADX ${fx(x.adx, 1)}`, 'var(--muted)', 'var(--line2)');
   if (x.core_sector === true) h += pill('Strong sector', 'var(--green)', 'var(--green-bg)');
   else if (x.core_sector === false) h += pill('Weak sector', 'var(--amber)', 'var(--line2)');
   if (x.sector_etf) h += x.sector_up ? pill(`${x.sector_etf} ↑`, 'var(--green)', 'var(--green-bg)') : pill(`${x.sector_etf} ↓`, 'var(--red)', 'var(--red-bg)');
@@ -118,8 +120,8 @@ function triggered(s) {
 }
 
 function waiting(s) {
-  const rows = s.WAITING.map(x => `<tr><th>${tkLink(x.ticker)}</th><td style="white-space:normal;min-width:120px">${flags(x)}</td><td class="r">${fx(x.close)}</td><td class="r">${fx(x.trigger_above)}</td><td class="r">+${fx((x.trigger_above / x.close - 1) * 100, 1)}%</td><td class="r down">${x.stop ? fx(x.stop) : '–'}</td><td class="r">${x.stop ? sharesCell(x.trigger_above, x.stop, x.grade) : '–'}</td><td class="r ${x.adx_ok ? 'up' : ''}" style="${x.adx_ok ? '' : 'color:var(--dim)'}">${fx(x.adx, 1)} ${x.adx_ok ? '✓' : '✕'}</td><td class="r">${big(x.need_volume)}</td><td>${day(x.bounce_date)}</td><td class="hide-sm">${esc(x.name)}</td></tr>`).join('');
-  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Flags</th><th class="r">Close</th><th class="r">Trigger above</th><th class="r">Distance</th><th class="r">Est. stop</th><th class="r">Shares at trigger</th><th class="r">ADX 30–50</th><th class="r">Volume needed</th><th>Bounce</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
+  const rows = s.WAITING.map(x => `<tr><th>${tkLink(x.ticker)}</th><td style="white-space:normal;min-width:120px">${flags(x)}</td><td class="r">${fx(x.close)}</td><td class="r">${fx(x.trigger_above)}</td><td class="r">${sgnPct((x.trigger_above / x.close - 1) * 100)}</td><td class="r down">${x.stop ? fx(x.stop) : '–'}</td><td class="r">${x.add_at ? fx(x.add_at) : '–'}</td><td class="r">${x.stop ? sharesCell(x.trigger_above, x.stop, x.grade) : '–'}</td><td class="r ${x.adx_ok ? 'up' : ''}" style="${x.adx_ok ? '' : 'color:var(--dim)'}">${fx(x.adx, 1)} ${x.adx_ok ? '✓' : '✕'}</td><td class="r">${big(x.need_volume)}</td><td>${day(x.bounce_date)}</td><td class="hide-sm">${esc(x.name)}</td></tr>`).join('');
+  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Flags</th><th class="r">Close</th><th class="r">Trigger above</th><th class="r">Distance</th><th class="r">Est. stop</th><th class="r">Add at +1R</th><th class="r">Shares at trigger</th><th class="r">ADX 30–50</th><th class="r">Volume needed</th><th>Bounce</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : empty('No bounce candles right now', 'Stocks move here from Forming when they bounce off the 9 or 21 EMA.');
   return `<h1>Waiting for trigger</h1>${section(`${s.WAITING.length} stocks`, 'Needs a close above the bounce high on 1.5× volume within 3 days, with ADX 30–50 and CVD positive. Tap a ticker for its chart.', 'var(--amber)', body)}`;
 }
@@ -338,15 +340,17 @@ const DEMO_COLS = [
   ['rvol', 'RVOL', 'r', x => x.rvol], ['float', 'Float', 'r', x => x.float], ['news', 'News', '', x => ({ A: 0, B: 1, C: 2, none: 3, 'n/a': 4, RED: 5 })[x.news]],
   ['score', 'Pillars', '', x => x.score], ['entry_time', 'Entry', '', x => hm(x.entry_time) ?? 9999], ['R', 'Outcome', 'r', x => x.R ?? -99]];
 let demoSort = { key: 'rank', dir: 1 };
+const DEMO_RES = { 'hit target': 'target', stopped: 'stop', 'time stop': 'time', '11:00 close': '11:00' };
+const demoR = R => { const r = +R.toFixed(1); return r === 0 ? '0R' : `${r > 0 ? '+' : '−'}${Math.abs(r).toFixed(1)}R`; };
 function demoRows(dd, off) {
   const col = DEMO_COLS.find(c => c[0] === demoSort.key) || DEMO_COLS[0];
   const rows = dd.stocks.slice().sort((a, b) => { const va = col[3](a), vb = col[3](b); return (va > vb ? 1 : va < vb ? -1 : 0) * demoSort.dir || a.rank - b.rank; });
   return rows.map(x => `<tr><td class="r muted">${x.rank}</td><th><a class="tk" href="#/day/${dd.date}/${esc(x.ticker)}">${esc(x.ticker)} ↗</a></th><td>${statusChip(x.status)}</td>
     <td class="r">${fx(x.price)}</td><td class="r up">+${fx(x.gain, 1)}%</td><td class="r">${pct(x.gap)}</td><td class="r">${big(x.volume)}</td>
-    <td class="r ${x.pillars.rvol ? 'up' : 'down'}">${x.rvol == null ? '–' : fx(x.rvol, 1) + '×'}</td><td class="r ${x.pillars.float ? 'up' : 'down'}">${big(x.float)}</td>
+    <td class="r ${x.pillars.rvol ? 'up' : 'down'}">${x.rvol == null ? '–' : (x.rvol >= 100 ? Math.round(x.rvol).toLocaleString() : fx(x.rvol, 1)) + '×'}</td><td class="r ${x.pillars.float ? 'up' : 'down'}">${big(x.float)}</td>
     <td>${newsPill(x.news)}</td><td>${dots(x.pillars)} <span class="muted" style="font-size:12px">${x.score}/5</span></td>
     <td>${x.entry_time ? `${x.entry_time} ET<div class="muted" style="font-size:12px">${sgt(x.entry_time, off)} SGT</div>` : '<span class="muted">–</span>'}</td>
-    <td class="r">${x.R == null ? '<span class="muted">–</span>' : `<b class="${x.R >= 0 ? 'up' : 'down'}">${x.R >= 0 ? '+' : ''}${fx(x.R, 2)}R</b><div class="muted" style="font-size:12px">${esc(x.result)}</div>`}</td></tr>`).join('');
+    <td class="r">${x.R == null ? '<span class="muted">–</span>' : `<b class="${x.R >= 0 ? 'up' : 'down'}">${demoR(x.R)}</b> <span class="muted">${esc(DEMO_RES[x.result] || x.result)}</span>`}</td></tr>`).join('');
 }
 function demoPage(ix, date) {
   if (!ix || !ix.days.length) return `<h1>Day trading demo</h1>${DEMO_BANNER}${empty('No demo data', 'Run python scripts/build_day_demo.py in the Codespace.')}`;
@@ -387,7 +391,7 @@ function demoChart(s, tf) {
   const vs = dchart.addHistogramSeries({ priceScaleId: '', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false });
   vs.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
   vs.setData(T.map((t, i) => ({ time: t, value: d.v[i], color: d.c[i] >= d.o[i] ? 'rgba(63,185,80,.45)' : 'rgba(248,81,73,.45)' })));
-  cs.priceScale().applyOptions({ scaleMargins: { top: 0.06, bottom: 0.24 } });
+  cs.priceScale().applyOptions(intra ? { scaleMargins: { top: 0.06, bottom: 0.24 } } : { mode: 1, scaleMargins: { top: 0.06, bottom: 0.04 } });
   const line = (k, color, style = 0) => d[k] && dchart.addLineSeries({ color, lineWidth: k === 'vw' ? 1 : 2, lineStyle: style, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false })
     .setData(T.map((t, i) => ({ time: t, value: d[k][i] })).filter(x => x.value != null));
   line('e50', '#A371F7'); line('e21', '#D29922'); line('e9', '#58A6FF'); if (intra) line('vw', '#E6EDF3', 2);

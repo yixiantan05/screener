@@ -27,8 +27,12 @@ RULES = dict(cvd_mode='EMA', cvd_period=21, require_cvd=True,
 
 
 def grade(adx, r=RULES):
-    """A setup = ADX 30-40 (risk 4%); B setup = ADX 40-50 (risk 2%). From the 12-year test."""
-    return 'A' if adx <= r['a_adx_max'] else 'B'
+    """A setup = ADX 30-40 (risk 4%); B setup = ADX 40-50 (risk 2%); outside 30-50 = no grade (None)."""
+    if r['adx_min'] <= adx <= r['a_adx_max']:
+        return 'A'
+    if r['a_adx_max'] < adx <= r['adx_max']:
+        return 'B'
+    return None
 
 
 def stop_price(swing_low, entry, r=RULES):
@@ -106,7 +110,7 @@ def check(tk, d, r=RULES):
                         swing_low=round(swing_low, 4), stop=round(stop, 2), stop_pct=round(risk_ps / float(x.close) * 100, 1),
                         target_3R=round(float(x.close) + 3 * risk_ps, 2),
                         add_at=round(float(x.close) + r['add_at_R'] * risk_ps, 2),
-                        grade=grade(float(x.adx), r), risk_pct=r['risk_a'] if grade(float(x.adx), r) == 'A' else r['risk_b'],
+                        grade=grade(float(x.adx), r), risk_pct={'A': r['risk_a'], 'B': r['risk_b']}.get(grade(float(x.adx), r)),
                         trig_vol_x=round(float(x.volume / x.vol20), 1),
                         note='Est. from today\'s close: recalc the stop from your actual fill (12–20% below entry, or the swing low in between).')
             return 'TRIGGERED', info
@@ -121,7 +125,7 @@ def check(tk, d, r=RULES):
             info.update(stop=round(stop, 2), stop_pct=round((entry - stop) / entry * 100, 1),
                         target_3R=round(entry + 3 * (entry - stop), 2), swing_low=round(swing_low, 4),
                         add_at=round(entry + r['add_at_R'] * (entry - stop), 2),
-                        grade=grade(float(x.adx), r), risk_pct=r['risk_a'] if grade(float(x.adx), r) == 'A' else r['risk_b'])
+                        grade=grade(float(x.adx), r), risk_pct={'A': r['risk_a'], 'B': r['risk_b']}.get(grade(float(x.adx), r)))
             info.update(bounce_date=str(d.date.iat[b].date()), trigger_above=round(float(d.high.iat[b]), 2),
                         need_volume=int(r['trig_vol_x'] * x.vol20),
                         adx_ok=bool(r['adx_min'] <= x.adx <= r['adx_max']))

@@ -1,6 +1,15 @@
 {
- "built": "2026-12-27T10:47+00:00",
+ "built": "2026-12-27T17:00+00:00",
  "items": [
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "He Lets an AI Chatbot Talk Him Into Moving His $900,000 401(k) to Cash. Two Years Later He\u2019s $130,000 Behind and Still Waiting for the Market Crash",
+   "url": "https://247wallst.com/personal-finance/2026/12/27/he-lets-an-ai-chatbot-talk-him-into-moving-his-900000-401k-to-cash-two-years-later-hes-130000-behind-and-still-waiting-for-the-market-crash/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-27T13:20:17+00:00",
+   "summary": "A five-minute chat convinced a 61-year-old to dump his entire 401(k) into cash, and the market has not blinked since. The real trap is not the lost growth, but the exit he is waiting for and the tax bill that punishes the wrong escape."
+  },
   {
    "ticker": "QQQ",
    "tag": "Market",
@@ -54,15 +63,6 @@
    "source": "Motley Fool",
    "time": "2026-12-26T16:12:31+00:00",
    "summary": "Escalating U.S.-China trade tensions put America's rare-earth supply chain back in the spotlight. Here is what drove the jump and why position size matters."
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "41% of S&P 500 Stocks Couldn\u2019t Beat Treasury Bills This Year",
-   "url": "https://247wallst.com/investing/2026/12/26/41-of-sp-500-stocks-couldnt-beat-treasury-bills-this-year/",
-   "source": "24/7 Wall St.",
-   "time": "2026-12-26T15:08:29+00:00",
-   "summary": "A fund holding nothing but three-month government bills quietly embarrassed a huge slice of the market this year, including some of the most celebrated AI and software names. Which famous stocks lost to cash, and can the index still win by Dec. 31?"
   },
   {
    "ticker": "MP",

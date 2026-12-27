@@ -120,3 +120,7 @@ table.demo th.sort:hover, table.demo th.sort.on { color: var(--text); }
 .dots i.on { background: var(--green); }
 .macd-box { position: relative; width: 100%; height: 150px; }
 @media (max-width: 700px) { .macd-box { height: 120px; } }
+table.demo { font-size: 13px; }
+table.demo th, table.demo td { padding: 9px 7px; }
+table.demo thead th { font-size: 11px; letter-spacing: .02em; }
+table.demo .dots i { width: 8px; height: 8px; }

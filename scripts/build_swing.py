@@ -77,8 +77,9 @@ def chart_json(tk, d, info, kind, name, market_up):
         stop = info.get('stop') or stop_for(d, b, entry)
         g = s.grade(float(x.adx))
         out['levels'] = dict(entry=r2(entry), stop=r2(stop), target=r2(entry + 3 * (entry - stop)),
-                             add_at=r2(entry + s.RULES['add_at_R'] * (entry - stop)), grade=g,
-                             risk_pct=s.RULES['risk_a'] if g == 'A' else s.RULES['risk_b'])
+                             add_at=r2(entry + s.RULES['add_at_R'] * (entry - stop)))
+        if g is not None:
+            out['levels'].update(grade=g, risk_pct=s.RULES['risk_a'] if g == 'A' else s.RULES['risk_b'])
         checks.append(['Bounce candle off 9/21 EMA', pd.Timestamp(info['bounce_date']).strftime('%-d %b'), 'ok'])
         checks.append(['ADX 30–50', f'{x.adx:.1f}', 'ok' if adx_ok else 'no'])
         if kind == 'waiting':
