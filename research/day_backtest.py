@@ -274,7 +274,7 @@ def trades_for(t, d, p):
                             if l[k] <= stop:
                                 res, why = min(o[k], stop) * (1 - p['slip']), 'stop'; break
                             if h[k] >= target:
-                                res, why = max(o[k], target), 'target'; break
+                                res, why = (target if p.get('cap_target') else max(o[k], target)), 'target'; break
                             if k - j >= p['time_bars'] and cl[k] <= entry:
                                 res, why = cl[k], 'time stop'; break
                             k += 1
@@ -607,13 +607,13 @@ def final(a):
              '## Slippage and broker', '', '| Slippage each way | Broker | Signals | Win % | Avg R | 1st half | 2nd half | Without best 5 | Taken | P&L US$ | End US$ | Worst drawdown % | Longest losing streak |',
              '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     keep = None
-    for slip in (0.0, 0.002, 0.005, 0.01):
-        tr = run(have, fl, fr, slip=slip, **BEST)
-        if slip == 0.002:
+    for slip, cap in ((0.0, False), (0.002, False), (0.005, False), (0.01, False), (0.002, True), (0.005, True)):
+        tr = run(have, fl, fr, slip=slip, cap_target=cap, **BEST)
+        if slip == 0.002 and not cap:
             keep = tr
         for fee in ('IBKR Lite', 'IBKR Pro'):
             s = stats(tr, fee); lg = portfolio(tr, fee=fee); dd, ms = dd_streak(lg)
-            lines.append(f"| {slip * 100:.1f}% | {fee} | {s.get('signals')} | {s.get('win')} | {s.get('avgR')} | {s.get('avgR_1st_half')} | {s.get('avgR_2nd_half')} | {s.get('avgR_no_top5')} | {s.get('taken')} | {s.get('pnl_usd')} | {s.get('end_usd')} | {dd} | {ms} |")
+            lines.append(f"| {slip * 100:.1f}%{' + winners capped at 2R' if cap else ''} | {fee} | {s.get('signals')} | {s.get('win')} | {s.get('avgR')} | {s.get('avgR_1st_half')} | {s.get('avgR_2nd_half')} | {s.get('avgR_no_top5')} | {s.get('taken')} | {s.get('pnl_usd')} | {s.get('end_usd')} | {dd} | {ms} |")
     tr = keep
     if tr is None or tr.empty:
         open(os.path.join(OUT, 'final.md'), 'w').write('\n'.join(lines + ['', 'No signals.'])); return
