@@ -6,9 +6,11 @@ so the download is slow; it saves every file and can be stopped and restarted an
 
     export MASSIVE_KEY=your_key_here
     python research/day_backtest.py download --years 1 --per-day 6     # step 1: data (resumable)
-    python research/day_backtest.py test                                # step 2: backtest -> research/out/
+    python research/day_backtest.py news                                # step 2: news for stocks with signals (resumable)
+    python research/day_backtest.py test                                # step 3: backtest -> research/out/
+    python research/day_backtest.py grid                                # step 4: every combination -> research/out/grid.md
 
-Send research/out/summary.md and research/out/trades_base.csv back to Claude.
+Send research/out/summary.md, research/out/grid.md and research/out/trades_base.csv back to Claude.
 
 Rules tested (base):
 - Entries 7:00-10:00 New York time (8-11pm Singapore in winter), everything closed by 11:00.
@@ -167,28 +169,41 @@ def load_minutes(r, bar):
 
 
 def frames(cands, fl, p):
+    """{date: {ticker: bars 4:00-flat}} with gain, volume, 9 EMA, VWAP and the fixed pillar checks."""
     out = {}
     for r in cands.itertuples():
         x = load_minutes(r, p['bar'])
         if x is None:
             continue
+        x['ema9'] = x.Close.ewm(span=9, adjust=False).mean()
         d = x.between_time('04:00', p['flat']).copy()
         if len(d) < 10:
             continue
         d['gain'] = d.Close / r.pc - 1
         d['cumvol'] = d.Volume.cumsum()
+        tp = (d.High + d.Low + d.Close) / 3
+        d['vwap'] = (tp * d.Volume).cumsum() / d.Volume.cumsum().replace(0, np.nan)
         f = fl.get(r.ticker)
-        float_ok = (f is not None and f < p['max_float']) if p['need_float'] else True
-        d['qual'] = (d.gain >= p['gain']) & d.Close.between(p['pmin'], p['pmax']) & (d.cumvol >= p['rvol_frac'] * r.av50) & float_ok
+        d.attrs['float_ok'] = f is not None and f < p['max_float']
+        d.attrs['rv_ok'] = (d.cumvol >= p['rvol_frac'] * r.av50).values
         out.setdefault(r.date, {})[r.ticker] = d
+    apply(out, p)
+    return out
+
+
+def apply(out, p):
+    """(Re)compute the qualifying flag and the top-N rank for a gain range and filter set."""
+    gmax = p.get('gain_max', 1e9)
     for day, fr in out.items():
+        for t, d in fr.items():
+            fok = d.attrs['float_ok'] if p['need_float'] else True
+            d['qual'] = (d.gain >= p['gain']) & (d.gain <= gmax) & d.Close.between(p['pmin'], p['pmax']) & d.attrs['rv_ok'] & fok
         g = pd.DataFrame({t: d.gain.where(d.qual) for t, d in fr.items()}).sort_index().ffill()
         q = pd.DataFrame({t: d.qual for t, d in fr.items()}).sort_index().ffill().fillna(False).astype(bool)
         rk = g.where(q).rank(axis=1, ascending=False, method='min')
         for t, d in fr.items():
             d['rank'] = rk[t].reindex(d.index)
             d['top'] = d['rank'] <= p['top']
-    return out
 
 
 def trades_for(t, d, p):
@@ -196,6 +211,7 @@ def trades_for(t, d, p):
     tm = d.index.strftime('%H:%M').values
     macd_ok = (d.macd > d.sig).values
     qual, top = d['qual'].values, d['top'].values
+    e9, vw = d.ema9.values, d.vwap.values
     out = []
     hod, hod_i, low_before, run_low, pb_n, pb_low, n_tr, need_new = -1, -1, 1e9, 1e9, 0, 1e9, 0, False
     i, N = 0, len(d)
@@ -215,6 +231,13 @@ def trades_for(t, d, p):
             pbv = v[hod_i + 1:i + 1].mean()
             armed = retr <= p['retrace'] and pbv < v[hod_i] and (macd_ok[i] or not p['need_macd']) \
                 and bool(qual[i]) and (bool(top[i]) or not p['need_top'])
+            if armed and p.get('ema9'):
+                # 9 EMA as support: the pullback dipped to within 1% of the 1-minute 9 EMA and every pullback
+                # candle closed above it
+                lo_e9 = min(e9[hod_i + 1:i + 1])
+                armed = pb_low <= lo_e9 * 1.01 and all(cl[hod_i + 1:i + 1] > e9[hod_i + 1:i + 1])
+            if armed and p.get('vwap'):
+                armed = cl[i] > vw[i]
         if armed:
             trig, j = h[i] + p['tick'], i + 1
             if h[j] >= trig:
@@ -279,11 +302,96 @@ def portfolio(tr, start_usd=1480.0, risk_pct=0.02, max_day=3, max_losses=2, fee=
     return pd.DataFrame(log)
 
 
-def run(cands, fl, **kw):
+def run(cands, fl, fr=None, **kw):
     p = dict(P); p.update(kw)
-    fr = frames(cands, fl, p)
+    if fr is None:
+        fr = frames(cands, fl, p)
+    else:
+        apply(fr, p)
     tr = [x for day, f in fr.items() for t, d in f.items() for x in trades_for(t, d, p)]
     return pd.DataFrame(tr)
+
+
+# ---------------------------------------------------------------- news
+def news_dl(a):
+    """Download news for every ticker that gives at least one signal under the loosest rules."""
+    key = os.environ.get('MASSIVE_KEY') or os.environ.get('POLYGON_KEY')
+    if not key:
+        sys.exit('Set MASSIVE_KEY first')
+    c = Client(key, a.per_min)
+    os.makedirs(os.path.join(DATA, 'news'), exist_ok=True)
+    cands, fl = load_cands()
+    loose = run(cands, fl, need_top=False, need_float=False, need_macd=False, gain=0.10, start='07:00', last_entry='10:30')
+    tickers = sorted(loose.ticker.unique()) if len(loose) else []
+    start, end = cands.date.min(), cands.date.max()
+    print(f'news for {len(tickers)} tickers that give signals; about {len(tickers) / a.per_min:.0f} minutes', flush=True)
+    for n, t in enumerate(tickers):
+        f = os.path.join(DATA, 'news', t + '.json')
+        if os.path.exists(f):
+            continue
+        items, url, params = [], f'/v2/reference/news', dict(ticker=t, limit=1000, order='asc',
+                                                           **{'published_utc.gte': start, 'published_utc.lte': end + 'T23:59:59Z'})
+        j = c.get(url, **params)
+        items += [dict(time=x.get('published_utc'), title=x.get('title')) for x in j.get('results') or []]
+        json.dump(items, open(f, 'w'))
+        if n % 25 == 0:
+            print(f'news {n + 1}/{len(tickers)}', flush=True)
+    print('news complete')
+
+
+RED = r"\b(offering|priced? (?:a |an |its )?(?:public|registered|underwritten|private placement)|private placement|registered direct|at[- ]the[- ]market|atm program|warrants?|reverse (?:stock )?split|going concern|delist|nasdaq (?:deficiency|notice|non-?compliance)|minimum bid|dilut|shelf registration|s-3|f-3|resale|convertible note|bankrupt|chapter 11|default)"
+GRADE_A = r"\b(fda (?:approv|clear|grants|accept)|approv(?:al|ed) (?:of|for|by)|510\(k\)|breakthrough (?:therapy|device)|fast track|orphan drug|phase (?:2|ii|3|iii)\b.*(?:met|positive|success|statistically significant|achiev)|(?:met|achiev)\w* (?:its |the )?primary endpoint|topline|to (?:be )?acquire|acquisition of|merger agreement|definitive agreement|tender offer|buyout|take[- ]private|per share in cash|\$\d+(?:\.\d+)? per share|raises? (?:full[- ]year |fy|annual )?guidance|record (?:revenue|quarter)|beats?|contract (?:worth|valued)|\$\d+(?:\.\d+)? ?(?:million|billion|m|b) (?:contract|order|award|deal)|awarded|department of (?:defense|energy|war)|u\.s\. (?:army|navy|air force)|nvidia|microsoft|amazon|google|apple|tesla|openai)"
+GRADE_B = r"\b(partner|collaborat|agreement|launch|unveil|introduc|expands?|selected|order|purchase order|upgrade|initiat\w* (?:coverage|at buy)|price target|phase (?:1|i)\b|preclinical|data|results|patent|license|licensing|milestone|revenue|earnings|quarter|pilot|deploy|ai\b|crypto|bitcoin|treasury|nasdaq uplisting|uplist)"
+
+
+def grade(title):
+    """Grade a headline: 'RED' (offering, reverse split, ...), 'A' (value-changing), 'B' (real but smaller), 'C' (weak)."""
+    import re
+    t = (title or '').lower()
+    if re.search(RED, t):
+        return 'RED'
+    if re.search(GRADE_A, t):
+        return 'A'
+    if re.search(GRADE_B, t):
+        return 'B'
+    return 'C'
+
+
+def news_info(tr):
+    """Per trade: whether there was a headline between the previous trading day's 4pm ET and the entry, and the
+    best grade among those headlines (RED wins over everything, because an offering usually caps the move)."""
+    cache, has, best = {}, [], []
+    order = {'A': 0, 'B': 1, 'C': 2}
+    for x in tr.itertuples():
+        if x.ticker not in cache:
+            f = os.path.join(DATA, 'news', x.ticker + '.json')
+            if os.path.exists(f):
+                items = json.load(open(f))
+                cache[x.ticker] = (pd.to_datetime([i['time'] for i in items], utc=True), [i.get('title') or '' for i in items])
+            else:
+                cache[x.ticker] = None
+        c = cache[x.ticker]
+        if c is None or len(c[0]) == 0:
+            has.append(False); best.append('none'); continue
+        ts, titles = c
+        t_in = pd.Timestamp(x.t_in).tz_convert('UTC')
+        prev = pd.Timestamp(x.day) - pd.tseries.offsets.BDay(1)
+        since = pd.Timestamp(prev.strftime('%Y-%m-%d') + ' 16:00', tz='America/New_York').tz_convert('UTC')
+        m = (ts >= since) & (ts <= t_in)
+        if not m.any():
+            has.append(False); best.append('none'); continue
+        gs = [grade(titles[k]) for k in np.where(m)[0]]
+        has.append(True)
+        best.append('RED' if 'RED' in gs else min(gs, key=lambda g: order[g]))
+    return np.array(has, dtype=bool), np.array(best)
+
+
+def has_news(tr):
+    return news_info(tr)[0]
+
+
+def news_ready():
+    return os.path.isdir(os.path.join(DATA, 'news')) and len(os.listdir(os.path.join(DATA, 'news'))) > 0
 
 
 def stats(tr, fee='IBKR Lite'):
@@ -299,14 +407,20 @@ def stats(tr, fee='IBKR Lite'):
                 fees_usd=round(lg.fees.sum()) if len(lg) else 0)
 
 
-def test(a):
-    os.makedirs(OUT, exist_ok=True)
+def load_cands():
     cands = pd.read_csv(os.path.join(DATA, 'candidates.csv'))
     fp = os.path.join(DATA, 'floats.json')
     fl = json.load(open(fp)) if os.path.exists(fp) else {}
     have = cands[[os.path.exists(os.path.join(DATA, 'min', f'{r.ticker}_{r.date}.json')) for r in cands.itertuples()]]
-    print(f'{len(have)} of {len(cands)} stock-days downloaded, {have.date.min()} to {have.date.max()}')
-    base = run(have, fl)
+    print(f'{len(have)} of {len(cands)} stock-days downloaded, {have.date.min()} to {have.date.max()}', flush=True)
+    return have, fl
+
+
+def test(a):
+    os.makedirs(OUT, exist_ok=True)
+    have, fl = load_cands()
+    fr = frames(have, fl, P)
+    base = run(have, fl, fr)
     base.to_csv(os.path.join(OUT, 'trades_base.csv'), index=False)
     lines = [f'# Day-trading backtest ({have.date.min()} to {have.date.max()}, {len(have)} gapper stock-days)', '']
     lines += ['## Base rules by broker (US$1,480 start, 2% risk)', '', '| Broker | Signals | Win % | Avg R | Taken | P&L US$ | End US$ | Fees US$ |', '|---|---|---|---|---|---|---|---|']
@@ -319,12 +433,29 @@ def test(a):
                 ('Slippage 0.5%', dict(slip=0.005)), ('No slippage', dict(slip=0.0)), ('Up 20%+', dict(gain=0.20)),
                 ('No top-3 rule', dict(need_top=False)), ('No float rule', dict(need_float=False)), ('No MACD rule', dict(need_macd=False)),
                 ('Pullback 1-3 bars', dict(pb_max=3)), ('Retrace at most 33%', dict(retrace=0.33)),
+                ('9 EMA as support', dict(ema9=True)), ('Above VWAP only', dict(vwap=True)),
+                ('Gain 10-50% only', dict(gain_max=0.5)), ('Gain 30%+', dict(gain=0.30)), ('Gain 50%+', dict(gain=0.50)),
                 ('5-minute bars (last test)', dict(bar='5min', pb_max=4, time_bars=2))]
     lines += ['', '## Variations (IBKR Lite fees)', '', '| Test | Signals | Win % | Avg R | 1st half | 2nd half | Without best 5 | Taken | P&L US$ | End US$ |', '|---|---|---|---|---|---|---|---|---|---|']
     for name, kw in variants:
-        s = stats(base if not kw else run(have, fl, **kw))
+        s = stats(base if not kw else (run(have, fl, **kw) if 'bar' in kw else run(have, fl, fr, **kw)))
         lines.append(f"| {name} | {s.get('signals')} | {s.get('win')} | {s.get('avgR')} | {s.get('avgR_1st_half')} | {s.get('avgR_2nd_half')} | {s.get('avgR_no_top5')} | {s.get('taken')} | {s.get('pnl_usd')} | {s.get('end_usd')} |")
         print(name, s, flush=True)
+    if news_ready() and not base.empty:
+        hn, gr = news_info(base)
+        base['news'], base['news_grade'] = hn, gr
+        for name, m in (('With news only', hn), ('News graded A', gr == 'A'), ('News graded A or B', np.isin(gr, ['A', 'B'])),
+                        ('No red-flag news (any or none)', gr != 'RED')):
+            s = stats(base[m])
+            lines.append(f"| {name} | {s.get('signals')} | {s.get('win')} | {s.get('avgR')} | {s.get('avgR_1st_half')} | {s.get('avgR_2nd_half')} | {s.get('avgR_no_top5')} | {s.get('taken')} | {s.get('pnl_usd')} | {s.get('end_usd')} |")
+        lines += ['', '## Base rules by news grade', '', 'A = value-changing (FDA, trial success, buyout, big contract, beat and raise). B = real but smaller. C = weak. RED = offering, warrants, reverse split, going concern.', '',
+                  '| News grade | Signals | Win % | Avg R | 1st half | 2nd half |', '|---|---|---|---|---|---|']
+        for g in ('A', 'B', 'C', 'RED', 'none'):
+            x = base[base.news_grade == g]
+            if len(x):
+                h = x.day < base.day.sort_values().iloc[len(base) // 2]
+                lines.append(f"| {g} | {len(x)} | {round((x.R > 0).mean() * 100)} | {round(x.R.mean(), 3)} | {round(x[h].R.mean(), 3) if h.any() else '-'} | {round(x[~h].R.mean(), 3) if (~h).any() else '-'} |")
+        base.to_csv(os.path.join(OUT, 'trades_base.csv'), index=False)
     if not base.empty:
         base['month'] = base.day.str[:7]
         lines += ['', '## Base rules by month', '', '| Month | Signals | Win % | Avg R |', '|---|---|---|---|']
@@ -339,6 +470,61 @@ def test(a):
     print('\nWritten: research/out/summary.md and research/out/trades_base.csv')
 
 
+GAINS = [(0.10, None), (0.20, None), (0.30, None), (0.50, None), (0.10, 0.50), (0.10, 1.00), (0.20, 1.00), (0.30, 1.50)]
+SESSIONS = {'7:00-10:00': ('07:00', '10:00'), 'pre-market 7:00-9:30': ('07:00', '09:30'), 'after open 9:30-10:30': ('09:30', '10:30')}
+
+
+def grid(a):
+    """Every combination of: news (any / required / graded A or B / no red flag) x 9 EMA support (off / on) x gain range (8) x
+    pullbacks (1st only / 1st+2nd) x session (3) = 384 tests. Ranked so that only results that held up in
+    both halves of the period and had 30+ signals count as robust."""
+    os.makedirs(OUT, exist_ok=True)
+    have, fl = load_cands()
+    fr = frames(have, fl, P)
+    nr = news_ready()
+    rows, n = [], 0
+    for (g0, g1), ema, per, (sname, (st, le)) in itertools.product(GAINS, (False, True), (1, 2), SESSIONS.items()):
+        kw = dict(gain=g0, gain_max=g1 if g1 else 1e9, ema9=ema, per_stock=per, start=st, last_entry=le)
+        tr = run(have, fl, fr, **kw)
+        if nr and len(tr):
+            hn, gr = news_info(tr)
+            opts = {'any': np.ones(len(tr), bool), 'required': hn, 'A or B': np.isin(gr, ['A', 'B']), 'no red flag': gr != 'RED'}
+        else:
+            opts = {'any': None}
+        for news, m in opts.items():
+            x = tr if m is None else tr[m]
+            s = stats(x)
+            rows.append(dict(gain=f"{int(g0 * 100)}%-{str(int(g1 * 100)) + '%' if g1 else 'any'}", ema9=ema, news=news,
+                             pullbacks='1st only' if per == 1 else '1st+2nd', session=sname, **s))
+        n += 1
+        if n % 12 == 0:
+            print(f'{n}/96 rule sets done', flush=True)
+    r = pd.DataFrame(rows)
+    r.to_csv(os.path.join(OUT, 'grid.csv'), index=False)
+    ok = r[(r.signals >= 30) & (r.avgR_1st_half > 0) & (r.avgR_2nd_half > 0)].copy()
+    cols = ['gain', 'news', 'ema9', 'pullbacks', 'session', 'signals', 'win', 'avgR', 'avgR_1st_half', 'avgR_2nd_half', 'avgR_no_top5', 'taken', 'pnl_usd', 'end_usd']
+    def table(df):
+        out = ['| ' + ' | '.join(cols) + ' |', '|' + '---|' * len(cols)]
+        for x in df[cols].itertuples(index=False):
+            out.append('| ' + ' | '.join(str(v) for v in x) + ' |')
+        return out
+    lines = [f'# Every combination ({len(r)} tests, IBKR Lite fees, US$1,480 start)', '',
+             f'Robust = 30+ signals and positive average R in both halves of the period: {len(ok)} of {len(r)} tests.', '',
+             '## Top 20 robust by P&L', ''] + table(ok.sort_values('pnl_usd', ascending=False).head(20))
+    lines += ['', '## Top 20 robust by average R', ''] + table(ok.sort_values('avgR', ascending=False).head(20))
+    lines += ['', '## Top 20 overall by P&L (may be luck)', ''] + table(r.sort_values('pnl_usd', ascending=False).head(20))
+    for col in ('gain', 'news', 'ema9', 'pullbacks', 'session'):
+        m = r[r.signals >= 10].groupby(col).agg(tests=('avgR', 'size'), median_avgR=('avgR', 'median'), median_pnl=('pnl_usd', 'median'))
+        lines += ['', f'## Effect of {col} (median across all tests with 10+ signals)', '', '| ' + col + ' | tests | median avg R | median P&L US$ |', '|---|---|---|---|']
+        for k, x in m.iterrows():
+            lines.append(f'| {k} | {x.tests} | {round(x.median_avgR, 3)} | {round(x.median_pnl)} |')
+    if not nr:
+        lines += ['', 'News not tested: run `python research/day_backtest.py news` first.']
+    open(os.path.join(OUT, 'grid.md'), 'w').write('\n'.join(lines))
+    print('\n'.join(lines[:30]))
+    print('\nWritten: research/out/grid.md and research/out/grid.csv')
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -346,6 +532,9 @@ if __name__ == '__main__':
     d.add_argument('--years', type=float, default=1.0)
     d.add_argument('--per-day', type=int, default=6, help='top gappers per day to download (by high-of-day gain)')
     d.add_argument('--per-min', type=float, default=5, help='requests a minute (5 on the free plan)')
+    nw = sub.add_parser('news')
+    nw.add_argument('--per-min', type=float, default=5)
     sub.add_parser('test')
+    sub.add_parser('grid')
     a = ap.parse_args()
-    download(a) if a.cmd == 'download' else test(a)
+    {'download': download, 'news': news_dl, 'test': test, 'grid': grid}[a.cmd](a)
