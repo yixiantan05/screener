@@ -9,6 +9,8 @@ so the download is slow; it saves every file and can be stopped and restarted an
     python research/day_backtest.py news                                # step 2: news for stocks with signals (resumable)
     python research/day_backtest.py test                                # step 3: backtest -> research/out/
     python research/day_backtest.py grid                                # step 4: every combination -> research/out/grid.md
+    python research/day_backtest.py support                             # which support works best for the pullback
+    python research/day_backtest.py final [--from 2025-01-01 --to 2025-12-24]   # stress test of the best rules
 
 Send research/out/summary.md, research/out/grid.md and research/out/trades_base.csv back to Claude.
 
@@ -52,6 +54,10 @@ class Client:
                 time.sleep(20); continue
             if r.status_code >= 500:
                 time.sleep(10); continue
+            if r.status_code in (401, 403):
+                # dates older than the plan allows: skip them instead of stopping the whole download
+                print(f'skipped (not in plan): {path}', flush=True)
+                return {}
             r.raise_for_status()
             return r.json()
         raise RuntimeError('too many retries: ' + path)
@@ -176,6 +182,7 @@ def frames(cands, fl, p):
         if x is None:
             continue
         x['ema9'] = x.Close.ewm(span=9, adjust=False).mean()
+        x['ema20'] = x.Close.ewm(span=20, adjust=False).mean()
         d = x.between_time('04:00', p['flat']).copy()
         if len(d) < 10:
             continue
@@ -211,7 +218,7 @@ def trades_for(t, d, p):
     tm = d.index.strftime('%H:%M').values
     macd_ok = (d.macd > d.sig).values
     qual, top = d['qual'].values, d['top'].values
-    e9, vw = d.ema9.values, d.vwap.values
+    e9, vw, e20 = d.ema9.values, d.vwap.values, d.ema20.values
     out = []
     hod, hod_i, low_before, run_low, pb_n, pb_low, n_tr, need_new = -1, -1, 1e9, 1e9, 0, 1e9, 0, False
     i, N = 0, len(d)
@@ -238,8 +245,21 @@ def trades_for(t, d, p):
                 armed = pb_low <= lo_e9 * 1.01 and all(cl[hod_i + 1:i + 1] > e9[hod_i + 1:i + 1])
             if armed and p.get('vwap'):
                 armed = cl[i] > vw[i]
+            if armed and (p.get('retr_min', 0) > 0 or p.get('retr_max', 9) < 9):
+                armed = p.get('retr_min', 0) <= retr < p.get('retr_max', 9)
+            sup = p.get('support', 'none')
+            if armed and sup != 'none':
+                seg = slice(hod_i + 1, i + 1)
+                def held(line):
+                    # the pullback dipped to within 1% of the line and no pullback candle closed below it
+                    return pb_low <= min(line[seg]) * 1.01 and all(cl[seg] >= line[seg])
+                ok = {'ema9': held(e9), 'ema20': held(e20), 'vwap': held(vw)}
+                armed = ok['ema9'] or ok['vwap'] if sup == 'ema9_or_vwap' else ok[sup]
+            if armed and p.get('entry', 'pb_high') == 'confirm':
+                # wait for a confirmation candle: a green candle that closes above the previous candle's high
+                armed = i > hod_i + 1 and cl[i] > o[i] and cl[i] > h[i - 1]
         if armed:
-            trig, j = h[i] + p['tick'], i + 1
+            trig, j = (hod if p.get('entry') == 'hod' else h[i]) + p['tick'], i + 1
             if h[j] >= trig:
                 entry = max(o[j], trig) * (1 + p['slip'])
                 stop = pb_low - 0.01
@@ -525,6 +545,109 @@ def grid(a):
     print('\nWritten: research/out/grid.md and research/out/grid.csv')
 
 
+def support(a):
+    """Which support works best for the pullback, on the best rules (10-50%, first pullback, after the open)?
+    support line x how deep the pullback is x how you enter."""
+    os.makedirs(OUT, exist_ok=True)
+    have, fl = load_cands()
+    fr = frames(have, fl, P)
+    SUP = {'none': 'None (price action only)', 'ema9': '9 EMA held', 'ema20': '20 EMA held', 'vwap': 'VWAP held', 'ema9_or_vwap': '9 EMA or VWAP held'}
+    RET = {'any': (0, 0.5), '0-25%': (0, 0.25), '25-38%': (0.25, 0.382), '38-50%': (0.382, 0.5), 'up to 62%': (0, 0.618)}
+    ENT = {'pb_high': 'Break of last pullback candle', 'confirm': 'After a green confirmation candle', 'hod': 'Break of the high of day'}
+    rows = []
+    for (sk, sn), (rk, (r0, r1)), (ek, en) in itertools.product(SUP.items(), RET.items(), ENT.items()):
+        kw = dict(BEST, support=sk, retr_min=r0, retr_max=r1, retrace=max(r1, 0.5), entry=ek)
+        s = stats(run(have, fl, fr, **kw))
+        rows.append(dict(support=sn, pullback_depth=rk, entry=en, **s))
+    r = pd.DataFrame(rows)
+    r.to_csv(os.path.join(OUT, 'support.csv'), index=False)
+    cols = ['support', 'pullback_depth', 'entry', 'signals', 'win', 'avgR', 'avgR_1st_half', 'avgR_2nd_half', 'avgR_no_top5', 'pnl_usd', 'end_usd']
+    def table(df):
+        out = ['| ' + ' | '.join(cols) + ' |', '|' + '---|' * len(cols)]
+        out += ['| ' + ' | '.join(str(v) for v in x) + ' |' for x in df[cols].itertuples(index=False)]
+        return out
+    ok = r[(r.signals >= 30) & (r.avgR_1st_half > 0) & (r.avgR_2nd_half > 0)]
+    lines = [f'# Pullback support test ({len(r)} tests on the best rules: up 10-50%, first pullback, 9:30-10:30 ET)', '',
+             f'Robust = 30+ signals and positive in both halves: {len(ok)} of {len(r)}.', '', '## Top 15 robust by average R', ''] + table(ok.sort_values('avgR', ascending=False).head(15))
+    lines += ['', '## Top 15 robust by P&L', ''] + table(ok.sort_values('pnl_usd', ascending=False).head(15))
+    for col in ('support', 'pullback_depth', 'entry'):
+        m = r[r.signals >= 10].groupby(col).agg(tests=('avgR', 'size'), median_avgR=('avgR', 'median'), median_signals=('signals', 'median'))
+        lines += ['', f'## Effect of {col}', '', f'| {col} | tests | median avg R | median signals |', '|---|---|---|---|']
+        lines += [f'| {k} | {x.tests} | {round(x.median_avgR, 3)} | {int(x.median_signals)} |' for k, x in m.iterrows()]
+    open(os.path.join(OUT, 'support.md'), 'w').write('\n'.join(lines))
+    print('\n'.join(lines)); print('\nWritten: research/out/support.md')
+
+
+BEST = dict(gain=0.10, gain_max=0.50, per_stock=1, start='09:30', last_entry='10:30')
+
+
+def final(a):
+    """Stress-test the best rule set from the grid: slippage, brokers, risk sizes, drawdown, months, entry times.
+    Use --from/--to to test a period the grid never saw (e.g. 2025 after `download --years 2`)."""
+    os.makedirs(OUT, exist_ok=True)
+    have, fl = load_cands()
+    if a.date_from:
+        have = have[have.date >= a.date_from]
+    if a.date_to:
+        have = have[have.date <= a.date_to]
+    print(f'testing {have.date.min()} to {have.date.max()}: {len(have)} stock-days', flush=True)
+    fr = frames(have, fl, P)
+    def dd_streak(lg):
+        if lg.empty:
+            return 0, 0
+        eq = np.r_[1480.0, lg.equity.values]
+        dd = (eq / np.maximum.accumulate(eq) - 1).min() * 100
+        st = mx = 0
+        for v in lg.pnl.values:
+            st = st + 1 if v < 0 else 0; mx = max(mx, st)
+        return round(dd, 1), mx
+    lines = [f'# Best rules, stress test ({have.date.min()} to {have.date.max()}, {len(have)} gapper stock-days)', '',
+             'Rules: up 10-50%, price $2-20, float under 20M, RVOL 5x+, top 3 gainer, first pullback only, entries 9:30-10:30 ET '
+             '(10:30-11:30pm Singapore in winter), MACD above signal, buy 2c over the pullback high, stop under the pullback low, 2R target, 3-minute time stop.', '',
+             '## Slippage and broker', '', '| Slippage each way | Broker | Signals | Win % | Avg R | 1st half | 2nd half | Without best 5 | Taken | P&L US$ | End US$ | Worst drawdown % | Longest losing streak |',
+             '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+    keep = None
+    for slip in (0.0, 0.002, 0.005, 0.01):
+        tr = run(have, fl, fr, slip=slip, **BEST)
+        if slip == 0.002:
+            keep = tr
+        for fee in ('IBKR Lite', 'IBKR Pro'):
+            s = stats(tr, fee); lg = portfolio(tr, fee=fee); dd, ms = dd_streak(lg)
+            lines.append(f"| {slip * 100:.1f}% | {fee} | {s.get('signals')} | {s.get('win')} | {s.get('avgR')} | {s.get('avgR_1st_half')} | {s.get('avgR_2nd_half')} | {s.get('avgR_no_top5')} | {s.get('taken')} | {s.get('pnl_usd')} | {s.get('end_usd')} | {dd} | {ms} |")
+    tr = keep
+    if tr is None or tr.empty:
+        open(os.path.join(OUT, 'final.md'), 'w').write('\n'.join(lines + ['', 'No signals.'])); return
+    lines += ['', '## Risk per trade (0.2% slippage, IBKR Lite)', '', '| Risk | End US$ | Worst drawdown % |', '|---|---|---|']
+    for rp in (0.01, 0.02, 0.03):
+        lg = portfolio(tr, risk_pct=rp); dd, _ = dd_streak(lg)
+        lines.append(f'| {rp * 100:.0f}% | {round(lg.equity.iat[-1])} | {dd} |')
+    lg = portfolio(tr)
+    lg['month'] = lg.day.str[:7]
+    lines += ['', '## By month (2% risk, IBKR Lite, 0.2% slippage)', '', '| Month | Trades | Win % | Avg R | P&L US$ |', '|---|---|---|---|---|']
+    for m, g in lg.groupby('month'):
+        lines.append(f'| {m} | {len(g)} | {round((g.R > 0).mean() * 100)} | {round(g.R.mean(), 2)} | {round(g.pnl.sum())} |')
+    t = pd.to_datetime(tr.t_in).dt.strftime('%H:%M')
+    buckets = pd.cut(t.map(lambda s: int(s[:2]) * 60 + int(s[3:])), [570, 575, 585, 600, 615, 631],
+                     right=False, labels=['9:30-9:35', '9:35-9:45', '9:45-10:00', '10:00-10:15', '10:15-10:30'])
+    lines += ['', '## By entry time (New York)', '', '| Entry | Signals | Win % | Avg R |', '|---|---|---|---|']
+    for b, g in tr.groupby(buckets, observed=True):
+        lines.append(f'| {b} | {len(g)} | {round((g.R > 0).mean() * 100)} | {round(g.R.mean(), 3)} |')
+    pb = pd.cut(tr.entry, [0, 5, 10, 20.01], labels=['$2-5', '$5-10', '$10-20'])
+    gb = pd.cut(tr.gain_at_setup, [0, 0.2, 0.3, 0.5001], labels=['10-20%', '20-30%', '30-50%'])
+    for name, key in (('price', pb), ('gain at setup', gb)):
+        lines += ['', f'## By {name}', '', f'| {name} | Signals | Win % | Avg R |', '|---|---|---|---|']
+        for b, g in tr.groupby(key, observed=True):
+            lines.append(f'| {b} | {len(g)} | {round((g.R > 0).mean() * 100)} | {round(g.R.mean(), 3)} |')
+    lines += ['', '## By exit', '', '| Exit | Trades | Avg R |', '|---|---|---|']
+    for w, g in tr.groupby('why'):
+        lines.append(f'| {w} | {len(g)} | {round(g.R.mean(), 2)} |')
+    lines += ['', f'Median stop distance: {tr.stop_pct.median():.1f}% of entry. Median shares at 2% risk: {int(lg.shares.median())}.']
+    tr.to_csv(os.path.join(OUT, 'trades_final.csv'), index=False)
+    open(os.path.join(OUT, 'final.md'), 'w').write('\n'.join(lines))
+    print('\n'.join(lines))
+    print('\nWritten: research/out/final.md and research/out/trades_final.csv')
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -536,5 +659,9 @@ if __name__ == '__main__':
     nw.add_argument('--per-min', type=float, default=5)
     sub.add_parser('test')
     sub.add_parser('grid')
+    sub.add_parser('support')
+    fi = sub.add_parser('final')
+    fi.add_argument('--from', dest='date_from', help='first date, e.g. 2025-01-01')
+    fi.add_argument('--to', dest='date_to', help='last date, e.g. 2025-12-24')
     a = ap.parse_args()
-    {'download': download, 'news': news_dl, 'test': test, 'grid': grid}[a.cmd](a)
+    {'download': download, 'news': news_dl, 'test': test, 'grid': grid, 'final': final, 'support': support}[a.cmd](a)
