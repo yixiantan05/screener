@@ -1,5 +1,5 @@
 {
- "built": "2026-12-25T15:00-05:00",
+ "built": "2026-12-28T17:01-05:00",
  "session": "market open",
  "rules": {
   "min_price": 2.0,
@@ -8,105 +8,1517 @@
   "min_rvol": 5.0,
   "max_float": 20000000.0
  },
- "gappers": [],
- "momentum": [],
- "news": [],
+ "gappers": [
+  {
+   "ticker": "BDAI",
+   "price": 2.33,
+   "change": 76.5,
+   "gap": 1.7,
+   "volume": 83131861,
+   "rvol": 11548.5,
+   "high": 3.49,
+   "pct_of_high": 66.8,
+   "last_bar": "16:55",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "UCAR",
+   "price": 6.95,
+   "change": 71.6,
+   "gap": -1.7,
+   "volume": 2045878,
+   "rvol": 13.4,
+   "high": 8.07,
+   "pct_of_high": 86.1,
+   "last_bar": "17:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "BODI",
+   "price": 2.97,
+   "change": 51.3,
+   "gap": 6.9,
+   "volume": 2502773,
+   "rvol": 42.2,
+   "high": 3.08,
+   "pct_of_high": 96.6,
+   "last_bar": "16:55",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "FLX",
+   "price": 2.27,
+   "change": 38.4,
+   "gap": 1.8,
+   "volume": 177531,
+   "rvol": 2.4,
+   "high": 2.3,
+   "pct_of_high": 98.7,
+   "last_bar": "16:30",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "SPPL",
+   "price": 2.86,
+   "change": 34.3,
+   "gap": 41.5,
+   "volume": 34856185,
+   "rvol": 2785.5,
+   "high": 3.45,
+   "pct_of_high": 82.9,
+   "last_bar": "17:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "GVAI",
+   "price": 5.9,
+   "change": 32.3,
+   "gap": 1.1,
+   "volume": 953831,
+   "rvol": 17.4,
+   "high": 6.9,
+   "pct_of_high": 85.6,
+   "last_bar": "16:30",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "NFE",
+   "price": 5.61,
+   "change": 27.8,
+   "gap": 4.8,
+   "volume": 1628630,
+   "rvol": 4.0,
+   "high": 5.75,
+   "pct_of_high": 97.6,
+   "last_bar": "16:30",
+   "float": null,
+   "name": "",
+   "news": true,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": true,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "NMAD",
+   "price": 3.89,
+   "change": 25.1,
+   "gap": 1.0,
+   "volume": 930009,
+   "rvol": 5.2,
+   "high": 3.9,
+   "pct_of_high": 99.8,
+   "last_bar": "16:45",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "AOMC",
+   "price": 13.47,
+   "change": 24.1,
+   "gap": 1.6,
+   "volume": 210598,
+   "rvol": 1.7,
+   "high": 13.8,
+   "pct_of_high": 97.6,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "CRML",
+   "price": 3.64,
+   "change": 23.8,
+   "gap": 13.9,
+   "volume": 207822382,
+   "rvol": 5.9,
+   "high": 3.85,
+   "pct_of_high": 94.6,
+   "last_bar": "17:00",
+   "float": null,
+   "name": "",
+   "news": true,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": true,
+    "float": false
+   },
+   "score": 4
+  },
+  {
+   "ticker": "EHGO",
+   "price": 4.22,
+   "change": 22.7,
+   "gap": 26.0,
+   "volume": 18079847,
+   "rvol": 0.9,
+   "high": 5.4,
+   "pct_of_high": 78.1,
+   "last_bar": "16:55",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "BMMX",
+   "price": 3.13,
+   "change": 20.4,
+   "gap": 5.0,
+   "volume": 8111,
+   "rvol": 1.5,
+   "high": 3.13,
+   "pct_of_high": 100.0,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "TMC",
+   "price": 2.6,
+   "change": 19.8,
+   "gap": 4.1,
+   "volume": 16556390,
+   "rvol": 1.6,
+   "high": 2.62,
+   "pct_of_high": 99.2,
+   "last_bar": "17:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "LXEH",
+   "price": 2.52,
+   "change": 19.4,
+   "gap": 0.5,
+   "volume": 1737150,
+   "rvol": 3.6,
+   "high": 2.6,
+   "pct_of_high": 96.9,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "SGLY",
+   "price": 5.05,
+   "change": 19.1,
+   "gap": 5.9,
+   "volume": 2113799,
+   "rvol": 0.3,
+   "high": 5.3,
+   "pct_of_high": 95.3,
+   "last_bar": "16:56",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "CSAI",
+   "price": 2.51,
+   "change": 18.4,
+   "gap": 0.0,
+   "volume": 3251706,
+   "rvol": 0.4,
+   "high": 2.77,
+   "pct_of_high": 90.6,
+   "last_bar": "16:55",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "CIGL",
+   "price": 5.91,
+   "change": 18.2,
+   "gap": 2.0,
+   "volume": 23221,
+   "rvol": 0.3,
+   "high": 5.98,
+   "pct_of_high": 98.8,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "NVA",
+   "price": 3.45,
+   "change": 17.5,
+   "gap": 0.7,
+   "volume": 1037831,
+   "rvol": 1.9,
+   "high": 3.48,
+   "pct_of_high": 99.3,
+   "last_bar": "16:35",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "AREC",
+   "price": 2.1,
+   "change": 17.3,
+   "gap": 2.8,
+   "volume": 5381210,
+   "rvol": 1.6,
+   "high": 2.12,
+   "pct_of_high": 98.8,
+   "last_bar": "16:52",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "BMGL",
+   "price": 3.46,
+   "change": 17.3,
+   "gap": -6.4,
+   "volume": 49785,
+   "rvol": 3.1,
+   "high": 3.98,
+   "pct_of_high": 86.9,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "LBGJ",
+   "price": 6.1,
+   "change": 15.7,
+   "gap": 0.6,
+   "volume": 199788,
+   "rvol": 2.2,
+   "high": 6.12,
+   "pct_of_high": 99.7,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "GFUZ",
+   "price": 5.48,
+   "change": 15.6,
+   "gap": 5.3,
+   "volume": 407229,
+   "rvol": 1.8,
+   "high": 5.8,
+   "pct_of_high": 94.5,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "NLST",
+   "price": 6.15,
+   "change": 15.1,
+   "gap": -2.4,
+   "volume": 7366397,
+   "rvol": 5.5,
+   "high": 6.32,
+   "pct_of_high": 97.2,
+   "last_bar": "16:55",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "BPACU",
+   "price": 12.3,
+   "change": 15.0,
+   "gap": 28.7,
+   "volume": 4344,
+   "rvol": 1.0,
+   "high": 14.52,
+   "pct_of_high": 84.7,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "CAN",
+   "price": 2.03,
+   "change": 14.7,
+   "gap": -4.5,
+   "volume": 1549610,
+   "rvol": 1.4,
+   "high": 2.18,
+   "pct_of_high": 93.2,
+   "last_bar": "16:44",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "FLD",
+   "price": 11.22,
+   "change": 14.5,
+   "gap": -1.4,
+   "volume": 123857,
+   "rvol": 0.0,
+   "high": 13.44,
+   "pct_of_high": 83.5,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "USAR",
+   "price": 6.98,
+   "change": 14.5,
+   "gap": 10.3,
+   "volume": 270402710,
+   "rvol": 3.9,
+   "high": 7.15,
+   "pct_of_high": 97.6,
+   "last_bar": "17:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "BALY",
+   "price": 7.99,
+   "change": 14.3,
+   "gap": -0.9,
+   "volume": 176235,
+   "rvol": 2.6,
+   "high": 8.4,
+   "pct_of_high": 95.1,
+   "last_bar": "16:05",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "UAMY",
+   "price": 3.13,
+   "change": 14.2,
+   "gap": 8.4,
+   "volume": 24258528,
+   "rvol": 1.5,
+   "high": 3.21,
+   "pct_of_high": 97.5,
+   "last_bar": "16:55",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "BVC",
+   "price": 3.14,
+   "change": 14.0,
+   "gap": -12.5,
+   "volume": 11738,
+   "rvol": 0.3,
+   "high": 3.33,
+   "pct_of_high": 94.4,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "TZOO",
+   "price": 7.24,
+   "change": 14.0,
+   "gap": 5.5,
+   "volume": 155319,
+   "rvol": 4.2,
+   "high": 7.24,
+   "pct_of_high": 100.0,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "HCWB",
+   "price": 2.14,
+   "change": 13.8,
+   "gap": 6.4,
+   "volume": 420500,
+   "rvol": 3.8,
+   "high": 2.33,
+   "pct_of_high": 91.8,
+   "last_bar": "16:20",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "VELO",
+   "price": 2.84,
+   "change": 13.7,
+   "gap": 1.2,
+   "volume": 2635637,
+   "rvol": 1.4,
+   "high": 2.87,
+   "pct_of_high": 99.1,
+   "last_bar": "16:51",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "BUUU",
+   "price": 4.23,
+   "change": 12.8,
+   "gap": 1.6,
+   "volume": 182562,
+   "rvol": 0.8,
+   "high": 4.24,
+   "pct_of_high": 99.6,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "TCRT",
+   "price": 2.78,
+   "change": 12.6,
+   "gap": 3.2,
+   "volume": 117906,
+   "rvol": 4.8,
+   "high": 2.8,
+   "pct_of_high": 99.3,
+   "last_bar": "16:35",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "TSGB",
+   "price": 4.86,
+   "change": 12.5,
+   "gap": -0.2,
+   "volume": 30651,
+   "rvol": 1.0,
+   "high": 5.1,
+   "pct_of_high": 95.3,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "TSHA",
+   "price": 4.45,
+   "change": 12.4,
+   "gap": -1.0,
+   "volume": 4620547,
+   "rvol": 2.4,
+   "high": 4.45,
+   "pct_of_high": 100.0,
+   "last_bar": "16:15",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "EXOZ",
+   "price": 2.67,
+   "change": 12.2,
+   "gap": 17.6,
+   "volume": 2878,
+   "rvol": 0.3,
+   "high": 2.8,
+   "pct_of_high": 95.4,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "IGC",
+   "price": 2.6,
+   "change": 12.1,
+   "gap": -0.9,
+   "volume": 107258,
+   "rvol": 0.6,
+   "high": 2.64,
+   "pct_of_high": 98.4,
+   "last_bar": "16:20",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "MRDN",
+   "price": 5.07,
+   "change": 11.7,
+   "gap": -4.4,
+   "volume": 29974,
+   "rvol": 1.6,
+   "high": 5.35,
+   "pct_of_high": 94.8,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  }
+ ],
+ "momentum": [
+  {
+   "ticker": "BMMX",
+   "price": 3.13,
+   "change": 20.4,
+   "gap": 5.0,
+   "volume": 8111,
+   "rvol": 1.5,
+   "high": 3.13,
+   "pct_of_high": 100.0,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "TZOO",
+   "price": 7.24,
+   "change": 14.0,
+   "gap": 5.5,
+   "volume": 155319,
+   "rvol": 4.2,
+   "high": 7.24,
+   "pct_of_high": 100.0,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "TSHA",
+   "price": 4.45,
+   "change": 12.4,
+   "gap": -1.0,
+   "volume": 4620547,
+   "rvol": 2.4,
+   "high": 4.45,
+   "pct_of_high": 100.0,
+   "last_bar": "16:15",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "NMAD",
+   "price": 3.89,
+   "change": 25.1,
+   "gap": 1.0,
+   "volume": 930009,
+   "rvol": 5.2,
+   "high": 3.9,
+   "pct_of_high": 99.8,
+   "last_bar": "16:45",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "LBGJ",
+   "price": 6.1,
+   "change": 15.7,
+   "gap": 0.6,
+   "volume": 199788,
+   "rvol": 2.2,
+   "high": 6.12,
+   "pct_of_high": 99.7,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "BUUU",
+   "price": 4.23,
+   "change": 12.8,
+   "gap": 1.6,
+   "volume": 182562,
+   "rvol": 0.8,
+   "high": 4.24,
+   "pct_of_high": 99.6,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "NVA",
+   "price": 3.45,
+   "change": 17.5,
+   "gap": 0.7,
+   "volume": 1037831,
+   "rvol": 1.9,
+   "high": 3.48,
+   "pct_of_high": 99.3,
+   "last_bar": "16:35",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "TCRT",
+   "price": 2.78,
+   "change": 12.6,
+   "gap": 3.2,
+   "volume": 117906,
+   "rvol": 4.8,
+   "high": 2.8,
+   "pct_of_high": 99.3,
+   "last_bar": "16:35",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "TMC",
+   "price": 2.6,
+   "change": 19.8,
+   "gap": 4.1,
+   "volume": 16556390,
+   "rvol": 1.6,
+   "high": 2.62,
+   "pct_of_high": 99.2,
+   "last_bar": "17:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "VELO",
+   "price": 2.84,
+   "change": 13.7,
+   "gap": 1.2,
+   "volume": 2635637,
+   "rvol": 1.4,
+   "high": 2.87,
+   "pct_of_high": 99.1,
+   "last_bar": "16:51",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "CIGL",
+   "price": 5.91,
+   "change": 18.2,
+   "gap": 2.0,
+   "volume": 23221,
+   "rvol": 0.3,
+   "high": 5.98,
+   "pct_of_high": 98.8,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "AREC",
+   "price": 2.1,
+   "change": 17.3,
+   "gap": 2.8,
+   "volume": 5381210,
+   "rvol": 1.6,
+   "high": 2.12,
+   "pct_of_high": 98.8,
+   "last_bar": "16:52",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "FLX",
+   "price": 2.27,
+   "change": 38.4,
+   "gap": 1.8,
+   "volume": 177531,
+   "rvol": 2.4,
+   "high": 2.3,
+   "pct_of_high": 98.7,
+   "last_bar": "16:30",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "IGC",
+   "price": 2.6,
+   "change": 12.1,
+   "gap": -0.9,
+   "volume": 107258,
+   "rvol": 0.6,
+   "high": 2.64,
+   "pct_of_high": 98.4,
+   "last_bar": "16:20",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "NFE",
+   "price": 5.61,
+   "change": 27.8,
+   "gap": 4.8,
+   "volume": 1628630,
+   "rvol": 4.0,
+   "high": 5.75,
+   "pct_of_high": 97.6,
+   "last_bar": "16:30",
+   "float": null,
+   "name": "",
+   "news": true,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": true,
+    "float": false
+   },
+   "score": 3
+  },
+  {
+   "ticker": "AOMC",
+   "price": 13.47,
+   "change": 24.1,
+   "gap": 1.6,
+   "volume": 210598,
+   "rvol": 1.7,
+   "high": 13.8,
+   "pct_of_high": 97.6,
+   "last_bar": "16:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "USAR",
+   "price": 6.98,
+   "change": 14.5,
+   "gap": 10.3,
+   "volume": 270402710,
+   "rvol": 3.9,
+   "high": 7.15,
+   "pct_of_high": 97.6,
+   "last_bar": "17:00",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "UAMY",
+   "price": 3.13,
+   "change": 14.2,
+   "gap": 8.4,
+   "volume": 24258528,
+   "rvol": 1.5,
+   "high": 3.21,
+   "pct_of_high": 97.5,
+   "last_bar": "16:55",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": false,
+    "news": false,
+    "float": false
+   },
+   "score": 2
+  },
+  {
+   "ticker": "NLST",
+   "price": 6.15,
+   "change": 15.1,
+   "gap": -2.4,
+   "volume": 7366397,
+   "rvol": 5.5,
+   "high": 6.32,
+   "pct_of_high": 97.2,
+   "last_bar": "16:55",
+   "float": null,
+   "name": "",
+   "news": false,
+   "pillars": {
+    "price": true,
+    "change": true,
+    "rvol": true,
+    "news": false,
+    "float": false
+   },
+   "score": 3
+  }
+ ],
+ "news": [
+  {
+   "ticker": "CRML",
+   "tag": "Top gapper",
+   "title": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
+   "url": "https://247wallst.com/investing/etf/2026/12/28/usa-rare-earth-surges-30-in-five-trading-sessions-as-china-weighs-export-restrictions-the-rare-earths-ex-china-etf-gains-12/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-28T17:23:48+00:00",
+   "summary": "A single report about a policy Beijing hasn't yet decided on sent rare earth stocks racing over the holidays. One small theme fund quietly rode the wave, and its hidden concentration could surprise anyone who owns it."
+  },
+  {
+   "ticker": "CRML",
+   "tag": "Top gapper",
+   "title": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+   "url": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html",
+   "source": "Yahoo Finance",
+   "time": "2026-12-28T17:08:11+00:00",
+   "summary": "Rare earth stocks jumped again on China's threats, but history says those rallies rarely last."
+  },
+  {
+   "ticker": "NFE",
+   "tag": "Top gapper",
+   "title": "New Fortress Energy stock jumps as FLNG 1 resumes LNG output",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/fortress-energy-stock-jumps-flng-152038765.html",
+   "source": "Investing.com",
+   "time": "2026-12-28T15:20:38+00:00",
+   "summary": "Investing.com -- New Fortress Energy LLC (NASDAQ:NFE) stock rose 15% on Monday after the company announced that its FLNG 1 floating liquefaction facility offshore Altamira, Mexico, has returned to service."
+  }
+ ],
  "halts": [
   {
-   "ticker": "VRNS",
-   "time": "16:50:00.000",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "RIBBU",
+   "time": "15:58:00.040",
+   "reason": "LUDP",
+   "resume": "16:00:00"
   },
   {
-   "ticker": "SMTI",
-   "time": "16:50:00.000",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "TDTH",
+   "time": "15:51:57.156",
+   "reason": "LUDP",
+   "resume": "16:00:00"
   },
   {
-   "ticker": "SLND.W",
-   "time": "16:06:50.010",
-   "reason": "H11",
-   "resume": ""
+   "ticker": "VMAR",
+   "time": "15:47:53.533",
+   "reason": "LUDP",
+   "resume": "16:00:00"
   },
   {
-   "ticker": "NCTY",
-   "time": "10:12:04.560",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "SVAQU",
+   "time": "14:38:23.420",
+   "reason": "LUDP",
+   "resume": "14:43:23"
   },
   {
-   "ticker": "TANH",
-   "time": "10:12:04.443",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "SVAQU",
+   "time": "14:32:54.390",
+   "reason": "LUDP",
+   "resume": "14:37:54"
   },
   {
-   "ticker": "CNEY",
-   "time": "09:12:38.060",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "DPU",
+   "time": "13:37:51.756",
+   "reason": "LUDP",
+   "resume": "13:42:51"
   },
   {
-   "ticker": "MGN",
-   "time": "19:50:00.000",
-   "reason": "H10",
-   "resume": ""
+   "ticker": "DPU",
+   "time": "13:27:11.933",
+   "reason": "LUDP",
+   "resume": "13:32:11"
   },
   {
-   "ticker": "TJGC",
-   "time": "19:50:00.000",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "QH",
+   "time": "13:19:53.770",
+   "reason": "LUDP",
+   "resume": "13:24:53"
   },
   {
-   "ticker": "HCHL",
-   "time": "19:50:00.000",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "FBYDP",
+   "time": "13:07:47.086",
+   "reason": "LUDP",
+   "resume": "13:12:47"
   },
   {
-   "ticker": "MAGH",
-   "time": "19:50:00",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "BPAC",
+   "time": "12:53:45.903",
+   "reason": "LUDP",
+   "resume": "12:58:45"
   },
   {
-   "ticker": "PC",
-   "time": "19:50:00",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "DPU",
+   "time": "12:37:07.226",
+   "reason": "LUDP",
+   "resume": "12:42:07"
   },
   {
-   "ticker": "EFTY",
-   "time": "19:50:00",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "TDTH",
+   "time": "12:31:51.896",
+   "reason": "LUDP",
+   "resume": "12:41:51"
   },
   {
-   "ticker": "UCFI",
-   "time": "11:28:10.000",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "TDTH",
+   "time": "12:19:07.636",
+   "reason": "LUDP",
+   "resume": "12:29:07"
   },
   {
-   "ticker": "UCFIW",
-   "time": "11:28:10.000",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "DPU",
+   "time": "12:17:42.093",
+   "reason": "LUDP",
+   "resume": "12:27:42"
   },
   {
-   "ticker": "OST",
-   "time": "12:24:23",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "MWHS",
+   "time": "12:12:59.090",
+   "reason": "M",
+   "resume": "12:22:59"
   },
   {
-   "ticker": "SVA",
-   "time": "16:02:01",
-   "reason": "T12",
-   "resume": ""
+   "ticker": "UCAR",
+   "time": "12:11:16.443",
+   "reason": "LUDP",
+   "resume": "12:21:16"
+  },
+  {
+   "ticker": "DPU",
+   "time": "12:06:51.660",
+   "reason": "LUDP",
+   "resume": "12:11:51"
+  },
+  {
+   "ticker": "VEEE",
+   "time": "12:03:46.653",
+   "reason": "LUDP",
+   "resume": "12:08:46"
+  },
+  {
+   "ticker": "FLD",
+   "time": "11:58:28.220",
+   "reason": "LUDP",
+   "resume": "12:03:28"
+  },
+  {
+   "ticker": "CURX",
+   "time": "11:56:17.053",
+   "reason": "LUDP",
+   "resume": "12:01:17"
+  },
+  {
+   "ticker": "DPU",
+   "time": "11:33:09.423",
+   "reason": "LUDP",
+   "resume": "11:38:09"
+  },
+  {
+   "ticker": "BIII=",
+   "time": "11:29:20.350",
+   "reason": "M",
+   "resume": "11:34:20"
+  },
+  {
+   "ticker": "TDTH",
+   "time": "11:28:56.320",
+   "reason": "LUDP",
+   "resume": "11:38:56"
+  },
+  {
+   "ticker": "DPU",
+   "time": "11:22:38.136",
+   "reason": "LUDP",
+   "resume": "11:32:38"
+  },
+  {
+   "ticker": "TDTH",
+   "time": "11:12:59.190",
+   "reason": "LUDP",
+   "resume": "11:17:59"
+  },
+  {
+   "ticker": "DPU",
+   "time": "11:11:45.740",
+   "reason": "LUDP",
+   "resume": "11:21:45"
+  },
+  {
+   "ticker": "PW",
+   "time": "11:09:33.483",
+   "reason": "M",
+   "resume": "11:14:33"
+  },
+  {
+   "ticker": "SXTC",
+   "time": "10:52:50.590",
+   "reason": "LUDP",
+   "resume": "10:57:50"
+  },
+  {
+   "ticker": "HCACU",
+   "time": "10:41:08.400",
+   "reason": "LUDP",
+   "resume": "10:46:08"
+  },
+  {
+   "ticker": "GLU-A",
+   "time": "10:20:26.260",
+   "reason": "M",
+   "resume": "10:50:26"
   }
  ]
 }
