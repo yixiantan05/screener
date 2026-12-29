@@ -1,6 +1,78 @@
 {
- "built": "2026-12-29T13:16+00:00",
+ "built": "2026-12-29T15:05+00:00",
  "items": [
+  {
+   "ticker": "MP",
+   "tag": "Waiting",
+   "title": "USA Rare Earth Is Up 7% Today and 43% in a Week on China Export Fears. What Will It Take to Get USAR Stock Back to $12?",
+   "url": "https://247wallst.com/investing/2026/12/29/usa-rare-earth-is-up-7-today-and-43-in-a-week-on-china-export-fears-what-will-it-take-to-get-usar-stock-back-to-12/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-29T14:51:59+00:00",
+   "summary": "Beijing has threatened retaliation over new U.S. chip controls, and one rare earth stock sits squarely on China's export control list. A rally this sharp leaves bulls cheering and bears pointing to the numbers underneath it."
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "Cathie Wood\u2019s Forgotten Fund Is Crushing the Nasdaq",
+   "url": "https://247wallst.com/investing/2026/12/29/cathie-woods-forgotten-fund-is-crushing-the-nasdaq/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-29T14:33:37+00:00",
+   "summary": "While Cathie Wood's flagship fund sputters, a smaller genomics sibling has quietly outrun the market on the back of a few tiny AI-driven stocks. Its past, its valuation, and its biggest winners now tell a more complicated story."
+  },
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
+   "url": "https://247wallst.com/investing/2026/12/29/sp-500-today-what-investors-need-to-know-before-the-stock-market-opens-4/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-29T14:28:57+00:00",
+   "summary": "Money keeps fleeing tech just as a new chip export law lands, while a surprisingly calm VIX hides a deeper shift underneath. Before the final week of 2026 unfolds, find out who is quietly winning and why."
+  },
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "VIX Today: What Wall Street\u2019s Fear Gauge Is Telling Investors Before the Opening Bell",
+   "url": "https://247wallst.com/investing/2026/12/29/vix-today-what-wall-streets-fear-gauge-is-telling-investors-before-the-opening-bell/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-29T14:25:09+00:00",
+   "summary": "Fear drained out of Wall Street in just two weeks, and a holiday-thinned market now faces an afternoon Fed release that could test whether the calm is real. Options traders are watching one threshold closely."
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
+   "url": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-29T14:18:57+00:00",
+   "summary": "Nvidia is dragging the indexes into the final week of the year, yet one sector keeps pulling in buyers while the fear gauge sleeps. Find out who is quietly winning as Washington keeps chip stocks guessing."
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "Exchange-Traded Funds, Equity Futures Lower Pre-Bell Tuesday as Traders Assess Cuba Developments",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-134109778.html",
+   "source": "MT Newswires",
+   "time": "2026-12-29T13:41:09+00:00",
+   "summary": "The broad market exchange-traded fund SPDR S&P 500 ETF Trust (SPY) was down 0.03% and the actively t"
+  },
+  {
+   "ticker": "MP",
+   "tag": "Waiting",
+   "title": "Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price",
+   "url": "https://247wallst.com/investing/2026/12/29/critical-metals-plummeted-50-in-2026-multiple-analysts-expect-it-to-double-with-one-predicting-it-triples-in-price/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-29T13:27:07+00:00",
+   "summary": "Analysts see a Greenland rare earth deposit as a ticket back to double-digit prices, yet the company has no revenue, a going-concern warning, and a mine years from producing ore. What would it take to close that gap?"
+  },
+  {
+   "ticker": "XNDU",
+   "tag": "Waiting",
+   "title": "Canadian Stock Market Today: TSX Futures Flat As Traders Price Fed January Hike",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/canadian-stock-market-today-tsx-130650759.html",
+   "source": "Simply Wall St.",
+   "time": "2026-12-29T13:06:50+00:00",
+   "summary": "The Morning Bull - Canadian Market Morning Update Tuesday, 29 Dec 2026 Canadian stocks look set for a cautious open, with the dominant driver outside our borders. A sharply higher implied chance of a near term U.S. rate hike is setting the tone for risk appetite in Canada today. Markets now price an 89% probability of a U.S. Federal Reserve hike in January, and the U.S. 10 year yield holds at 5.04%. That pairing signals investors expect policy to stay tight, which typically leaves little room..."
+  },
   {
    "ticker": "SPY",
    "tag": "Market",
@@ -8,7 +80,7 @@
    "url": "https://247wallst.com/investing/2026/12/29/4-sp-500-healthcare-dividend-stocks-that-struggled-in-2026-and-can-rebound-in-2027/",
    "source": "24/7 Wall St.",
    "time": "2026-12-29T13:05:12+00:00",
-   "summary": "The broad market rose in 2026, but several large healthcare dividend stocks fell behind. The S&P 500 returned 8.24% from December 31, 2025, through December 29, 2026. Over the same stretch, Zoetis (NYSE:ZTS) lost 31.84%, Abbott Laboratories (NYSE:ABT) fell 11.9%, The Cigna Group (NYSE:CI) slipped 1.37%, and CVS Health (NYSE:CVS) gained only 3.64%. All four [\u2026]"
+   "summary": "While the S&P 500 climbed in 2026, four big healthcare payers of dividends stumbled, each for a different reason. One has a breakup plan, another a pet-owner problem. Which comeback looks strongest, and what could derail it?"
   },
   {
    "ticker": "MP",
@@ -20,60 +92,6 @@
    "summary": "Key TakeawaysUSA Rare Earth stock is up 33% in the past week on fears that China will cut off rare earths over a US chip-export bill. A ban would pay MP Materials first, since USA Rare Earth\u2019s magnet sales have barely started and rely on scarce inputs."
   },
   {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "Selling $500,000 Of Nvidia: Is Waiting Until January Worth $2,700?",
-   "url": "https://www.trefis.com/stock/nvda/articles/638569/selling-500-000-of-nvidia-is-waiting-until-january-worth-2-700/2026-12-29",
-   "source": "Trefis",
-   "time": "2026-12-29T12:25:26+00:00",
-   "summary": "You own Nvidia shares worth $500,000, and you want to sell them. You paid $100,000, years ago. So most of the money is gain, and the gain is taxed."
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "America's Trade Gap Hit A Record $163 Billion. Should You Sell Your S&P 500 Fund?",
-   "url": "https://www.trefis.com/stock/spy/articles/639481/america-s-trade-gap-hit-a-record-163-billion-should-you-sell-your-s-p-500-fund/2026-12-29",
-   "source": "Trefis",
-   "time": "2026-12-29T12:05:41+00:00",
-   "summary": "If you own an S&P 500 fund, this sounds bad. America imported $163 billion more goods than it exported in November, the widest gap on record. Wide gaps can push up interest rates, and that can hurt stocks. Is your money in danger? Not from this alone."
-  },
-  {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "$100,000 In Nasdaq Fund QQQ: $50,000 Of It Copies Your S&P 500 Fund",
-   "url": "https://www.trefis.com/stock/qqq/articles/639503/100-000-in-nasdaq-fund-qqq-50-000-of-it-copies-your-s-p-500-fund/2026-12-29",
-   "source": "Trefis",
-   "time": "2026-12-29T12:00:56+00:00",
-   "summary": "Say you have $1 million in VOO. It is a fund of the S&P 500, about 500 of the biggest US companies. Now you put $100,000 into QQQ, a fund of about 100 big companies on the Nasdaq exchange. What did you just buy."
-  },
-  {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "5 Dividend ETFs Beating the S&P 500 in 2026, With Higher Yields",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/5-dividend-etfs-beating-p-120000976.html",
-   "source": "Zacks",
-   "time": "2026-12-29T12:00:00+00:00",
-   "summary": "SCHD, VYM, LVHI, FDL and SPYD have topped the S&P 500 in 2026 while paying higher yields."
-  },
-  {
-   "ticker": "MP",
-   "tag": "Waiting",
-   "title": "What Could Send MP Materials Stock Higher?",
-   "url": "https://www.trefis.com/stock/mp/articles/639746/what-could-send-mp-materials-stock-higher/2026-12-29",
-   "source": "Trefis",
-   "time": "2026-12-29T11:35:23+00:00",
-   "summary": "MP Materials stock has lost about 23% over the past year, while the S&P 500 gained about 8%. Yet the company is building a business that could matter more than anything it sells today, and on its November 5 call management said the full earnings from it should become visible in 2028. So what is MP Materials building, and how far along is it."
-  },
-  {
-   "ticker": "LAES",
-   "tag": "Forming",
-   "title": "LAES Stock Rises Overnight: SEALSQ Commits $100M For US Expansion \u2014 \u20182027 Will Be A Defining Year\u2019 For Quantum-Secure World",
-   "url": "https://stocktwits.com/news-articles/markets/equity/laes-stock-sealsq-capital-us-comittment-quantum-technology/cNdwVL4RaO9",
-   "source": "Stocktwits",
-   "time": "2026-12-29T08:52:15+00:00",
-   "summary": "SEALSQ has pledged $150 million for 2027 expansion, including $100 million in U.S. operations."
-  },
-  {
    "ticker": "NLST",
    "tag": "Waiting",
    "title": "This Memory Underdog Has Crushed MU, WDC, DRAM In 2026 \u2014 Wall Street Sees Another 140% Upside",
@@ -81,15 +99,6 @@
    "source": "Stocktwits",
    "time": "2026-12-29T06:17:06+00:00",
    "summary": "Netlist is on track to post over 600% returns in 2026 and is eclipsing gains of major players, including Micron Technology and Western Digital."
-  },
-  {
-   "ticker": "MP",
-   "tag": "Waiting",
-   "title": "MP Materials Shares Slid Even Though Sales Rose",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-shares-slid-even-042121840.html",
-   "source": "Simply Wall St.",
-   "time": "2026-12-29T04:21:21+00:00",
-   "summary": "MP Materials has spent 2026 in the headlines for record output, new Pentagon support and a huge Texas magnet project, yet the market verdict over the year has been harsh. Investors who held MP Materials from the start of the year are down 23.4%, including dividends. If you had made that call off bullish forecasts of rapid revenue growth, rising margins and an 87.3x P/E by 2028, what exactly did that investment case miss or underweight? Narratives are how investors here put a case on the..."
   },
   {
    "ticker": "NLST",
@@ -101,15 +110,6 @@
    "summary": "Netlist\u2019s $600 million licensing agreement with the memory chip giant is set to transform its earnings."
   },
   {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "S&P 500, Nasdaq Futures Slip As Geopolitics Take Centerstage \u2014 BE, NVDA, ASML, AAPL, IONQ In Focus",
-   "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-futures-slip-as-geopolitics-take-centerstage-be-nvda-asml-aapl-ionq-in-focus/cNdwBrIRaaS",
-   "source": "Stocktwits",
-   "time": "2026-12-29T00:19:50+00:00",
-   "summary": "President Donald Trump on Monday directed targeted military strikes against Cuba"
-  },
-  {
    "ticker": "NLST",
    "tag": "Waiting",
    "title": "Netlist (NLST) Stock Looks Fully Priced As Earnings Face A Durability Test",
@@ -117,15 +117,6 @@
    "source": "Simply Wall St.",
    "time": "2026-12-29T00:11:03+00:00",
    "summary": "Netlist has delivered extremely strong share price gains over the past year, which puts a bright spotlight on what investors are paying for each dollar of its earnings. With the stock now trading at US$6.25, the central issue is whether that price can be squared with the profits the business is currently generating. The share price gain over the past year is very large, so anyone buying today is effectively betting that current earnings can support a very different valuation profile to a..."
-  },
-  {
-   "ticker": "NAVN",
-   "tag": "Waiting",
-   "title": "US Chip Controls Are at a Crossroads. Is Washington Ready for What's Next?",
-   "url": "https://finance.yahoo.com/video/us-chip-controls-are-at-a-crossroads-is-washington-ready-for-whats-next-225034759.html",
-   "source": "Yahoo Finance Video",
-   "time": "2026-12-28T22:50:34+00:00",
-   "summary": "Recursive self-denial: Deirdre Bosa breaks down why US tech controls are at a crossroads. Plus, new data suggest cybersecurity may not be fueling AI growth as we assumed. And stocks close lower as chip export controls and a US strike on Cuba weigh on sentiment, with more to digest on OpenAI's (OPAI.PVT) revenue problem. Joining the show are the CEOs of Eon.io and Axiom Math, Ramp's (RAMP.PVT) chief economist, and Navan (NAVN) CFO Aurelien Nolf."
   },
   {
    "ticker": "NUAI",
@@ -137,13 +128,31 @@
    "summary": "New Era Energy &amp; Digital has secured its first AI data center lease, a $5.2 billion, 15-year agreement covering 180 MW of IT capacity at its Texas Critical Data Centers\u2026"
   },
   {
-   "ticker": "LAES",
+   "ticker": "CRML",
    "tag": "Forming",
-   "title": "SEALSQ stock falls on $150M capital allocation plan for 2027",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/sealsq-stock-falls-150m-capital-140510920.html",
-   "source": "Investing.com",
-   "time": "2026-12-28T14:05:10+00:00",
-   "summary": "Investing.com -- Sealsq Corp (NASDAQ:LAES) stock fell 6.4% in premarket trading Monday after the company announced a $150 million capital allocation plan for 2027, earmarking $100 million for U.S. industrial expansion and $50 million for quantum-related investments and acquisitions."
+   "title": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
+   "url": "https://247wallst.com/investing/etf/2026/12/28/usa-rare-earth-surges-30-in-five-trading-sessions-as-china-weighs-export-restrictions-the-rare-earths-ex-china-etf-gains-12/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-28T17:23:48+00:00",
+   "summary": "A single report about a policy Beijing hasn't yet decided on sent rare earth stocks racing over the holidays. One small theme fund quietly rode the wave, and its hidden concentration could surprise anyone who owns it."
+  },
+  {
+   "ticker": "CRML",
+   "tag": "Forming",
+   "title": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+   "url": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html",
+   "source": "Yahoo Finance",
+   "time": "2026-12-28T17:08:11+00:00",
+   "summary": "Rare earth stocks jumped again on China's threats, but history says those rallies rarely last."
+  },
+  {
+   "ticker": "CRML",
+   "tag": "Forming",
+   "title": "BC-Most Active Stocks",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153026811.html",
+   "source": "Associated Press",
+   "time": "2026-12-28T15:30:26+00:00",
+   "summary": "NEW YORK (AP) \u2014 prices for the Nasdaq composite, NYSE and NYSE American listed most active stocks. Nasdaq most active stocks:Stock Name Volume High Low Last Change HUACHEN AI PKG MGMT TECHN."
   },
   {
    "ticker": "NUAI",
@@ -164,15 +173,6 @@
    "summary": "Xanadu Quantum Technologies Ltd. (NASDAQ:XNDU) is one of the 10 Stocks Investors Are Buying in this Santa Claus Rally. Xanadu Quantum snapped a three-day losing streak on Thursday, jumping 12.42 percent to close at $3.53 apiece, as investors resorted to bargain-hunting to take advantage of a 15-percent slide. The jump can also be supported by [\u2026]"
   },
   {
-   "ticker": "KODK",
-   "tag": "Forming",
-   "title": "Why investors are suddenly obsessed with 2 century-old analog brands",
-   "url": "https://www.foxbusiness.com/technology/why-investors-suddenly-obsessed-2-century-old-analog-brands",
-   "source": "Fox Business",
-   "time": "2026-12-24T20:31:47+00:00",
-   "summary": "Retail investors pile into Xerox and Eastman Kodak Company shares as cyberattack fears fuel bets on paper records and microfilm backups."
-  },
-  {
    "ticker": "NUAI",
    "tag": "Waiting",
    "title": "Roth Capital, Alliance Global Raise New Era Energy & Digital Price Targets After $5.2B AI Lease Deal \u2014 Here's What The Analysts Say",
@@ -191,24 +191,6 @@
    "summary": "The Morning Bull - Canadian Market Morning Update Thursday, 24 Dec 2026 Canadian equities look set for a mildly positive open, with S&P/TSX 60 futures drifting higher alongside firm U.S. contracts. The single driver today is U.S. inflation data and what it implies for future interest rates. November core PCE, the U.S. Federal Reserve\u2019s preferred inflation gauge, rose 0.2% month over month, easing from October\u2019s 0.3%. At the same time, the U.S. 10 year Treasury yield sits near 5.03%, keeping..."
   },
   {
-   "ticker": "KODK",
-   "tag": "Forming",
-   "title": "The 3 Biggest Takeaways From Eastman Kodak's Latest Earnings",
-   "url": "https://www.fool.com/earnings/takeaways/2026/12/23/the-3-biggest-takeaways-from-eastman-kodak-s-latest-earnings/",
-   "source": "Motley Fool",
-   "time": "2026-12-23T18:50:01+00:00",
-   "summary": "Kodak\u2019s print revenue declined in Q3, but rose 4% year to date; management remains committed to being the last manufacturer standing in printing plates."
-  },
-  {
-   "ticker": "KODK",
-   "tag": "Forming",
-   "title": "Xerox Stock Is Up 127% in 4 Days as AI Hackers Make Paper Cool Again",
-   "url": "https://247wallst.com/investing/2026/12/23/xerox-stock-is-up-127-in-4-days-as-ai-hackers-make-paper-cool-again/",
-   "source": "24/7 Wall St.",
-   "time": "2026-12-23T18:32:49+00:00",
-   "summary": "Traders are betting executives are printing phone lists to survive AI cyberattacks, but Xerox has confirmed no such demand. With nearly half its float sold short and a mountain of debt, who is really driving this run?"
-  },
-  {
    "ticker": "SMHI",
    "tag": "Waiting",
    "title": "Seacor Marine (SMHI) is a Great Momentum Stock: Should You Buy?",
@@ -216,6 +198,15 @@
    "source": "Zacks",
    "time": "2026-12-23T16:00:05+00:00",
    "summary": "Does Seacor Marine (SMHI) have what it takes to be a top stock pick for momentum investors? Let's find out."
+  },
+  {
+   "ticker": "ALOY",
+   "tag": "Forming",
+   "title": "Rare Earth Stocks to Watch If China Tightens Supply Again",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-watch-china-100709534.html",
+   "source": "Simply Wall St.",
+   "time": "2026-12-23T10:07:09+00:00",
+   "summary": "Rare earths suddenly sit at the fault line of the US China tech clash, and that matters far beyond metal markets. If China tightens exports, the scramble for non Chinese supply could reshape how advanced manufacturing and semiconductors source critical materials, rewarding some stocks and sidelining others. This article walks through three rare earth exposed companies from our screener, and explores how this potential reset might affect their risk and opportunity. The three rare earth exposed..."
   }
  ]
 }
