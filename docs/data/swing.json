@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-28",
- "built": "2026-12-29T04:31+00:00",
+ "built": "2026-12-29T13:16+00:00",
  "market": "QQQ",
  "market_uptrend": true,
  "scanned": 2576,
@@ -1758,7 +1758,7 @@
    "small_caps": {
     "stocks": 126,
     "breadth": 40,
-    "r20": 2.98,
+    "r20": 2.45,
     "subs": [
      {
       "name": "Mining & Quarrying of Nonmetallic Minerals (No Fuels)",
@@ -1839,7 +1839,12 @@
         "r20": 13.81
        }
       ],
-      "on_lists": []
+      "on_lists": [
+       {
+        "ticker": "SMHI",
+        "list": "Waiting"
+       }
+      ]
      },
      {
       "name": "Oilfield services",
@@ -1984,17 +1989,12 @@
      {
       "name": "Other",
       "n": 12,
-      "r5": 1.72,
-      "r20": 1.55,
-      "r60": -7.02,
-      "breadth": 42,
+      "r5": 1.11,
+      "r20": 0.66,
+      "r60": -10.68,
+      "breadth": 33,
       "state": "Mixed",
       "leaders": [
-       {
-        "ticker": "VUECF",
-        "name": "Verdera Energy Corp",
-        "r20": 37.35
-       },
        {
         "ticker": "BOOM",
         "name": "Dmc Global Inc",
@@ -2004,6 +2004,11 @@
         "ticker": "FPS",
         "name": "Forgent Power Solutions Inc.",
         "r20": 20.75
+       },
+       {
+        "ticker": "EE",
+        "name": "Excelerate Energy Class A",
+        "r20": 18.07
        }
       ],
       "on_lists": []
@@ -2834,7 +2839,12 @@
         "r20": 25.92
        }
       ],
-      "on_lists": []
+      "on_lists": [
+       {
+        "ticker": "NAVN",
+        "list": "Waiting"
+       }
+      ]
      }
     ]
    }
@@ -3241,7 +3251,12 @@
         "r20": 35.39
        }
       ],
-      "on_lists": []
+      "on_lists": [
+       {
+        "ticker": "ARTV",
+        "list": "Waiting"
+       }
+      ]
      },
      {
       "name": "Medicinal Chemicals and Botanical Products",
@@ -4202,7 +4217,12 @@
         "r20": 13.31
        }
       ],
-      "on_lists": []
+      "on_lists": [
+       {
+        "ticker": "PRM",
+        "list": "Waiting"
+       }
+      ]
      },
      {
       "name": "Mining & Quarrying of Nonmetallic Minerals (No Fuels)",
@@ -4304,6 +4324,7 @@
    "add_at": 7.69,
    "grade": "A",
    "risk_pct": 4.0,
+   "setup": "Bounce",
    "bounce_date": "2026-12-28",
    "trigger_above": 6.7,
    "need_volume": 634762,
@@ -4330,6 +4351,7 @@
    "add_at": 14.5,
    "grade": null,
    "risk_pct": null,
+   "setup": "Bounce",
    "bounce_date": "2026-12-23",
    "trigger_above": 12.95,
    "need_volume": 1231807,
@@ -4356,6 +4378,7 @@
    "add_at": 47.18,
    "grade": null,
    "risk_pct": null,
+   "setup": "Bounce",
    "bounce_date": "2026-12-24",
    "trigger_above": 41.9,
    "need_volume": 18969352,
@@ -4372,6 +4395,38 @@
    "earnings_days": 43
   },
   {
+   "ticker": "SMHI",
+   "close": 9.3,
+   "adx": 13.3,
+   "cvd": -169700.0,
+   "cvd_ok": false,
+   "setup": "Flag",
+   "bounce_date": "2026-12-28",
+   "trigger_above": 9.33,
+   "surge_date": "2026-12-15",
+   "flag_days": 8,
+   "flag_range_pct": 1.2,
+   "stop": 8.21,
+   "stop_pct": 12.0,
+   "swing_low": 9.22,
+   "target_3R": 12.69,
+   "add_at": 10.45,
+   "grade": null,
+   "risk_pct": null,
+   "need_volume": 708390,
+   "adx_ok": false,
+   "name": "Seacor Marine Holdings Inc",
+   "sector": "Energy",
+   "nsector": "Consumer Discretionary",
+   "core_sector": false,
+   "mcap": 251147879.0,
+   "sector_etf": "XLE",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-02-24",
+   "earnings_days": 42
+  },
+  {
    "ticker": "NLST",
    "close": 6.25,
    "adx": 12.7,
@@ -4384,6 +4439,7 @@
    "add_at": 7.47,
    "grade": null,
    "risk_pct": null,
+   "setup": "Bounce",
    "bounce_date": "2026-12-28",
    "trigger_above": 6.32,
    "need_volume": 3599917,
@@ -4412,6 +4468,7 @@
    "add_at": 3.89,
    "grade": null,
    "risk_pct": null,
+   "setup": "Bounce",
    "bounce_date": "2026-12-28",
    "trigger_above": 3.47,
    "need_volume": 14684400,
@@ -4440,6 +4497,7 @@
    "add_at": 23.95,
    "grade": null,
    "risk_pct": null,
+   "setup": "Bounce",
    "bounce_date": "2026-12-28",
    "trigger_above": 21.38,
    "need_volume": 530677,
@@ -4456,6 +4514,38 @@
    "earnings_days": 58
   },
   {
+   "ticker": "ARTV",
+   "close": 4.48,
+   "adx": 26.8,
+   "cvd": -285472.0,
+   "cvd_ok": false,
+   "setup": "Flag",
+   "bounce_date": "2026-12-28",
+   "trigger_above": 4.62,
+   "surge_date": "2026-12-11",
+   "flag_days": 10,
+   "flag_range_pct": 3.6,
+   "stop": 4.07,
+   "stop_pct": 12.0,
+   "swing_low": 4.46,
+   "target_3R": 6.28,
+   "add_at": 5.17,
+   "grade": null,
+   "risk_pct": null,
+   "need_volume": 2128492,
+   "adx_ok": false,
+   "name": "Artiva Biotherapeutics Inc",
+   "sector": "Health Care",
+   "nsector": "Health Care",
+   "core_sector": true,
+   "mcap": 224422874.0,
+   "sector_etf": "XLV",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-31",
+   "earnings_days": 67
+  },
+  {
    "ticker": "PRLD",
    "close": 4.45,
    "adx": 21.0,
@@ -4468,6 +4558,7 @@
    "add_at": 5.29,
    "grade": null,
    "risk_pct": null,
+   "setup": "Bounce",
    "bounce_date": "2026-12-28",
    "trigger_above": 4.64,
    "need_volume": 711682,
@@ -4496,6 +4587,7 @@
    "add_at": 7.79,
    "grade": null,
    "risk_pct": null,
+   "setup": "Bounce",
    "bounce_date": "2026-12-28",
    "trigger_above": 6.85,
    "need_volume": 673492,
@@ -4512,6 +4604,38 @@
    "earnings_days": 65
   },
   {
+   "ticker": "PRM",
+   "close": 30.65,
+   "adx": 21.1,
+   "cvd": -906609.0,
+   "cvd_ok": false,
+   "setup": "Flag",
+   "bounce_date": "2026-12-28",
+   "trigger_above": 32.5,
+   "surge_date": "2026-12-14",
+   "flag_days": 9,
+   "flag_range_pct": 10.3,
+   "stop": 28.6,
+   "stop_pct": 12.0,
+   "swing_low": 29.34,
+   "target_3R": 44.2,
+   "add_at": 36.4,
+   "grade": null,
+   "risk_pct": null,
+   "need_volume": 4872772,
+   "adx_ok": false,
+   "name": "Perimeter Group",
+   "sector": "Materials",
+   "nsector": "Industrials",
+   "core_sector": true,
+   "mcap": 4880255086.0,
+   "sector_etf": "XLB",
+   "sector_up": false,
+   "iwm_up": false,
+   "earnings": "2027-03-01",
+   "earnings_days": 45
+  },
+  {
    "ticker": "NUAI",
    "close": 5.35,
    "adx": 25.0,
@@ -4524,6 +4648,7 @@
    "add_at": 6.38,
    "grade": null,
    "risk_pct": null,
+   "setup": "Bounce",
    "bounce_date": "2026-12-28",
    "trigger_above": 5.7,
    "need_volume": 18160177,
@@ -4538,6 +4663,38 @@
    "iwm_up": false,
    "earnings": "2027-03-11",
    "earnings_days": 53
+  },
+  {
+   "ticker": "NAVN",
+   "close": 31.87,
+   "adx": 23.4,
+   "cvd": 326375.0,
+   "cvd_ok": true,
+   "setup": "Flag",
+   "bounce_date": "2026-12-23",
+   "trigger_above": 34.05,
+   "surge_date": "2026-12-09",
+   "flag_days": 10,
+   "flag_range_pct": 13.9,
+   "stop": 29.41,
+   "stop_pct": 13.6,
+   "swing_low": 29.561,
+   "target_3R": 47.96,
+   "add_at": 38.69,
+   "grade": null,
+   "risk_pct": null,
+   "need_volume": 7373602,
+   "adx_ok": false,
+   "name": "Navan Class A",
+   "sector": "Consumer Discretionary",
+   "nsector": "Technology",
+   "core_sector": true,
+   "mcap": 8390144611.0,
+   "sector_etf": "XLY",
+   "sector_up": true,
+   "iwm_up": false,
+   "earnings": "2027-03-24",
+   "earnings_days": 62
   }
  ],
  "FORMING": [
