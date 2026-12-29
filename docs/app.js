@@ -477,14 +477,20 @@ async function checkPage(s, tk) {
   const form = `<form id="ck" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px">
     <input name="t" value="${esc(tk)}" placeholder="Ticker, e.g. FENC" autocapitalize="characters" autocomplete="off" style="padding:10px;border-radius:8px;border:1px solid var(--btn);background:var(--bg);color:var(--text);width:180px;font:inherit;text-transform:uppercase">
     <button class="btn" type="submit" style="background:var(--accent);border-color:var(--accent);color:#fff">Check</button></form>`;
-  setTimeout(() => { const f = document.getElementById('ck'); if (f) { f.onsubmit = e => { e.preventDefault(); const v = f.t.value.toUpperCase().trim(); if (v) location.hash = '#/swing/check/' + encodeURIComponent(v); }; if (!tk) f.t.focus(); } }, 0);
+  setTimeout(() => { const f = document.getElementById('ck'); if (f && !tk) f.t.focus(); }, 0);
   const head = `<h1>Check a stock</h1><p class="muted">Type any ticker to see how many of your swing rules it passes, its chart, and the entry and stop if you bought at the next open. Data is from the last scan.</p>${form}`;
   if (!tk) return head;
   const ix = await load('lookup.json', true);
   if (!ix) return head + empty('Lookup data not built yet', 'It appears after the next swing scan.');
   if (!ix.stocks.includes(tk)) {
-    const mc = ix.outside[tk];
-    return head + empty(`${esc(tk)} isn't in the scan`, mc != null ? `Its market cap is about $${fx(mc, 2)}B, outside your $100M–10B rule, so the screener doesn't download it.` : 'It is not a US-listed common stock in the scan list, or it had no price data on the last scan.');
+    const o = ix.outside[tk];
+    if (!o) return head + empty(`${esc(tk)} isn't in the scan`, 'It is not a US-listed common stock (ETFs, funds, warrants and foreign listings are left out), or the ticker is mistyped.');
+    const [px, mc] = Array.isArray(o) ? o : [null, o];
+    const why = [];
+    if (px != null && (px < 2 || px > 50)) why.push(`its price ($${fx(px)}) is outside your $2–50 rule`);
+    if (mc != null && (mc < 0.1 || mc > 10)) why.push(`its market cap (about $${mc >= 1000 ? fx(mc / 1000, 2) + 'T' : fx(mc, 2) + 'B'}) is outside your $100M–10B rule`);
+    if (!why.length) why.push('it trades too little (under about $300k a day on the symbol list) or had no price data on the last scan');
+    return head + empty(`${esc(tk)} isn't in the scan`, `The screener skips it because ${why.join(' and ')}.`);
   }
   let c;
   try { const r = await fetch(`${LOOKUP_BASE}${encodeURIComponent(tk)}.json?d=${ix.as_of}`); if (!r.ok) throw new Error(r.status); c = await r.json(); }
@@ -520,6 +526,14 @@ async function checkPage(s, tk) {
   <aside class="side"><section class="card pad"><h2 style="margin-bottom:12px">Rule check</h2><ul class="checks">
     ${c.checks.map(([a, b, k]) => `<li><span>${esc(a)}</span><span class="${k}">${k === 'ok' ? '✓' : k === 'no' ? '✕' : k === 'wait' ? '…' : ''} ${esc(b)}</span></li>`).join('')}</ul></section>${plan}</aside></div>`;
 }
+
+// One submit handler for the Check box, so it keeps working after a result page is drawn
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'ck') return;
+  e.preventDefault();
+  const v = e.target.t.value.toUpperCase().trim();
+  if (v) location.hash = '#/swing/check/' + encodeURIComponent(v);
+});
 
 async function route() {
   const [, mode = 'swing', tab = mode === 'day' ? 'demo' : 'market', arg] = (location.hash || '#/swing/market').split('/');

@@ -16,6 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import screener as s
 from summarise import why_it_matters
 from universe import load_universe, industries, eligible, is_core
+import universe as U
+from zoneinfo import ZoneInfo
 import history as H
 
 INDEXES = {'QQQ': 'Nasdaq 100', 'SPY': 'S&P 500', 'IWM': 'Russell 2000'}
@@ -337,6 +339,12 @@ def main():
         prices = {t: d for t, d in prices.items() if d is not None}
     else:
         prices = s.download(tickers + extra)
+        # A run during US market hours would see an unfinished day: drop today's bar and use the last close
+        ny = dt.datetime.now(ZoneInfo('America/New_York'))
+        if ny.weekday() < 5 and ny.time() < dt.time(16, 15):
+            today = pd.Timestamp(ny.date())
+            prices = {t: d[d.date < today].reset_index(drop=True) for t, d in prices.items()}
+            print('US market still open: using the previous close')
     mkt = {t: prices.pop(t) for t in extra if t in prices}
     data_all = prices
     up, m = s.market_up(mkt[s.RULES['market']])
@@ -409,11 +417,14 @@ def main():
             json.dump(check_json(t, prices[t], card), open(os.path.join(look_dir, t + '.json'), 'w'), separators=(',', ':'))
         except Exception as e:
             print('lookup chart failed', t, e)
-    outside = {}
+    outside = {}   # ticker -> [price, market cap $B] for US stocks the scan skips, so the lookup page can say why
+    for t, (px, mc, dv) in U.ALL.items():
+        if t not in cards:
+            outside[t] = [None if pd.isna(px) else round(float(px), 2), None if pd.isna(mc) else round(float(mc) / 1e9, 2)]
     if 'MarketCap' in u_all:
         for t, mc in zip(u_all.Ticker, pd.to_numeric(u_all.MarketCap, errors='coerce')):
-            if t not in cards and not pd.isna(mc):
-                outside[t] = round(float(mc) / 1e9, 2)
+            if t not in cards and t not in outside and not pd.isna(mc):
+                outside[t] = [None, round(float(mc) / 1e9, 2)]
     json.dump(dict(as_of=str(last.date()), stocks=sorted(cards), outside=outside),
               open(os.path.join(a.out, 'lookup.json'), 'w'), separators=(',', ':'))
     subs = sub_sectors(prices, sectors, names, lists)
