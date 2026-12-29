@@ -120,6 +120,92 @@ def chart_json(tk, d, info, kind, name, market_up):
     return out
 
 
+RULE_NAMES = ['Price $2–50', 'US$1M+ traded a day', '200k+ shares a day', 'Market cap $100M–10B',
+              'Uptrend: above 50 SMA, 9 EMA > 21 EMA', 'Recent surge (3×, +10–25%)', 'Bounce or tight flag',
+              'ADX 30–50', 'CVD positive', 'Trigger: close above the high on 1.5× volume', 'QQQ uptrend', 'IWM uptrend']
+
+
+def rule_card(tk, d, up, iwm_up, mcap, hit):
+    """Every rule for one stock, pass (1) / fail (0) / waiting (2), plus the levels if you bought at the next open."""
+    r = s.RULES
+    d = s.indicators(d.copy()).reset_index(drop=True)
+    n = len(d) - 1
+    if n < 60:
+        return None
+    x = d.iloc[n]
+    c = float(x.close)
+    day = lambda i: pd.Timestamp(d.date.iat[i]).strftime('%-d %b')
+    rows = [[int(r['min_price'] <= c <= r['max_price']), f'{c:.2f}'],
+            [int(d.dvol20.iat[n - 1] >= r['min_dollar_vol']), f'${d.dvol20.iat[n - 1] / 1e6:.1f}M'],
+            [int(d.vol20.iat[n - 1] >= r['min_share_vol']), f'{d.vol20.iat[n - 1] / 1e3:,.0f}k'],
+            [int(mcap is not None and 100e6 <= mcap <= 10e9) if mcap is not None else 1, f'${mcap / 1e9:.2f}B' if mcap else 'Russell 2000'],
+            [int(c > x.sma50 and x.ema9 > x.ema21), f'{(c / x.sma50 - 1) * 100:+.1f}% vs 50 SMA']]
+    pattern, level, low, pidx = None, None, None, None
+    for back in (0, 1, 2):
+        b = n - back
+        if d.bounce.iat[b] and d.surge.iloc[max(0, b - r['surge_window']): b + 1].any():
+            hi = int(np.argmax(d.high.iloc[max(0, b - 15): b + 1].values)) + max(0, b - 15)
+            pattern, level, low, pidx = 'Bounce', float(d.high.iat[b]), float(d.low.iloc[hi: b + 1].min()), b
+            break
+        f = s.flag_at(d, b, r)
+        if f:
+            pattern, level, low, pidx = 'Flag', f['flag_high'], f['flag_low'], b
+            fsurge = f['surge_idx']
+            break
+    if pattern == 'Flag':
+        sv = [fsurge]
+    elif pattern == 'Bounce':
+        sv = [i for i in range(max(0, pidx - r['surge_window']), pidx + 1) if d.surge.iat[i]]
+    else:
+        sv = [i for i in range(max(0, n - r['surge_window']), n + 1) if d.surge.iat[i]]
+    rows.append([int(bool(sv)), f'{day(sv[-1])} +{d.ret.iat[sv[-1]] * 100:.1f}%' if sv else f"none in {r['surge_window']} days"])
+    if pattern == 'Bounce':
+        rows.append([1, f'Bounce {day(pidx)}'])
+    elif pattern == 'Flag':
+        rows.append([1, f'Flag to {day(pidx)}'])
+    else:
+        rows.append([0, f'{(c / x.ema9 - 1) * 100:+.1f}% vs 9 EMA'])
+    rows.append([int(r['adx_min'] <= x.adx <= r['adx_max']), f'{x.adx:.1f}'])
+    rows.append([int(x.cvd > 0), '–' if pd.isna(x.cvd) else f'{x.cvd:+,.0f}'])
+    trig = hit is not None and hit[0] == 'TRIGGERED'
+    rows.append([1 if trig else (2 if pattern else 0), 'today' if trig else (f'needs close > {level:.2f}' if pattern else 'no pattern yet')])
+    rows.append([int(bool(up)), 'yes' if up else 'no'])
+    rows.append([int(bool(iwm_up)), 'yes' if iwm_up else 'no'])
+    if low is None:   # no pattern: swing low since the highest high of the last 15 days
+        hi = int(np.argmax(d.high.iloc[n - 15: n + 1].values)) + n - 15
+        low = float(d.low.iloc[hi: n + 1].min())
+    stop = s.stop_price(low, c, r)
+    risk = c - stop
+    g = s.grade(float(x.adx), r)
+    mz = s.is_marubozu(x, r)
+    return dict(n=None, d=str(d.date.iat[n].date()), c=r2(c), s=hit[0] if hit else None, p=pattern, lv=r2(level),
+                pd=str(d.date.iat[pidx].date()) if pidx is not None else None,
+                r=rows, e=r2(c), st=r2(stop), sp=round(risk / c * 100, 1), a=r2(c + r['add_at_R'] * risk),
+                t3=r2(c + 3 * risk), g=g, mz=mz, rp=s.risk_for(g, mz and trig, r))
+
+
+def check_json(tk, d, card):
+    """Chart page data for the Check a stock tab: last 130 days, EMAs, markers, rule check and levels if bought now."""
+    d = s.indicators(d.copy()).reset_index(drop=True)
+    t = d.tail(130)
+    day = lambda v: str(pd.Timestamp(v).date())
+    marks = [dict(time=day(r.date), kind='surge') for r in t.itertuples() if r.surge]
+    if card.get('pd'):
+        marks.append(dict(time=card['pd'], kind='flag' if card['p'] == 'Flag' else 'bounce'))
+    code = {1: 'ok', 0: 'no', 2: 'wait'}
+    return dict(ticker=tk, name=card['n'], kind='check', close=card['c'], as_of=card['d'], state=card['s'],
+                score=sum(1 for x in card['r'] if x[0] == 1), total=len(card['r']),
+                candles=[dict(time=day(r.date), open=r2(r.open), high=r2(r.high), low=r2(r.low), close=r2(r.close),
+                              volume=int(r.volume)) for r in t.itertuples()],
+                lines={k: [dict(time=day(r.date), value=r2(getattr(r, k))) for r in t.itertuples() if not pd.isna(getattr(r, k))]
+                       for k in ('ema9', 'ema21', 'sma50')},
+                markers=marks,
+                checks=[[RULE_NAMES[i], x[1], code[x[0]]] for i, x in enumerate(card['r'])],
+                levels=dict(entry=card['e'], stop=card['st'], target=card['t3'], add_at=card['a'], grade=card['g'],
+                            risk_pct=card['rp'], setup=card['p'], marubozu=bool(card['mz'] and card['s'] == 'TRIGGERED'),
+                            trigger=card['lv'], label='Entry now'))
+
+
 def stock_stats(d):
     c = d.close
     if len(c) < 61:
@@ -231,6 +317,7 @@ def main():
     u = load_universe(root, 'r2k' if a.local else a.scope)
     u = u[~u.Ticker.isin(['nan', '-'])]
     n0 = len(u)
+    u_all = u.copy()
     u = eligible(u)
     print(f'universe: {n0} stocks, {len(u)} pass the market-cap rule')
     mcaps = dict(zip(u.Ticker, pd.to_numeric(u.get('MarketCap'), errors='coerce'))) if 'MarketCap' in u else {}
@@ -256,10 +343,12 @@ def main():
     last = m.date.iat[-1]
     res = {'TRIGGERED': [], 'WAITING': [], 'FORMING': []}
     data = {}
+    hits = {}
     for t, d in prices.items():
         if d['date'].iat[-1] != last:
             continue
         hit = s.check(t, d.copy())
+        hits[t] = hit
         if hit:
             hit[1]['name'] = names.get(t, t)
             hit[1]['sector'] = sectors.get(t, '')
@@ -297,6 +386,36 @@ def main():
             json.dump(cj, open(os.path.join(a.out, 'charts', info['ticker'] + '.json'), 'w'), separators=(',', ':'))
 
     lists = {x['ticker']: k.title() for k in res for x in res[k]}
+    # Lookup data: every scanned stock's rule check, for the "Check a stock" page
+    cards = {}
+    for t, d in prices.items():
+        if d['date'].iat[-1] != last:
+            continue
+        try:
+            mc = mcaps.get(t)
+            card = rule_card(t, d, up, iwm_up, None if mc is None or pd.isna(mc) else float(mc), hits.get(t))
+        except Exception as e:
+            card = None
+        if card:
+            card['n'] = names.get(t, t)
+            cards[t] = card
+    # Per-stock chart files go to lookup/ (not committed): the workflow force-pushes them to the lookup-data branch
+    look_dir = os.path.join(root, 'lookup')
+    os.makedirs(look_dir, exist_ok=True)
+    for f in glob.glob(os.path.join(look_dir, '*.json')):
+        os.remove(f)
+    for t, card in cards.items():
+        try:
+            json.dump(check_json(t, prices[t], card), open(os.path.join(look_dir, t + '.json'), 'w'), separators=(',', ':'))
+        except Exception as e:
+            print('lookup chart failed', t, e)
+    outside = {}
+    if 'MarketCap' in u_all:
+        for t, mc in zip(u_all.Ticker, pd.to_numeric(u_all.MarketCap, errors='coerce')):
+            if t not in cards and not pd.isna(mc):
+                outside[t] = round(float(mc) / 1e9, 2)
+    json.dump(dict(as_of=str(last.date()), stocks=sorted(cards), outside=outside),
+              open(os.path.join(a.out, 'lookup.json'), 'w'), separators=(',', ':'))
     subs = sub_sectors(prices, sectors, names, lists)
     idx = [dict(ticker=t, name=n, **trend(mkt[t])) for t, n in INDEXES.items() if t in mkt]
     sec = sorted([dict(ticker=t, name=n, **trend(mkt[t]), small_caps=subs.get(t)) for t, n in SECTORS.items() if t in mkt], key=lambda r: -(r['r20'] or 0))

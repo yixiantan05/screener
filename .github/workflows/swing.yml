@@ -30,6 +30,17 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python scripts/build_swing.py
+      - name: Publish lookup charts to the lookup-data branch
+        # One commit, force-pushed, so this branch never builds up history.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -d lookup ] || exit 0
+          cd lookup
+          git init -q -b lookup-data
+          git -c user.name=screener-bot -c user.email=screener-bot@users.noreply.github.com add -A
+          git -c user.name=screener-bot -c user.email=screener-bot@users.noreply.github.com commit -qm "Lookup charts $(date -u +%F)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" lookup-data
       - name: Save results
         run: |
           git config user.name "screener-bot"

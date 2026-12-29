@@ -19,10 +19,10 @@ const ago = iso => {
 const ACC_KEY = 'yx_account';
 function getAcct() { try { return JSON.parse(localStorage.getItem(ACC_KEY)) || {}; } catch (e) { return {}; } }
 function setAcct(v) { try { localStorage.setItem(ACC_KEY, JSON.stringify(v)); } catch (e) {} }
-function sizeFor(entry, stop, grade) {
+function sizeFor(entry, stop, grade, bonus) {
   const a = getAcct();
   if (!a.size || !(entry > stop)) return null;
-  const pct = grade === 'A' ? (a.pctA || 4) : (a.pctB || 2);
+  const pct = (grade === 'A' ? (a.pctA || 4) : (a.pctB || 2)) + (bonus ? 1 : 0);
   const risk = a.size * pct / 100, cap = Math.floor(a.size * 0.30 / entry);
   let sh = Math.floor(risk / (entry - stop)); const capped = sh > cap; sh = Math.min(sh, cap);
   return { sh, value: sh * entry, pct: sh * entry / a.size * 100, risk: sh * (entry - stop), capped };
@@ -51,7 +51,7 @@ const empty = (title, text) => `<div class="empty"><b>${title}</b><p>${text}</p>
 
 const SWING_TABS = s => [
   ['market', 'Market'], ['triggered', `Triggered (${s ? s.TRIGGERED.length : '–'})`], ['waiting', `Waiting (${s ? s.WAITING.length : '–'})`],
-  ['forming', `Forming (${s ? s.FORMING.length : '–'})`], ['sectors', 'Sectors'], ['news', 'News'], ['history', `History${s && s.history ? ` (${s.history.signals})` : ''}`]];
+  ['forming', `Forming (${s ? s.FORMING.length : '–'})`], ['sectors', 'Sectors'], ['check', 'Check a stock'], ['news', 'News'], ['history', `History${s && s.history ? ` (${s.history.signals})` : ''}`]];
 const DAY_TABS = [['demo', 'Demo replay'], ['gappers', 'Top gappers'], ['momentum', 'High-of-day momentum'], ['news', 'News & halts']];
 
 function header(mode, tab, s, d) {
@@ -252,7 +252,8 @@ function drawChart(c, tf) {
       : { time: m.time, position: 'belowBar', color: '#D29922', shape: 'arrowUp', text: m.kind === 'flag' ? 'Flag' : 'Bounce' }));
   }
   if (c.levels) {
-    cs.createPriceLine({ price: c.levels.entry, color: '#3FB950', lineStyle: 2, lineWidth: 1, title: 'Trigger' });
+    cs.createPriceLine({ price: c.levels.entry, color: '#3FB950', lineStyle: 2, lineWidth: 1, title: c.levels.label || 'Trigger' });
+    if (c.levels.trigger && Math.abs(c.levels.trigger - c.levels.entry) > 0.005) cs.createPriceLine({ price: c.levels.trigger, color: '#D29922', lineStyle: 2, lineWidth: 1, title: 'Trigger' });
     cs.createPriceLine({ price: c.levels.stop, color: '#F85149', lineStyle: 2, lineWidth: 1, title: 'Stop' });
   }
   chart.timeScale().setVisibleLogicalRange({ from: candles.length - (tf === 'W' ? 30 : 70), to: candles.length + 2 });
@@ -468,6 +469,58 @@ async function demoStock(ix, date, tk) {
 }
 
 /* ---------- router ---------- */
+const LOOKUP_BASE = location.hostname.endsWith('github.io')
+  ? `https://raw.githubusercontent.com/${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}/lookup-data/`
+  : 'lookup/';
+async function checkPage(s, tk) {
+  tk = (tk || '').toUpperCase().trim();
+  const form = `<form id="ck" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px">
+    <input name="t" value="${esc(tk)}" placeholder="Ticker, e.g. FENC" autocapitalize="characters" autocomplete="off" style="padding:10px;border-radius:8px;border:1px solid var(--btn);background:var(--bg);color:var(--text);width:180px;font:inherit;text-transform:uppercase">
+    <button class="btn" type="submit" style="background:var(--accent);border-color:var(--accent);color:#fff">Check</button></form>`;
+  setTimeout(() => { const f = document.getElementById('ck'); if (f) { f.onsubmit = e => { e.preventDefault(); const v = f.t.value.toUpperCase().trim(); if (v) location.hash = '#/swing/check/' + encodeURIComponent(v); }; if (!tk) f.t.focus(); } }, 0);
+  const head = `<h1>Check a stock</h1><p class="muted">Type any ticker to see how many of your swing rules it passes, its chart, and the entry and stop if you bought at the next open. Data is from the last scan.</p>${form}`;
+  if (!tk) return head;
+  const ix = await load('lookup.json', true);
+  if (!ix) return head + empty('Lookup data not built yet', 'It appears after the next swing scan.');
+  if (!ix.stocks.includes(tk)) {
+    const mc = ix.outside[tk];
+    return head + empty(`${esc(tk)} isn't in the scan`, mc != null ? `Its market cap is about $${fx(mc, 2)}B, outside your $100M–10B rule, so the screener doesn't download it.` : 'It is not a US-listed common stock in the scan list, or it had no price data on the last scan.');
+  }
+  let c;
+  try { const r = await fetch(`${LOOKUP_BASE}${encodeURIComponent(tk)}.json?d=${ix.as_of}`); if (!r.ok) throw new Error(r.status); c = await r.json(); }
+  catch (e) { return head + empty(`Couldn't load ${esc(tk)}`, 'The chart data may still be publishing after the scan. Try again in a few minutes.'); }
+  const L = c.levels, all = c.score === c.total;
+  const mk = (l, v, col) => `<div><span class="muted">${l}</span><b class="num" style="color:${col || 'var(--text)'}">${v}</b></div>`;
+  const z = sizeFor(L.entry, L.stop, L.grade, L.marubozu);
+  const surges = c.markers.filter(m => m.kind === 'surge').map(m => day(m.time)).join(', ');
+  setTimeout(() => {
+    drawChart(c, 'D');
+    document.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => {
+      document.querySelectorAll('[data-tf]').forEach(x => x.classList.toggle('on', x === b)); drawChart(c, b.dataset.tf);
+    });
+  });
+  const plan = `<section class="card pad"><h2 style="margin-bottom:6px">If you bought at the next open</h2>
+    <p class="muted" style="margin:0 0 12px">${all ? 'Every rule passes: this is a system trade.' : `<span style="color:var(--amber)">${c.total - c.score} rule${c.total - c.score > 1 ? 's' : ''} not met: this would be an off-system trade.</span>`}</p><div class="plan">
+    ${mk('Entry (est.)', fx(L.entry))}${mk(`Stop (−${fx((1 - L.stop / L.entry) * 100, 1)}%)`, fx(L.stop), 'var(--red)')}
+    ${mk('Pattern', L.setup === 'Flag' ? 'Tight flag' : L.setup === 'Bounce' ? 'Bounce' : 'None yet', 'var(--blue)')}${mk('Setup', L.grade ? (L.grade + ' · ' + L.risk_pct + '% risk') : 'No grade', L.grade === 'A' ? 'var(--green)' : L.grade === 'B' ? 'var(--amber)' : 'var(--muted)')}
+    ${mk('Add same size at +1R', fx(L.add_at), 'var(--blue)')}${mk('Sell half at 3R', fx(L.target), 'var(--green)')}
+    ${mk('Risk per share', fx(L.entry - L.stop))}${L.trigger ? mk('Trigger level', fx(L.trigger), 'var(--amber)') : mk('Trigger level', '–')}
+    ${z ? mk('Shares', z.sh.toLocaleString()) + mk('Position', '$' + Math.round(z.value).toLocaleString() + ' (' + z.pct.toFixed(0) + '%)') : mk('Shares', '<a href="#/swing/market" style="font-size:14px">set account</a>')}</div>
+    <p class="muted" style="margin-top:12px">Entry ≈ last close. Stop = under the ${L.setup === 'Flag' ? 'flag low' : 'recent swing low'}, kept 12–20% below entry; recalculate from your actual fill. Shares use your A/B risk (2% if there's no grade), max 30% of the account. Sell the rest on a close below the 21 EMA or after 20 days.</p></section>`;
+  return head + `<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px"><h1>${esc(tk)}</h1><span class="muted" style="font-size:14px">${esc(c.name)} · ${fx(c.close)} · close of ${day(c.as_of)}</span>
+    <span class="chip" style="${all ? 'color:var(--green)' : ''}"><b>${c.score} / ${c.total}</b> rules pass</span>
+    ${c.state ? `<a class="btn" href="#/swing/chart/${esc(tk)}">On ${c.state.toLowerCase()} ›</a>` : ''}</div>
+  <div class="split"><section class="card pad main" style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill on" data-tf="D">Daily</button><button class="pill" data-tf="W">Weekly</button>
+    <a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tk)}" target="_blank" rel="noopener" style="margin-left:auto;font-size:13px">Open in TradingView ↗</a></div>
+    <div class="chart-box" id="chart"></div>
+    <div class="legend"><span><span style="color:#58A6FF">━</span> 9 EMA</span><span><span style="color:#D29922">━</span> 21 EMA</span><span><span style="color:#8B949E">━</span> 50 SMA (daily)</span>
+    <span><span class="up">▲</span> Surge${surges ? ' ' + surges : ''}</span>${L.setup ? `<span><span class="warn">▲</span> ${L.setup}</span>` : ''}<span><span class="up">┅</span> Entry now ${fx(L.entry)}</span>${L.trigger ? `<span><span class="warn">┅</span> Trigger ${fx(L.trigger)}</span>` : ''}<span><span class="down">┅</span> Stop ${fx(L.stop)}</span></div>
+    <p class="muted">Pinch or scroll to zoom, drag to move. Charts by <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</p></section>
+  <aside class="side"><section class="card pad"><h2 style="margin-bottom:12px">Rule check</h2><ul class="checks">
+    ${c.checks.map(([a, b, k]) => `<li><span>${esc(a)}</span><span class="${k}">${k === 'ok' ? '✓' : k === 'no' ? '✕' : k === 'wait' ? '…' : ''} ${esc(b)}</span></li>`).join('')}</ul></section>${plan}</aside></div>`;
+}
+
 async function route() {
   const [, mode = 'swing', tab = mode === 'day' ? 'demo' : 'market', arg] = (location.hash || '#/swing/market').split('/');
   try {
@@ -483,7 +536,7 @@ async function route() {
       const s = await load('swing.json');
       header('swing', tab === 'sector' ? 'sectors' : tab === 'chart' ? (s.WAITING.some(x => x.ticker === arg) ? 'waiting' : s.FORMING.some(x => x.ticker === arg) ? 'forming' : 'triggered') : tab, s);
       view.innerHTML = { market, triggered, waiting, forming, sectors }[tab]?.(s)
-        ?? (tab === 'history' ? historyPage(await load('history.json', true)) : tab === 'sector' ? sectorPage(s, arg) : tab === 'news' ? newsPage(await load('news.json', true)) : tab === 'chart' ? await chartPage(s, decodeURIComponent(arg || '')) : market(s));
+        ?? (tab === 'history' ? historyPage(await load('history.json', true)) : tab === 'sector' ? sectorPage(s, arg) : tab === 'news' ? newsPage(await load('news.json', true)) : tab === 'chart' ? await chartPage(s, decodeURIComponent(arg || '')) : tab === 'check' ? await checkPage(s, decodeURIComponent(arg || '')) : market(s));
     }
   } catch (e) {
     view.innerHTML = `<h1>Something went wrong</h1><p class="muted">${esc(e.message)}</p>`;
