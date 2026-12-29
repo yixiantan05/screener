@@ -127,7 +127,7 @@ RULE_NAMES = ['Price $2–50', 'US$1M+ traded a day', '200k+ shares a day', 'Mar
               'ADX 30–50', 'CVD positive', 'Trigger: close above the high on 1.5× volume', 'QQQ uptrend', 'IWM uptrend']
 
 
-def rule_card(tk, d, up, iwm_up, mcap, hit):
+def rule_card(tk, d, up, iwm_up, mcap, hit, r2k_ok=True):
     """Every rule for one stock, pass (1) / fail (0) / waiting (2), plus the levels if you bought at the next open."""
     r = s.RULES
     d = s.indicators(d.copy()).reset_index(drop=True)
@@ -138,9 +138,9 @@ def rule_card(tk, d, up, iwm_up, mcap, hit):
     c = float(x.close)
     day = lambda i: pd.Timestamp(d.date.iat[i]).strftime('%-d %b')
     rows = [[int(r['min_price'] <= c <= r['max_price']), f'{c:.2f}'],
-            [int(d.dvol20.iat[n - 1] >= r['min_dollar_vol']), f'${d.dvol20.iat[n - 1] / 1e6:.1f}M'],
+            [int(d.dvol20.iat[n - 1] >= r['min_dollar_vol']), f'${d.dvol20.iat[n - 1] / 1e9:.1f}B' if d.dvol20.iat[n - 1] >= 1e9 else f'${d.dvol20.iat[n - 1] / 1e6:.1f}M'],
             [int(d.vol20.iat[n - 1] >= r['min_share_vol']), f'{d.vol20.iat[n - 1] / 1e3:,.0f}k'],
-            [int(mcap is not None and 100e6 <= mcap <= 10e9) if mcap is not None else 1, f'${mcap / 1e9:.2f}B' if mcap else 'Russell 2000'],
+            [int(100e6 <= mcap <= 10e9) if mcap is not None else int(r2k_ok), (f'${mcap / 1e12:.2f}T' if mcap >= 1e12 else f'${mcap / 1e9:.2f}B') if mcap else ('Russell 2000' if r2k_ok else 'unknown')],
             [int(c > x.sma50 and x.ema9 > x.ema21), f'{(c / x.sma50 - 1) * 100:+.1f}% vs 50 SMA']]
     pattern, level, low, pidx = None, None, None, None
     for back in (0, 1, 2):
@@ -195,7 +195,7 @@ def check_json(tk, d, card):
     if card.get('pd'):
         marks.append(dict(time=card['pd'], kind='flag' if card['p'] == 'Flag' else 'bounce'))
     code = {1: 'ok', 0: 'no', 2: 'wait'}
-    return dict(ticker=tk, name=card['n'], kind='check', close=card['c'], as_of=card['d'], state=card['s'],
+    return dict(ticker=tk, name=card['n'], kind='check', close=card['c'], as_of=card['d'], state=card['s'], outside=bool(card.get('x')),
                 score=sum(1 for x in card['r'] if x[0] == 1), total=len(card['r']),
                 candles=[dict(time=day(r.date), open=r2(r.open), high=r2(r.high), low=r2(r.low), close=r2(r.close),
                               volume=int(r.volume)) for r in t.itertuples()],
@@ -341,8 +341,8 @@ def main():
         prices = s.download(tickers + extra)
         # A run during US market hours would see an unfinished day: drop today's bar and use the last close
         ny = dt.datetime.now(ZoneInfo('America/New_York'))
+        today = pd.Timestamp(ny.date())
         if ny.weekday() < 5 and ny.time() < dt.time(16, 15):
-            today = pd.Timestamp(ny.date())
             prices = {t: d[d.date < today].reset_index(drop=True) for t, d in prices.items()}
             print('US market still open: using the previous close')
     mkt = {t: prices.pop(t) for t in extra if t in prices}
@@ -407,6 +407,32 @@ def main():
         if card:
             card['n'] = names.get(t, t)
             cards[t] = card
+    # Stocks outside the scan rules (price, market cap, volume): download them too, for the lookup page only.
+    # They never go on Triggered, Waiting or Forming.
+    xprices = {}
+    extras = [t for t in U.ALL if t not in cards and t not in prices]
+    if extras and not a.local:
+        print(f'lookup: downloading {len(extras)} stocks outside the scan rules')
+        try:
+            xp = s.download(extras)
+        except Exception as e:
+            print('lookup download failed:', e)
+            xp = {}
+        if ny.weekday() < 5 and ny.time() < dt.time(16, 15):
+            xp = {t: d[d.date < today].reset_index(drop=True) for t, d in xp.items()}
+        for t, d in xp.items():
+            if d is None or len(d) == 0 or d['date'].iat[-1] != last:
+                continue
+            try:
+                mc = U.ALL[t][1]
+                card = rule_card(t, d, up, iwm_up, None if pd.isna(mc) else float(mc), None, r2k_ok=False)
+            except Exception:
+                card = None
+            if card:
+                card['n'] = re.sub(r'\s+(Common Stock|Common Shares|Ordinary Shares?|Class [A-C] |American Depositary|Depositary).*$', '', U.ALL[t][3])
+                card['x'] = 1   # outside the scan rules
+                cards[t] = card
+                xprices[t] = d
     # Per-stock chart files go to lookup/ (not committed): the workflow force-pushes them to the lookup-data branch
     look_dir = os.path.join(root, 'lookup')
     os.makedirs(look_dir, exist_ok=True)
@@ -414,11 +440,11 @@ def main():
         os.remove(f)
     for t, card in cards.items():
         try:
-            json.dump(check_json(t, prices[t], card), open(os.path.join(look_dir, t + '.json'), 'w'), separators=(',', ':'))
+            json.dump(check_json(t, prices[t] if t in prices else xprices[t], card), open(os.path.join(look_dir, t + '.json'), 'w'), separators=(',', ':'))
         except Exception as e:
             print('lookup chart failed', t, e)
     outside = {}   # ticker -> [price, market cap $B] for US stocks the scan skips, so the lookup page can say why
-    for t, (px, mc, dv) in U.ALL.items():
+    for t, (px, mc, dv, _) in U.ALL.items():
         if t not in cards:
             outside[t] = [None if pd.isna(px) else round(float(px), 2), None if pd.isna(mc) else round(float(mc) / 1e9, 2)]
     if 'MarketCap' in u_all:

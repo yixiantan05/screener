@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 SRC = 'https://raw.githubusercontent.com/rreichel3/US-Stock-Symbols/main/{0}/{0}_full_tickers.json'
-ALL = {}   # every US common stock before the price filter: ticker -> (price, market cap, dollar volume), for the lookup page
+ALL = {}   # every US common stock before the price filter: ticker -> (price, market cap, dollar volume, name), for the lookup page
 BAD = r'\bFund\b|Municipal|Acquisition Corp|Warrant|Units?\b|Rights?\b|Preferred|Notes|Debenture|Subordinated|Fixed|Floating'
 
 
@@ -27,7 +27,7 @@ def us_stocks(min_price=1.5, max_price=55.0, min_dollar_vol=300_000):
     vol = pd.to_numeric(d.volume, errors='coerce')
     mc_all = pd.to_numeric(d.marketCap, errors='coerce')
     ALL.clear()
-    ALL.update({t: (p, m, p * v) for t, p, m, v in zip(d.symbol, px, mc_all, vol)})
+    ALL.update({t: (p, m, p * v, n) for t, p, m, v, n in zip(d.symbol, px, mc_all, vol, d.name.astype(str))})
     d = d[(px >= min_price) & (px <= max_price) & (px * vol >= min_dollar_vol)]
     return pd.DataFrame({'Ticker': d.symbol, 'Name': d.name.str.replace(r'\s+(Common Stock|Common Shares|Ordinary Shares?|Class [A-C] |American Depositary|Depositary).*$', '', regex=True),
                          'Sector': d.sector.fillna(''), 'NSector': d.sector.fillna(''),

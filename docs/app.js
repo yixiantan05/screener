@@ -513,7 +513,8 @@ async function checkPage(s, tk) {
     ${mk('Risk per share', fx(L.entry - L.stop))}${L.trigger ? mk('Trigger level', fx(L.trigger), 'var(--amber)') : mk('Trigger level', '–')}
     ${z ? mk('Shares', z.sh.toLocaleString()) + mk('Position', '$' + Math.round(z.value).toLocaleString() + ' (' + z.pct.toFixed(0) + '%)') : mk('Shares', '<a href="#/swing/market" style="font-size:14px">set account</a>')}</div>
     <p class="muted" style="margin-top:12px">Entry ≈ last close. Stop = under the ${L.setup === 'Flag' ? 'flag low' : 'recent swing low'}, kept 12–20% below entry; recalculate from your actual fill. Shares use your A/B risk (2% if there's no grade), max 30% of the account. Sell the rest on a close below the 21 EMA or after 20 days.</p></section>`;
-  return head + `<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px"><h1>${esc(tk)}</h1><span class="muted" style="font-size:14px">${esc(c.name)} · ${fx(c.close)} · close of ${day(c.as_of)}</span>
+  const outsideNote = c.outside ? `<div class="card pad" style="border-color:var(--amber);margin-bottom:12px"><b style="color:var(--amber)">Outside your scan rules: shown for reference only.</b> <span class="muted">The screener never puts this stock on Triggered, Waiting or Forming. The ✕ rows below show why.</span></div>` : '';
+  return head + outsideNote + `<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px"><h1>${esc(tk)}</h1><span class="muted" style="font-size:14px">${esc(c.name)} · ${fx(c.close)} · close of ${day(c.as_of)}</span>
     <span class="chip" style="${all ? 'color:var(--green)' : ''}"><b>${c.score} / ${c.total}</b> rules pass</span>
     ${c.state ? `<a class="btn" href="#/swing/chart/${esc(tk)}">On ${c.state.toLowerCase()} ›</a>` : ''}</div>
   <div class="split"><section class="card pad main" style="display:flex;flex-direction:column;gap:12px">
