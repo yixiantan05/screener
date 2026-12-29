@@ -1,5 +1,5 @@
 {
- "built": "2026-12-29T15:05+00:00",
+ "built": "2026-12-29T15:16+00:00",
  "items": [
   {
    "ticker": "MP",
@@ -18,6 +18,15 @@
    "source": "24/7 Wall St.",
    "time": "2026-12-29T14:33:37+00:00",
    "summary": "While Cathie Wood's flagship fund sputters, a smaller genomics sibling has quietly outrun the market on the back of a few tiny AI-driven stocks. Its past, its valuation, and its biggest winners now tell a more complicated story."
+  },
+  {
+   "ticker": "KODK",
+   "tag": "Forming",
+   "title": "IonQ to Join S&P MidCap 400 Index; Xerox Up on Cyberattack Concerns | Stock Movers",
+   "url": "https://finance.yahoo.com/video/ionq-join-p-midcap-400-143014607.html",
+   "source": "Bloomberg",
+   "time": "2026-12-29T14:30:14+00:00",
+   "summary": "On this episode of Stock Movers: - IonQ (IONQ) shares are higher as it's set to replace Equitable holdings in the S&amp;P MidCap 400. - Nvidia (NVDA) shares are holding steady as other tech stocks waver amid uncertainty on the AI trade and data center buildout. - Eastman Kodak (KODK) shares are looking to continue their rally alongside Xerox (XRX) amid recently AI-powered cyberattacks. In the wake of cyberattacks, companies are expected to move towards the traditional printing and microfilm data storage techniques along with the AI storage."
   },
   {
    "ticker": "SPY",
@@ -92,6 +101,15 @@
    "summary": "Key TakeawaysUSA Rare Earth stock is up 33% in the past week on fears that China will cut off rare earths over a US chip-export bill. A ban would pay MP Materials first, since USA Rare Earth\u2019s magnet sales have barely started and rely on scarce inputs."
   },
   {
+   "ticker": "LAES",
+   "tag": "Forming",
+   "title": "LAES Stock Rises Overnight: SEALSQ Commits $100M For US Expansion \u2014 \u20182027 Will Be A Defining Year\u2019 For Quantum-Secure World",
+   "url": "https://stocktwits.com/news-articles/markets/equity/laes-stock-sealsq-capital-us-comittment-quantum-technology/cNdwVL4RaO9",
+   "source": "Stocktwits",
+   "time": "2026-12-29T08:52:15+00:00",
+   "summary": "SEALSQ has pledged $150 million for 2027 expansion, including $100 million in U.S. operations."
+  },
+  {
    "ticker": "NLST",
    "tag": "Waiting",
    "title": "This Memory Underdog Has Crushed MU, WDC, DRAM In 2026 \u2014 Wall Street Sees Another 140% Upside",
@@ -119,6 +137,15 @@
    "summary": "Netlist has delivered extremely strong share price gains over the past year, which puts a bright spotlight on what investors are paying for each dollar of its earnings. With the stock now trading at US$6.25, the central issue is whether that price can be squared with the profits the business is currently generating. The share price gain over the past year is very large, so anyone buying today is effectively betting that current earnings can support a very different valuation profile to a..."
   },
   {
+   "ticker": "NAVN",
+   "tag": "Waiting",
+   "title": "US Chip Controls Are at a Crossroads. Is Washington Ready for What's Next?",
+   "url": "https://finance.yahoo.com/video/us-chip-controls-are-at-a-crossroads-is-washington-ready-for-whats-next-225034759.html",
+   "source": "Yahoo Finance Video",
+   "time": "2026-12-28T22:50:34+00:00",
+   "summary": "Recursive self-denial: Deirdre Bosa breaks down why US tech controls are at a crossroads. Plus, new data suggest cybersecurity may not be fueling AI growth as we assumed. And stocks close lower as chip export controls and a US strike on Cuba weigh on sentiment, with more to digest on OpenAI's (OPAI.PVT) revenue problem. Joining the show are the CEOs of Eon.io and Axiom Math, Ramp's (RAMP.PVT) chief economist, and Navan (NAVN) CFO Aurelien Nolf."
+  },
+  {
    "ticker": "NUAI",
    "tag": "Waiting",
    "title": "Inside New Era Energy\u2019s $5.2B, 180 MW data center deal",
@@ -128,31 +155,13 @@
    "summary": "New Era Energy &amp; Digital has secured its first AI data center lease, a $5.2 billion, 15-year agreement covering 180 MW of IT capacity at its Texas Critical Data Centers\u2026"
   },
   {
-   "ticker": "CRML",
+   "ticker": "LAES",
    "tag": "Forming",
-   "title": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
-   "url": "https://247wallst.com/investing/etf/2026/12/28/usa-rare-earth-surges-30-in-five-trading-sessions-as-china-weighs-export-restrictions-the-rare-earths-ex-china-etf-gains-12/",
-   "source": "24/7 Wall St.",
-   "time": "2026-12-28T17:23:48+00:00",
-   "summary": "A single report about a policy Beijing hasn't yet decided on sent rare earth stocks racing over the holidays. One small theme fund quietly rode the wave, and its hidden concentration could surprise anyone who owns it."
-  },
-  {
-   "ticker": "CRML",
-   "tag": "Forming",
-   "title": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
-   "url": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html",
-   "source": "Yahoo Finance",
-   "time": "2026-12-28T17:08:11+00:00",
-   "summary": "Rare earth stocks jumped again on China's threats, but history says those rallies rarely last."
-  },
-  {
-   "ticker": "CRML",
-   "tag": "Forming",
-   "title": "BC-Most Active Stocks",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153026811.html",
-   "source": "Associated Press",
-   "time": "2026-12-28T15:30:26+00:00",
-   "summary": "NEW YORK (AP) \u2014 prices for the Nasdaq composite, NYSE and NYSE American listed most active stocks. Nasdaq most active stocks:Stock Name Volume High Low Last Change HUACHEN AI PKG MGMT TECHN."
+   "title": "SEALSQ stock falls on $150M capital allocation plan for 2027",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sealsq-stock-falls-150m-capital-140510920.html",
+   "source": "Investing.com",
+   "time": "2026-12-28T14:05:10+00:00",
+   "summary": "Investing.com -- Sealsq Corp (NASDAQ:LAES) stock fell 6.4% in premarket trading Monday after the company announced a $150 million capital allocation plan for 2027, earmarking $100 million for U.S. industrial expansion and $50 million for quantum-related investments and acquisitions."
   },
   {
    "ticker": "NUAI",
@@ -173,6 +182,15 @@
    "summary": "Xanadu Quantum Technologies Ltd. (NASDAQ:XNDU) is one of the 10 Stocks Investors Are Buying in this Santa Claus Rally. Xanadu Quantum snapped a three-day losing streak on Thursday, jumping 12.42 percent to close at $3.53 apiece, as investors resorted to bargain-hunting to take advantage of a 15-percent slide. The jump can also be supported by [\u2026]"
   },
   {
+   "ticker": "KODK",
+   "tag": "Forming",
+   "title": "Why investors are suddenly obsessed with 2 century-old analog brands",
+   "url": "https://www.foxbusiness.com/technology/why-investors-suddenly-obsessed-2-century-old-analog-brands",
+   "source": "Fox Business",
+   "time": "2026-12-24T20:31:47+00:00",
+   "summary": "Retail investors pile into Xerox and Eastman Kodak Company shares as cyberattack fears fuel bets on paper records and microfilm backups."
+  },
+  {
    "ticker": "NUAI",
    "tag": "Waiting",
    "title": "Roth Capital, Alliance Global Raise New Era Energy & Digital Price Targets After $5.2B AI Lease Deal \u2014 Here's What The Analysts Say",
@@ -191,6 +209,15 @@
    "summary": "The Morning Bull - Canadian Market Morning Update Thursday, 24 Dec 2026 Canadian equities look set for a mildly positive open, with S&P/TSX 60 futures drifting higher alongside firm U.S. contracts. The single driver today is U.S. inflation data and what it implies for future interest rates. November core PCE, the U.S. Federal Reserve\u2019s preferred inflation gauge, rose 0.2% month over month, easing from October\u2019s 0.3%. At the same time, the U.S. 10 year Treasury yield sits near 5.03%, keeping..."
   },
   {
+   "ticker": "KODK",
+   "tag": "Forming",
+   "title": "The 3 Biggest Takeaways From Eastman Kodak's Latest Earnings",
+   "url": "https://www.fool.com/earnings/takeaways/2026/12/23/the-3-biggest-takeaways-from-eastman-kodak-s-latest-earnings/",
+   "source": "Motley Fool",
+   "time": "2026-12-23T18:50:01+00:00",
+   "summary": "Kodak\u2019s print revenue declined in Q3, but rose 4% year to date; management remains committed to being the last manufacturer standing in printing plates."
+  },
+  {
    "ticker": "SMHI",
    "tag": "Waiting",
    "title": "Seacor Marine (SMHI) is a Great Momentum Stock: Should You Buy?",
@@ -198,15 +225,6 @@
    "source": "Zacks",
    "time": "2026-12-23T16:00:05+00:00",
    "summary": "Does Seacor Marine (SMHI) have what it takes to be a top stock pick for momentum investors? Let's find out."
-  },
-  {
-   "ticker": "ALOY",
-   "tag": "Forming",
-   "title": "Rare Earth Stocks to Watch If China Tightens Supply Again",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-watch-china-100709534.html",
-   "source": "Simply Wall St.",
-   "time": "2026-12-23T10:07:09+00:00",
-   "summary": "Rare earths suddenly sit at the fault line of the US China tech clash, and that matters far beyond metal markets. If China tightens exports, the scramble for non Chinese supply could reshape how advanced manufacturing and semiconductors source critical materials, rewarding some stocks and sidelining others. This article walks through three rare earth exposed companies from our screener, and explores how this potential reset might affect their risk and opportunity. The three rare earth exposed..."
   }
  ]
 }
