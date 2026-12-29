@@ -34,8 +34,8 @@ function flags(x) {
   let h = '';
   if (x.setup) h += x.setup === 'Flag' ? pill(`Flag · ${x.flag_days}d, ${fx(x.flag_range_pct, 1)}%`, 'var(--blue)', 'var(--line2)') : pill('Bounce', 'var(--blue)', 'var(--line2)');
   if (x.grade) h += x.grade === 'A' ? pill('A setup · 4% risk', 'var(--green)', 'var(--green-bg)') : pill('B setup · 2% risk', 'var(--amber)', 'var(--line2)');
-  if (x.marubozu) h += pill('Marubozu · +1% risk', 'var(--green)', 'var(--green-bg)');
   else if ('grade' in x) h += pill(`No grade · ADX ${fx(x.adx, 1)}`, 'var(--muted)', 'var(--line2)');
+  if (x.marubozu) h += pill('Marubozu · +1% risk', 'var(--green)', 'var(--green-bg)');
   if (x.core_sector === true) h += pill('Strong sector', 'var(--green)', 'var(--green-bg)');
   else if (x.core_sector === false) h += pill('Weak sector', 'var(--amber)', 'var(--line2)');
   if (x.sector_etf) h += x.sector_up ? pill(`${x.sector_etf} ↑`, 'var(--green)', 'var(--green-bg)') : pill(`${x.sector_etf} ↓`, 'var(--red)', 'var(--red-bg)');
