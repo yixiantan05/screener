@@ -1,13 +1,16 @@
 name: Swing scan
-# 22:15 UTC Mon–Fri = 6:15am Singapore Tue–Sat, after the US close.
+# Two runs, Tue–Sat Singapore time, after the US close:
+#   22:37 UTC Mon–Fri = 6:37am SGT Tue–Sat (main run)
+#   02:07 UTC Tue–Sat = 10:07am SGT Tue–Sat (backup; finds no changes if the first run worked)
 on:
   schedule:
-    - cron: '15 22 * * 1-5'
+    - cron: '37 22 * * 1-5'
+    - cron: '7 2 * * 2-6'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: data
+  group: swing
   cancel-in-progress: false
 jobs:
   scan:
@@ -34,5 +37,11 @@ jobs:
           git add -A docs/data
           git diff --cached --quiet && exit 0
           git commit -m "Swing scan $(date -u +%F)"
-          git pull --rebase
-          git push
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs && git push; then exit 0; fi
+            echo "Push failed (try $i of 5), retrying in 10 seconds"
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "Could not push after 5 tries"
+          exit 1
