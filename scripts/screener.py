@@ -12,7 +12,9 @@ Outputs:
 
 Lists:
     TRIGGERED  - every rule passed today, CVD included: buy at tomorrow's open
-    WAITING    - bounce candle in the last 3 days: needs a close above its high on 1.5x volume
+    WAITING    - bounce candle or tight flag in the last 3 days: needs a close above its high on 1.5x volume
+Setups: Bounce (dip to the 9/21 EMA after a surge) and Flag (3-10 tight days after a surge, range within 15%).
+A trigger candle that is a marubozu (green, body 80%+ of the range) adds 1% risk.
     FORMING    - recent volume surge, in an uptrend, not yet at the 9/21 EMA
 """
 import argparse, json, os, sys, datetime as dt
@@ -22,7 +24,8 @@ RULES = dict(cvd_mode='EMA', cvd_period=21, require_cvd=True,
              min_price=2.0, max_price=50.0, min_dollar_vol=1_000_000, min_share_vol=200_000,
              surge_window=6, surge_vol_x=3.0, surge_min=0.10, surge_max=0.25,
              adx_min=30, adx_max=50, trig_vol_x=1.5, min_stop=0.12, max_stop=0.20,
-             risk_a=4.0, risk_b=2.0, a_adx_max=40, max_hold=20, add_at_R=1.0, max_open=10, max_week=5, require_iwm=True,
+             risk_a=4.0, risk_b=2.0, a_adx_max=40, marubozu_body=0.80, marubozu_bonus=1.0,
+             flag_min=3, flag_max=10, flag_range=0.15, flag_over_surge=0.03, max_hold=20, add_at_R=1.0, max_open=10, max_week=5, require_iwm=True,
              market='QQQ', idle='QQQ', idle_sma=200)
 
 
@@ -33,6 +36,36 @@ def grade(adx, r=RULES):
     if r['a_adx_max'] < adx <= r['adx_max']:
         return 'B'
     return None
+
+
+def flag_at(d, i, r=RULES):
+    """Tight flag ending on bar i: 3-10 days after the latest surge, whole range within 15% of the close,
+    every close above the 21 EMA, flag high no more than 3% above the surge day's high, uptrend on bar i."""
+    if i < 25 or not (d.close.iat[i] > d.sma50.iat[i] and d.ema9.iat[i] > d.ema21.iat[i]):
+        return None
+    surges = [k for k in range(max(1, i - 20), i + 1) if d.surge.iat[k]]
+    if not surges:
+        return None
+    ls = surges[-1]
+    k = i - ls
+    if not (r['flag_min'] <= k <= r['flag_max']):
+        return None
+    w = d.iloc[ls + 1: i + 1]
+    hh, ll = float(w.high.max()), float(w.low.min())
+    rng = (hh - ll) / float(d.close.iat[i])
+    if rng > r['flag_range'] or (w.close < w.ema21).any() or hh > float(d.high.iat[ls]) * (1 + r['flag_over_surge']):
+        return None
+    return dict(surge_idx=ls, flag_high=hh, flag_low=ll, flag_days=k, flag_range_pct=round(rng * 100, 1))
+
+
+def is_marubozu(x, r=RULES):
+    rg = float(x.high - x.low)
+    return bool(rg > 0 and x.close > x.open and (x.close - x.open) >= r['marubozu_body'] * rg)
+
+
+def risk_for(g, maru=False, r=RULES):
+    base = {'A': r['risk_a'], 'B': r['risk_b']}.get(g)
+    return None if base is None else base + (r['marubozu_bonus'] if maru else 0.0)
 
 
 def stop_price(swing_low, entry, r=RULES):
@@ -110,9 +143,27 @@ def check(tk, d, r=RULES):
                         swing_low=round(swing_low, 4), stop=round(stop, 2), stop_pct=round(risk_ps / float(x.close) * 100, 1),
                         target_3R=round(float(x.close) + 3 * risk_ps, 2),
                         add_at=round(float(x.close) + r['add_at_R'] * risk_ps, 2),
-                        grade=grade(float(x.adx), r), risk_pct={'A': r['risk_a'], 'B': r['risk_b']}.get(grade(float(x.adx), r)),
+                        grade=grade(float(x.adx), r), marubozu=is_marubozu(x, r), setup='Bounce',
+                        risk_pct=risk_for(grade(float(x.adx), r), is_marubozu(x, r), r),
                         trig_vol_x=round(float(x.volume / x.vol20), 1),
                         note='Est. from today\'s close: recalc the stop from your actual fill (12–20% below entry, or the swing low in between).')
+            return 'TRIGGERED', info
+    # TRIGGERED (flag): a tight flag ended 1-3 bars ago and today closes above its high on 1.5x volume
+    for back in (1, 2, 3):
+        f = flag_at(d, n - back, r)
+        if not f:
+            continue
+        if x.close > f['flag_high'] and x.volume >= r['trig_vol_x'] * x.vol20 and r['adx_min'] <= x.adx <= r['adx_max'] \
+                and (x.cvd > 0 or not r['require_cvd']):
+            stop = stop_price(f['flag_low'], float(x.close), r)
+            risk_ps = float(x.close) - stop
+            g, mz = grade(float(x.adx), r), is_marubozu(x, r)
+            info.update(setup='Flag', bounce_date=str(d.date.iat[n - back].date()), bounce_high=round(f['flag_high'], 2),
+                        surge_date=str(d.date.iat[f['surge_idx']].date()), flag_days=f['flag_days'], flag_range_pct=f['flag_range_pct'],
+                        swing_low=round(f['flag_low'], 4), stop=round(stop, 2), stop_pct=round(risk_ps / float(x.close) * 100, 1),
+                        target_3R=round(float(x.close) + 3 * risk_ps, 2), add_at=round(float(x.close) + r['add_at_R'] * risk_ps, 2),
+                        grade=g, marubozu=mz, risk_pct=risk_for(g, mz, r), trig_vol_x=round(float(x.volume / x.vol20), 1),
+                        note='Est. from today\'s close: recalc the stop from your actual fill (12–20% below entry, or the flag low in between).')
             return 'TRIGGERED', info
     # WAITING: bounce in the last 0-2 bars (could still trigger), with a recent surge
     for back in (0, 1, 2):
@@ -125,11 +176,26 @@ def check(tk, d, r=RULES):
             info.update(stop=round(stop, 2), stop_pct=round((entry - stop) / entry * 100, 1),
                         target_3R=round(entry + 3 * (entry - stop), 2), swing_low=round(swing_low, 4),
                         add_at=round(entry + r['add_at_R'] * (entry - stop), 2),
-                        grade=grade(float(x.adx), r), risk_pct={'A': r['risk_a'], 'B': r['risk_b']}.get(grade(float(x.adx), r)))
+                        grade=grade(float(x.adx), r), risk_pct=risk_for(grade(float(x.adx), r), False, r), setup='Bounce')
             info.update(bounce_date=str(d.date.iat[b].date()), trigger_above=round(float(d.high.iat[b]), 2),
                         need_volume=int(r['trig_vol_x'] * x.vol20),
                         adx_ok=bool(r['adx_min'] <= x.adx <= r['adx_max']))
             return 'WAITING', info
+    # WAITING (flag): a tight flag ending in the last 0-2 bars, not yet closed above its high on volume
+    for back in (0, 1, 2):
+        f = flag_at(d, n - back, r)
+        if not f:
+            continue
+        entry = f['flag_high']
+        stop = stop_price(f['flag_low'], entry, r)
+        g = grade(float(x.adx), r)
+        info.update(setup='Flag', bounce_date=str(d.date.iat[n - back].date()), trigger_above=round(entry, 2),
+                    surge_date=str(d.date.iat[f['surge_idx']].date()), flag_days=f['flag_days'], flag_range_pct=f['flag_range_pct'],
+                    stop=round(stop, 2), stop_pct=round((entry - stop) / entry * 100, 1), swing_low=round(f['flag_low'], 4),
+                    target_3R=round(entry + 3 * (entry - stop), 2), add_at=round(entry + r['add_at_R'] * (entry - stop), 2),
+                    grade=g, risk_pct=risk_for(g, False, r), need_volume=int(r['trig_vol_x'] * x.vol20),
+                    adx_ok=bool(r['adx_min'] <= x.adx <= r['adx_max']))
+        return 'WAITING', info
     # FORMING: surge in the last 6 days, uptrend, not yet back at the EMAs
     if d.surge.iloc[n - r['surge_window']: n + 1].any():
         sidx = int(np.where(d.surge.iloc[n - r['surge_window']: n + 1].values)[0][-1]) + n - r['surge_window']
@@ -212,11 +278,11 @@ def main():
     lines = [f'Swing screener {asof}', f"QQQ uptrend: {'YES' if up else 'NO - no new longs'}", f'Scanned {len(prices)} stocks', '']
     lines.append(f"TRIGGERED ({len(res['TRIGGERED'])}) - every rule passed, buy at tomorrow's open:")
     for x in res['TRIGGERED']:
-        lines.append(f"  {x['ticker']} [{x.get('grade', '')} setup, {x.get('risk_pct', '')}% risk] close {x['close']} | stop ~{x['stop']} (-{x['stop_pct']}%) | add at {x.get('add_at')} | 3R {x['target_3R']} | ADX {x['adx']} | vol {x['trig_vol_x']}x")
+        lines.append(f"  {x['ticker']} [{x.get('setup', '')} · {x.get('grade') or 'no'} grade, {x.get('risk_pct') or '-'}% risk{' · marubozu' if x.get('marubozu') else ''}] close {x['close']} | stop ~{x['stop']} (-{x['stop_pct']}%) | add at {x.get('add_at')} | 3R {x['target_3R']} | ADX {x['adx']} | vol {x['trig_vol_x']}x")
     lines.append('')
     lines.append(f"WAITING ({len(res['WAITING'])}) - need a close above the bounce high on 1.5x volume:")
     for x in res['WAITING']:
-        lines.append(f"  {x['ticker']} close {x['close']} | trigger > {x['trigger_above']} | vol > {x['need_volume']:,} | ADX {x['adx']}{'' if x['adx_ok'] else ' (outside 30-50)'}")
+        lines.append(f"  {x['ticker']} [{x.get('setup', 'Bounce')}] close {x['close']} | trigger > {x['trigger_above']} | vol > {x['need_volume']:,} | ADX {x['adx']}{'' if x['adx_ok'] else ' (outside 30-50)'}")
     lines.append('')
     lines.append(f"FORMING ({len(res['FORMING'])}) - recent surge, wait for a pullback to the 9/21 EMA:")
     for x in res['FORMING']:

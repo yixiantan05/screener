@@ -27,12 +27,14 @@ function sizeFor(entry, stop, grade) {
   let sh = Math.floor(risk / (entry - stop)); const capped = sh > cap; sh = Math.min(sh, cap);
   return { sh, value: sh * entry, pct: sh * entry / a.size * 100, risk: sh * (entry - stop), capped };
 }
-const sharesCell = (entry, stop, grade) => { const z = sizeFor(entry, stop, grade); return z ? `<b>${z.sh.toLocaleString()}</b><div class="muted" style="font-size:12px">$${Math.round(z.value).toLocaleString()} · ${z.pct.toFixed(0)}%${z.capped ? ' (30% cap)' : ''}</div>` : '<a href="#/swing/market" style="font-size:12px">set account</a>'; };
+const sharesCell = (entry, stop, grade, bonus) => { const z = sizeFor(entry, stop, grade, bonus); return z ? `<b>${z.sh.toLocaleString()}</b><div class="muted" style="font-size:12px">$${Math.round(z.value).toLocaleString()} · ${z.pct.toFixed(0)}%${z.capped ? ' (30% cap)' : ''}</div>` : '<a href="#/swing/market" style="font-size:12px">set account</a>'; };
 const sgnPct = v => { if (v == null || !isFinite(v)) return '–'; const r = +v.toFixed(1); return `${r < 0 ? '−' : '+'}${Math.abs(r).toFixed(1)}%`; };
 const pill = (txt, c, bg) => `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;color:${c};background:${bg};margin:1px 2px 1px 0">${txt}</span>`;
 function flags(x) {
   let h = '';
+  if (x.setup) h += x.setup === 'Flag' ? pill(`Flag · ${x.flag_days}d, ${fx(x.flag_range_pct, 1)}%`, 'var(--blue)', 'var(--line2)') : pill('Bounce', 'var(--blue)', 'var(--line2)');
   if (x.grade) h += x.grade === 'A' ? pill('A setup · 4% risk', 'var(--green)', 'var(--green-bg)') : pill('B setup · 2% risk', 'var(--amber)', 'var(--line2)');
+  if (x.marubozu) h += pill('Marubozu · +1% risk', 'var(--green)', 'var(--green-bg)');
   else if ('grade' in x) h += pill(`No grade · ADX ${fx(x.adx, 1)}`, 'var(--muted)', 'var(--line2)');
   if (x.core_sector === true) h += pill('Strong sector', 'var(--green)', 'var(--green-bg)');
   else if (x.core_sector === false) h += pill('Weak sector', 'var(--amber)', 'var(--line2)');
@@ -113,17 +115,17 @@ function acctCard() {
 }
 
 function triggered(s) {
-  const rows = s.TRIGGERED.map(x => `<tr><th>${tkLink(x.ticker)}</th><td style="white-space:normal;min-width:120px">${flags(x)}</td><td class="r">${fx(x.close)}</td><td class="r down">${fx(x.stop)}</td><td class="r">−${fx(x.stop_pct, 1)}%</td><td class="r">${x.add_at ? fx(x.add_at) : '–'}</td><td class="r up">${fx(x.target_3R)}</td><td class="r">${sharesCell(x.close, x.stop, x.grade)}</td><td class="r">${fx(x.adx, 1)}</td><td class="r">${fx(x.trig_vol_x, 1)}×</td><td class="hide-sm">${esc(x.name)}</td></tr>`).join('');
+  const rows = s.TRIGGERED.map(x => `<tr><th>${tkLink(x.ticker)}</th><td style="white-space:normal;min-width:120px">${flags(x)}</td><td class="r">${fx(x.close)}</td><td class="r down">${fx(x.stop)}</td><td class="r">−${fx(x.stop_pct, 1)}%</td><td class="r">${x.add_at ? fx(x.add_at) : '–'}</td><td class="r up">${fx(x.target_3R)}</td><td class="r">${sharesCell(x.close, x.stop, x.grade, x.marubozu)}</td><td class="r">${fx(x.adx, 1)}</td><td class="r">${fx(x.trig_vol_x, 1)}×</td><td class="hide-sm">${esc(x.name)}</td></tr>`).join('');
   const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Flags</th><th class="r">Close</th><th class="r">Stop (est.)</th><th class="r">Risk</th><th class="r">Add at +1R</th><th class="r">3R target</th><th class="r">Shares</th><th class="r">ADX</th><th class="r">Volume</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
-    : empty('Nothing triggered today', s.market_uptrend ? 'No stock closed above its bounce high on 1.5× volume.' : `The market filter is off. <a href="#/swing/waiting">See the ${s.WAITING.length} stocks waiting for a trigger</a>.`);
+    : empty('Nothing triggered today', s.market_uptrend ? 'No stock closed above its bounce or flag high on 1.5× volume.' : `The market filter is off. <a href="#/swing/waiting">See the ${s.WAITING.length} stocks waiting for a trigger</a>.`);
   return `<h1>Triggered</h1>${banner(s)}${section('Triggered today', 'Every rule passed, CVD included: buy at the next open', 'var(--green)', body)}`;
 }
 
 function waiting(s) {
   const rows = s.WAITING.map(x => `<tr><th>${tkLink(x.ticker)}</th><td style="white-space:normal;min-width:120px">${flags(x)}</td><td class="r">${fx(x.close)}</td><td class="r">${fx(x.trigger_above)}</td><td class="r">${sgnPct((x.trigger_above / x.close - 1) * 100)}</td><td class="r down">${x.stop ? fx(x.stop) : '–'}</td><td class="r">${x.add_at ? fx(x.add_at) : '–'}</td><td class="r">${x.stop ? sharesCell(x.trigger_above, x.stop, x.grade) : '–'}</td><td class="r ${x.adx_ok ? 'up' : ''}" style="${x.adx_ok ? '' : 'color:var(--dim)'}">${fx(x.adx, 1)} ${x.adx_ok ? '✓' : '✕'}</td><td class="r">${big(x.need_volume)}</td><td>${day(x.bounce_date)}</td><td class="hide-sm">${esc(x.name)}</td></tr>`).join('');
-  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Flags</th><th class="r">Close</th><th class="r">Trigger above</th><th class="r">Distance</th><th class="r">Est. stop</th><th class="r">Add at +1R</th><th class="r">Shares at trigger</th><th class="r">ADX 30–50</th><th class="r">Volume needed</th><th>Bounce</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
-    : empty('No bounce candles right now', 'Stocks move here from Forming when they bounce off the 9 or 21 EMA.');
-  return `<h1>Waiting for trigger</h1>${section(`${s.WAITING.length} stocks`, 'Needs a close above the bounce high on 1.5× volume within 3 days, with ADX 30–50 and CVD positive. Tap a ticker for its chart.', 'var(--amber)', body)}`;
+  const body = rows ? `<div class="tw"><table><thead><tr><th>Ticker</th><th>Flags</th><th class="r">Close</th><th class="r">Trigger above</th><th class="r">Distance</th><th class="r">Est. stop</th><th class="r">Add at +1R</th><th class="r">Shares at trigger</th><th class="r">ADX 30–50</th><th class="r">Volume needed</th><th>Bounce / flag</th><th class="hide-sm">Name</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    : empty('No bounces or flags right now', 'Stocks move here when they bounce off the 9 or 21 EMA, or form a tight flag after a surge.');
+  return `<h1>Waiting for trigger</h1>${section(`${s.WAITING.length} stocks`, 'Bounce or tight flag: needs a close above the bounce or flag high on 1.5× volume within 3 days, with ADX 30–50 and CVD positive. A marubozu trigger candle adds 1% risk. Tap a ticker for its chart.', 'var(--amber)', body)}`;
 }
 
 function forming(s) {
@@ -247,7 +249,7 @@ function drawChart(c, tf) {
     line(c.lines.sma50, '#8B949E'); line(c.lines.ema21, '#D29922'); line(c.lines.ema9, '#58A6FF');
     cs.setMarkers(c.markers.slice().sort((a, b) => a.time.localeCompare(b.time)).map(m => m.kind === 'surge'
       ? { time: m.time, position: 'belowBar', color: '#3FB950', shape: 'arrowUp', text: 'Surge' }
-      : { time: m.time, position: 'belowBar', color: '#D29922', shape: 'arrowUp', text: 'Bounce' }));
+      : { time: m.time, position: 'belowBar', color: '#D29922', shape: 'arrowUp', text: m.kind === 'flag' ? 'Flag' : 'Bounce' }));
   }
   if (c.levels) {
     cs.createPriceLine({ price: c.levels.entry, color: '#3FB950', lineStyle: 2, lineWidth: 1, title: 'Trigger' });
@@ -265,9 +267,9 @@ async function chartPage(s, tk) {
   const L = c.levels, mk = (l, v, col) => `<div><span class="muted">${l}</span><b class="num" style="color:${col || 'var(--text)'}">${v}</b></div>`;
   const plan = L ? `<section class="card pad"><h2 style="margin-bottom:12px">Trade plan if it triggers</h2><div class="plan">
       ${mk('Entry (est.)', fx(L.entry))}${mk(`Stop (−${fx((1 - L.stop / L.entry) * 100, 1)}%)`, fx(L.stop), 'var(--red)')}
-      ${L.grade ? mk('Setup', L.grade === 'A' ? 'A · 4% risk' : 'B · 2% risk', L.grade === 'A' ? 'var(--green)' : 'var(--amber)') : ''}${L.add_at ? mk('Add same size at +1R', fx(L.add_at), 'var(--blue)') : ''}
-      ${mk('Sell half at 3R', fx(L.target), 'var(--green)')}${mk('Risk per share', fx(L.entry - L.stop))}${(() => { const z = sizeFor(L.entry, L.stop, L.grade); return z ? mk('Shares', z.sh.toLocaleString()) + mk('Position', '$' + Math.round(z.value).toLocaleString() + ' (' + z.pct.toFixed(0) + '%)') : mk('Shares', '<a href="#/swing/market" style="font-size:14px">set account</a>'); })()}</div>
-      <p class="muted" style="margin-top:12px">Shares = your account × risk % ÷ risk per share, max 30% of the account. Recalculate the stop from your actual fill: 12–20% below it, or the swing low in between. At +1R, buy the same number of shares again and move the stop on everything to your entry. Sell half of everything at 3R; sell the rest on a close below the 21 EMA or after 20 days.</p></section>`
+      ${L.setup ? mk('Pattern', L.setup === 'Flag' ? 'Tight flag' : 'Bounce', 'var(--blue)') : ''}${L.grade ? mk('Setup', (L.grade === 'A' ? 'A · ' : 'B · ') + (L.risk_pct || (L.grade === 'A' ? 4 : 2)) + '% risk' + (L.marubozu ? ' (marubozu +1%)' : ''), L.grade === 'A' ? 'var(--green)' : 'var(--amber)') : ''}${L.add_at ? mk('Add same size at +1R', fx(L.add_at), 'var(--blue)') : ''}
+      ${mk('Sell half at 3R', fx(L.target), 'var(--green)')}${mk('Risk per share', fx(L.entry - L.stop))}${(() => { const z = sizeFor(L.entry, L.stop, L.grade, L.marubozu); return z ? mk('Shares', z.sh.toLocaleString()) + mk('Position', '$' + Math.round(z.value).toLocaleString() + ' (' + z.pct.toFixed(0) + '%)') : mk('Shares', '<a href="#/swing/market" style="font-size:14px">set account</a>'); })()}</div>
+      <p class="muted" style="margin-top:12px">Shares = your account × risk % ÷ risk per share, max 30% of the account. Recalculate the stop from your actual fill: 12–20% below it, or the swing low (flag low for flags) in between. A marubozu trigger candle (green, body 80%+ of the day's range) adds 1% risk. At +1R, buy the same number of shares again and move the stop on everything to your entry. Sell half of everything at 3R; sell the rest on a close below the 21 EMA or after 20 days.</p></section>`
     : `<section class="card pad"><h2 style="margin-bottom:12px">What to wait for</h2><div class="plan">${mk('9 EMA', fx(c.ema_now.ema9), 'var(--blue)')}${mk('21 EMA', fx(c.ema_now.ema21), 'var(--amber)')}</div>
       <p class="muted" style="margin-top:12px">A low within 1% of either line with a close above it is a bounce candle. The stock then moves to Waiting.</p></section>`;
   const surges = c.markers.filter(m => m.kind === 'surge').map(m => day(m.time)).join(', ');

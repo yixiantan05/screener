@@ -68,24 +68,33 @@ def chart_json(tk, d, info, kind, name, market_up):
               ['200k+ shares a day', f'{d.vol20.iat[n - 1] / 1e3:,.0f}k', 'ok'],
               ['Market cap $100M–10B', f"{'$' + format(info['mcap'] / 1e9, '.2f') + 'B' if info.get('mcap') else 'Russell 2000 member'}", 'ok'],
               ['Strong backtest sector (tech, industrials, energy; health care in the Russell 2000)', info.get('nsector', '') or '–', 'ok' if info.get('core_sector') else 'no'],
-              ['Above 50 SMA, 9 EMA > 21 EMA', '', 'ok'],
-              ['Surge in last 6 days (3×, +10–25%)', '', 'ok']]
+              ['Above 50 SMA, 9 EMA > 21 EMA', '', 'ok']]
+    if info.get('setup') == 'Flag':
+        checks.append(['Surge 3–10 days before the breakout (3×, +10–25%)', pd.Timestamp(info['surge_date']).strftime('%-d %b'), 'ok'])
+    else:
+        checks.append(['Surge in last 6 days (3×, +10–25%)', '', 'ok'])
     if kind in ('waiting', 'triggered'):
         b = int(d.index[d.date.dt.strftime('%Y-%m-%d') == info['bounce_date']][0])
-        out['markers'].append(dict(time=info['bounce_date'], kind='bounce'))
+        out['markers'].append(dict(time=info['bounce_date'], kind='flag' if info.get('setup') == 'Flag' else 'bounce'))
         entry = info.get('trigger_above') or info['close']
         stop = info.get('stop') or stop_for(d, b, entry)
         g = s.grade(float(x.adx))
         out['levels'] = dict(entry=r2(entry), stop=r2(stop), target=r2(entry + 3 * (entry - stop)),
                              add_at=r2(entry + s.RULES['add_at_R'] * (entry - stop)))
+        out['levels'].update(setup=info.get('setup', 'Bounce'), marubozu=bool(info.get('marubozu')))
         if g is not None:
-            out['levels'].update(grade=g, risk_pct=s.RULES['risk_a'] if g == 'A' else s.RULES['risk_b'])
-        checks.append(['Bounce candle off 9/21 EMA', pd.Timestamp(info['bounce_date']).strftime('%-d %b'), 'ok'])
+            out['levels'].update(grade=g, risk_pct=s.risk_for(g, bool(info.get('marubozu'))))
+        if info.get('setup') == 'Flag':
+            checks.append([f"Tight flag: {info['flag_days']} days, range within 15%, closes above 21 EMA",
+                           f"{info['flag_range_pct']}% range", 'ok'])
+        else:
+            checks.append(['Bounce candle off 9/21 EMA', pd.Timestamp(info['bounce_date']).strftime('%-d %b'), 'ok'])
         checks.append(['ADX 30–50', f'{x.adx:.1f}', 'ok' if adx_ok else 'no'])
         if kind == 'waiting':
             checks.append([f'Close > {entry:.2f} on 1.5× volume', 'waiting', 'wait'])
         else:
-            checks.append(['Closed above bounce high on 1.5× volume', f"{info['trig_vol_x']}×", 'ok'])
+            checks.append([f"Closed above {'flag' if info.get('setup') == 'Flag' else 'bounce'} high on 1.5× volume", f"{info['trig_vol_x']}×", 'ok'])
+            checks.append(['Marubozu trigger candle (+1% risk)', 'yes' if info.get('marubozu') else 'no', 'ok' if info.get('marubozu') else 'wait'])
     else:
         out['ema_now'] = dict(ema9=r2(x.ema9), ema21=r2(x.ema21))
         st = info.get('status', 'above')
