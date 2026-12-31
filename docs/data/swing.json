@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-30",
- "built": "2026-12-31T03:07+00:00",
+ "built": "2026-12-31T09:20+00:00",
  "market": "QQQ",
  "market_uptrend": true,
  "scanned": 2575,
@@ -1172,9 +1172,9 @@
      {
       "name": "Other",
       "n": 12,
-      "r5": -0.31,
+      "r5": -0.23,
       "r20": -1.4,
-      "r60": -13.39,
+      "r60": -11.43,
       "breadth": 33,
       "state": "Mixed",
       "leaders": [
@@ -1184,14 +1184,14 @@
         "r20": 12.77
        },
        {
+        "ticker": "VUECF",
+        "name": "Verdera Energy Corp",
+        "r20": 11.77
+       },
+       {
         "ticker": "BOOM",
         "name": "Dmc Global Inc",
         "r20": 11.3
-       },
-       {
-        "ticker": "VUECF",
-        "name": "Verdera Energy Corp",
-        "r20": 6.94
        }
       ],
       "on_lists": []
@@ -4340,9 +4340,7 @@
    "mcap": 1901403786.0,
    "sector_etf": "XLK",
    "sector_up": false,
-   "iwm_up": false,
-   "earnings": "2027-03-02",
-   "earnings_days": 44
+   "iwm_up": false
   },
   {
    "ticker": "SMHI",
@@ -4372,9 +4370,7 @@
    "mcap": 251147879.0,
    "sector_etf": "XLE",
    "sector_up": false,
-   "iwm_up": false,
-   "earnings": "2027-02-24",
-   "earnings_days": 40
+   "iwm_up": false
   },
   {
    "ticker": "EGG",
@@ -4434,9 +4430,7 @@
    "mcap": 224422874.0,
    "sector_etf": "XLV",
    "sector_up": false,
-   "iwm_up": false,
-   "earnings": "2027-03-31",
-   "earnings_days": 65
+   "iwm_up": false
   },
   {
    "ticker": "FBYD",
@@ -4463,9 +4457,7 @@
    "mcap": 497725621.0,
    "sector_etf": "XLI",
    "sector_up": true,
-   "iwm_up": false,
-   "earnings": "2027-03-29",
-   "earnings_days": 63
+   "iwm_up": false
   },
   {
    "ticker": "PRLD",
@@ -4492,9 +4484,7 @@
    "mcap": 325086904.0,
    "sector_etf": "XLV",
    "sector_up": false,
-   "iwm_up": false,
-   "earnings": "2027-03-09",
-   "earnings_days": 49
+   "iwm_up": false
   },
   {
    "ticker": "XNDU",
@@ -4521,9 +4511,7 @@
    "mcap": 953965750.0,
    "sector_etf": "XLK",
    "sector_up": false,
-   "iwm_up": false,
-   "earnings": "2027-03-03",
-   "earnings_days": 45
+   "iwm_up": false
   },
   {
    "ticker": "NUAI",
@@ -4550,9 +4538,7 @@
    "mcap": 664893569.0,
    "sector_etf": "XLE",
    "sector_up": false,
-   "iwm_up": false,
-   "earnings": "2027-03-11",
-   "earnings_days": 51
+   "iwm_up": false
   }
  ],
  "FORMING": [
@@ -4576,9 +4562,7 @@
    "mcap": 5913148764.0,
    "sector_etf": "XLB",
    "sector_up": false,
-   "iwm_up": false,
-   "earnings": "2027-02-25",
-   "earnings_days": 41
+   "iwm_up": false
   }
  ],
  "iwm_uptrend": false,
