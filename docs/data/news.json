@@ -1,86 +1,104 @@
 {
- "built": "2026-12-30T09:18+00:00",
+ "built": "2026-12-31T03:07+00:00",
  "items": [
   {
-   "ticker": "MP",
-   "tag": "Waiting",
-   "title": "USAR, MP, CRML, UUUU Head For 2026 Losses \u2014 Thailand Seeks Myanmar Mine Suspensions As China Weighs Export Curbs",
-   "url": "https://stocktwits.com/news-articles/markets/equity/usar-mp-crml-uuuu-2026-losses-thailand-myanmar-mine-suspensions-china-export-curbs/cNdyAoYRaQb",
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation \u2014 ANT, UBER, INTC, NVDA, SPCX In Focus",
+   "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-drop-for-third-session-amid-broader-tech-weakness-while-fed-minutes-reveal-lingering-inflation-ant-uber-intc-nvda-spcx-in-focus/cNdzimRRaXP",
    "source": "Stocktwits",
-   "time": "2026-12-30T07:03:03+00:00",
-   "summary": "Thailand flagged 33 mining sites in Myanmar and sought suspensions at mines suspected of polluting rivers."
+   "time": "2026-12-30T23:51:20+00:00",
+   "summary": "Minutes from the Federal Reserve\u2019s December meeting showed unanimous support for the 25-basis-point hike, along with broad expectations for more hikes in 2027."
   },
   {
    "ticker": "QQQ",
    "tag": "Market",
-   "title": "QQQ Is Ending 2026 Up 10% \u2014 Martin Varsavsky Explains How The Fund Delivered 4.6x Returns In 9 Years",
-   "url": "https://stocktwits.com/news-articles/markets/equity/qqq-is-ending-2026-up-10-martin-varsavsky-explains-how-the-fund-delivered-4-6x-returns-in-9-years/cNdynvhRafp",
-   "source": "Stocktwits",
-   "time": "2026-12-30T04:40:59+00:00",
-   "summary": "Martin Varsavsky, a Google-backed serial entrepreneur, said in a post on X that if an investor had put $1 million into the Invesco QQQ Trust at the start of 2018, it would now be worth $4.6 million, implying around an 18.5% return a year."
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "Jim Cramer Sees Weeks of \u2018Purgatory\u2019 for Stocks After Death Cross Hits S&P 500 and Dow",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-sees-weeks-purgatory-033136820.html",
-   "source": "Benzinga",
-   "time": "2026-12-30T03:31:36+00:00",
-   "summary": "CNBC host Jim Cramer said investors face more than a month of limbo for some \u201cterrific\u201d stocks after the S&P 500 and Dow Jones Industrial Average flashed a death cross, as top tech CEOs are set to face congressional hearings next year. Warns of \u2018Purgatory\u2019 After Death Cross In a post on X Tuesday, Cramer said the \u201cdeath cross alert is back\u201d and warned investors to expect an \u201cendless jeremiad\u201d of bearish commentary. With Congressional hearings on AI safety also coming, the \u2018Mad Money\u2019 host said t"
+   "title": "Nvidia, Microsoft and Alphabet Just Got Major Vote of Confidence From Options Traders",
+   "url": "https://finance.yahoo.com/markets/options/articles/nvidia-microsoft-alphabet-just-got-231325292.html",
+   "source": "GuruFocus.com",
+   "time": "2026-12-30T23:13:25+00:00",
+   "summary": "Investors Are Betting Big on These 5 Tech Stocks for a 2027 Comeback"
   },
   {
    "ticker": "QQQ",
    "tag": "Market",
-   "title": "S&P 500, Nasdaq Drop Most In A Week After Cyberattack Targets Google\u2019s Gemini \u2014 NVDA, GOOG, SBUX, SPCX, COIN In Focus",
-   "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-drop-most-in-a-week-after-cyberattack-targets-google-s-gemini-nvda-goog-sbux-spcx-coin-in-focus/cNdDIwbRafX",
-   "source": "Stocktwits",
-   "time": "2026-12-29T22:53:25+00:00",
-   "summary": "The S&P 500 and Nasdaq 100 dropped for the second straight session amid thin year-end trading volumes."
+   "title": "If I Only Had $100 per Month to Invest, Here's the ETF I'd Buy Without a Second Thought",
+   "url": "https://www.fool.com/investing/2026/12/30/if-i-only-had-usd100-per-month-to-invest-here-s-the-etf-i-d-buy-without-a-second-thought/",
+   "source": "Motley Fool",
+   "time": "2026-12-30T22:57:02+00:00",
+   "summary": "Is your index fund as diversified as it looks? My pick holds the whole S&P 500 at about 0.2% per stock."
   },
   {
    "ticker": "SPY",
    "tag": "Market",
-   "title": "The S&P 500 Curse? 2026\u2019s New Members Are Down 6% on Average",
-   "url": "https://247wallst.com/investing/2026/12/29/the-sp-500-curse-2026s-new-members-are-down-6-on-average/",
+   "title": "Baidu Stock Trades for Less Than Its Net Cash and Investments. Buy the Dip?",
+   "url": "https://247wallst.com/investing/2026/12/30/baidu-stock-trades-for-less-than-its-net-cash-and-investments-buy-the-dip/",
    "source": "24/7 Wall St.",
-   "time": "2026-12-29T21:32:32+00:00",
-   "summary": "Axiom is about to join the S&P 500, and the index keeps adding stocks right after their biggest runs. Does that timing quietly cost SPY owners, or is the real damage happening somewhere investors rarely look?"
-  },
-  {
-   "ticker": "MP",
-   "tag": "Waiting",
-   "title": "Critical Metals Jumps 17% as Trump Lets a China Chip Ban Become Law and Rare-Earth Fears Rise. The Stock Is Still Down 41% This Year",
-   "url": "https://247wallst.com/investing/2026/12/29/critical-metals-jumps-17-as-trump-lets-a-china-chip-ban-become-law-and-rare-earth-fears-rise-the-stock-is-still-down-41-this-year/",
-   "source": "24/7 Wall St.",
-   "time": "2026-12-29T19:57:25+00:00",
-   "summary": "A Greenland rare-earth developer with no revenue and a going-concern warning just became Wall Street's favorite hedge against Beijing's next move. One looming trade truce could decide whether the rally has real footing or collapses."
+   "time": "2026-12-30T21:32:35+00:00",
+   "summary": "Baidu's balance sheet says the market is paying nothing for its search engine, cloud business, and robotaxis. So why does the stock keep sinking, and what could keep that cash out of shareholders' hands?"
   },
   {
    "ticker": "SPY",
    "tag": "Market",
-   "title": "How Long Can a Comeback Take? $1,000 in Harley-Davidson From 2006 Is Still Worth Less Than $800 After a More Than 50% Rally This Year",
-   "url": "https://247wallst.com/investing/2026/12/29/how-long-can-a-comeback-take-1000-in-harley-davidson-from-2006-is-still-worth-less-than-800-after-a-more-than-50-rally-this-year/",
-   "source": "24/7 Wall St.",
-   "time": "2026-12-29T19:28:18+00:00",
-   "summary": "Harley-Davidson survived a credit crunch, tariff fights and a bankrupt electric spinoff, and its new CEO has the stock roaring. Yet two decades of patient holders still sit underwater while the S&P 500 soared. Can the next chapter finally close the gap?"
+   "title": "The S&P 500 Is Ending 2026 5% Below Its Record. Should You Sell Before 2027?",
+   "url": "https://www.trefis.com/stock/spy/articles/639884/the-s-p-500-is-ending-2026-5-below-its-record-should-you-sell-before-2027/2026-12-30",
+   "source": "Trefis",
+   "time": "2026-12-30T20:35:03+00:00",
+   "summary": "You may be wondering whether to sell some stocks before the new year. The S&P 500, an index of 500 large US companies, is not ending 2026 at a high. On December 29, it was 5.4% below its October 6, 2026 record."
   },
   {
-   "ticker": "QQQ",
+   "ticker": "SPY",
    "tag": "Market",
-   "title": "Exchange-Traded Funds Lower as US Equities Fall After Midday",
-   "url": "https://finance.yahoo.com/markets/articles/exchange-traded-funds-lower-us-180840526.html",
-   "source": "MT Newswires",
-   "time": "2026-12-29T18:08:40+00:00",
-   "summary": "Broad Market Indicators Broad-market exchange-traded funds IWM and IVV fell. Actively traded I"
+   "title": "Goldman Is Cutting Memory Stocks With One Hand and Calling Micron a Buy With the Other",
+   "url": "https://247wallst.com/investing/2026/12/30/goldman-is-cutting-memory-stocks-with-one-hand-and-calling-micron-a-buy-with-the-other/",
+   "source": "24/7 Wall St.",
+   "time": "2026-12-30T20:32:27+00:00",
+   "summary": "One Goldman unit trimmed its memory bets just as another told investors to buy Micron after a seven-day slide. Both claim to see the supply picture clearly, and only one can be right about what 2028 brings."
   },
   {
    "ticker": "MP",
+   "tag": "Forming",
+   "title": "Is MP Materials the Best Way to Play America's Rare-Earth Push in 2027?",
+   "url": "https://www.fool.com/investing/2026/12/30/is-mp-materials-the-best-way-to-play-americas-rare-earth-push-in-2027/",
+   "source": "Motley Fool",
+   "time": "2026-12-30T17:35:02+00:00",
+   "summary": "Washington is pouring money and policy into rare-earth metals, and MP Materials owns the assets everyone wants."
+  },
+  {
+   "ticker": "NLST",
    "tag": "Waiting",
-   "title": "USA Rare Earth Is Up 7% Today and 43% in a Week on China Export Fears. What Will It Take to Get USAR Stock Back to $12?",
-   "url": "https://247wallst.com/investing/2026/12/29/usa-rare-earth-is-up-7-today-and-43-in-a-week-on-china-export-fears-what-will-it-take-to-get-usar-stock-back-to-12/",
+   "title": "Netlist Has Ripped 669% in a Year as Samsung and Micron Pay Up: Is It Too Late to Buy?",
+   "url": "https://www.tikr.com/blog/netlist-has-ripped-618-in-a-year-as-samsung-and-micron-pay-up-is-it-too-late-to-buy?ref=yahoofinance&tlnk=yf-261230-qv4fr34h",
+   "source": "TIKR",
+   "time": "2026-12-30T16:53:35+00:00",
+   "summary": "Key TakeawaysNetlist stock is up 669% in the past year after Samsung and Micron agreed to license its memory patents and settle years of lawsuits. The licenses lifted Netlist\u2019s third-quarter gross margin to 65."
+  },
+  {
+   "ticker": "MP",
+   "tag": "Forming",
+   "title": "Up Nearly 15% in the Past Month, Here\u2019s How You Should Play the Renewed MP Materials Stock Rally",
+   "url": "https://www.barchart.com/story/news/9481402/up-nearly-15-in-the-past-month-heres-how-you-should-play-the-renewed-mp-materials-stock-rally",
+   "source": "Barchart",
+   "time": "2026-12-30T16:19:11+00:00",
+   "summary": "MP Materials\u2019 nearly 15% rally for the month is putting the rare earth producer back on radar as potential Chinese retaliation could strengthen the case for U.S. domestic supply."
+  },
+  {
+   "ticker": "MP",
+   "tag": "Forming",
+   "title": "MP Materials Stock Is Up $8 On China's Threat. What Would A Rare Earth Ban Really Pay?",
+   "url": "https://www.trefis.com/stock/mp/articles/637988/mp-materials-stock-and-china-s-threat-what-would-a-rare-earth-ban-really-pay/2026-12-30",
+   "source": "Trefis",
+   "time": "2026-12-30T13:50:19+00:00",
+   "summary": "China may stop selling rare earths, the metals in the magnets in your car and phone. If it does, who gets paid more? Investors are betting on MP Materials, which runs a rare earth mine in California. Its stock has gone from $35.11 on December 18 to $42.77 on Tuesday, December 29."
+  },
+  {
+   "ticker": "NLST",
+   "tag": "Waiting",
+   "title": "Micron\u2019s Best Trade of 2026 Might Be Its Patent Settlement With Netlist",
+   "url": "https://247wallst.com/investing/2026/12/30/microns-best-trade-of-2026-might-be-its-patent-settlement-with-netlist/",
    "source": "24/7 Wall St.",
-   "time": "2026-12-29T14:51:59+00:00",
-   "summary": "Beijing has threatened retaliation over new U.S. chip controls, and one rare earth stock sits squarely on China's export control list. A rally this sharp leaves bulls cheering and bears pointing to the numbers underneath it."
+   "time": "2026-12-30T12:43:15+00:00",
+   "summary": "Micron got a stake in Netlist for pennies on the share while agreeing to a far bigger bill. The paper gain looks huge, but the real reason Micron settled has little to do with the stock."
   },
   {
    "ticker": "XNDU",
@@ -99,24 +117,6 @@
    "source": "Stocktwits",
    "time": "2026-12-29T06:17:06+00:00",
    "summary": "Netlist is on track to post over 600% returns in 2026 and is eclipsing gains of major players, including Micron Technology and Western Digital."
-  },
-  {
-   "ticker": "NLST",
-   "tag": "Waiting",
-   "title": "Little known AI memory stock with Micron in its corner surges 17%",
-   "url": "https://www.thestreet.com/investing/stocks/little-known-ai-memory-stock-netlist-with-micron-in-its-corner-surges-17",
-   "source": "TheStreet",
-   "time": "2026-12-29T02:03:00+00:00",
-   "summary": "Netlist\u2019s $600 million licensing agreement with the memory chip giant is set to transform its earnings."
-  },
-  {
-   "ticker": "NLST",
-   "tag": "Waiting",
-   "title": "Netlist (NLST) Stock Looks Fully Priced As Earnings Face A Durability Test",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/netlist-nlst-stock-looks-fully-001103748.html",
-   "source": "Simply Wall St.",
-   "time": "2026-12-29T00:11:03+00:00",
-   "summary": "Netlist has delivered extremely strong share price gains over the past year, which puts a bright spotlight on what investors are paying for each dollar of its earnings. With the stock now trading at US$6.25, the central issue is whether that price can be squared with the profits the business is currently generating. The share price gain over the past year is very large, so anyone buying today is effectively betting that current earnings can support a very different valuation profile to a..."
   },
   {
    "ticker": "NUAI",
@@ -162,24 +162,6 @@
    "source": "Simply Wall St.",
    "time": "2026-12-24T13:09:41+00:00",
    "summary": "The Morning Bull - Canadian Market Morning Update Thursday, 24 Dec 2026 Canadian equities look set for a mildly positive open, with S&P/TSX 60 futures drifting higher alongside firm U.S. contracts. The single driver today is U.S. inflation data and what it implies for future interest rates. November core PCE, the U.S. Federal Reserve\u2019s preferred inflation gauge, rose 0.2% month over month, easing from October\u2019s 0.3%. At the same time, the U.S. 10 year Treasury yield sits near 5.03%, keeping..."
-  },
-  {
-   "ticker": "SMHI",
-   "tag": "Waiting",
-   "title": "Seacor Marine (SMHI) is a Great Momentum Stock: Should You Buy?",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/seacor-marine-smhi-great-momentum-160005807.html",
-   "source": "Zacks",
-   "time": "2026-12-23T16:00:05+00:00",
-   "summary": "Does Seacor Marine (SMHI) have what it takes to be a top stock pick for momentum investors? Let's find out."
-  },
-  {
-   "ticker": "ALOY",
-   "tag": "Forming",
-   "title": "Rare Earth Stocks to Watch If China Tightens Supply Again",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-watch-china-100709534.html",
-   "source": "Simply Wall St.",
-   "time": "2026-12-23T10:07:09+00:00",
-   "summary": "Rare earths suddenly sit at the fault line of the US China tech clash, and that matters far beyond metal markets. If China tightens exports, the scramble for non Chinese supply could reshape how advanced manufacturing and semiconductors source critical materials, rewarding some stocks and sidelining others. This article walks through three rare earth exposed companies from our screener, and explores how this potential reset might affect their risk and opportunity. The three rare earth exposed..."
   }
  ]
 }
