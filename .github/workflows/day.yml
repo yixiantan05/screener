@@ -1,14 +1,10 @@
 name: Day trading pre-market scan
-# Mon–Fri at 12:00, 13:00, 13:45 and 14:20 UTC.
-# US winter: 7:00, 8:00, 8:45, 9:20am New York = 8:00, 9:00, 9:45, 10:20pm Singapore.
-# US summer (Mar–Nov) the same runs land one hour later in New York time.
-# GitHub can start scheduled runs 5–20 minutes late. Run it by hand any time from the Actions tab.
+# Scans at about 8:00, 8:45 and 9:15am New York (9:00, 9:45 and 10:15pm Singapore in US winter; an hour earlier in summer).
+# GitHub has been starting this repo's scheduled runs 3-9 hours late, so it is asked every hour from early on.
+# The first run that starts within 3 hours of the first scan waits for it, then does all three. The others quit in seconds.
 on:
   schedule:
-    - cron: '0 12 * * 1-5'
-    - cron: '0 13 * * 1-5'
-    - cron: '45 13 * * 1-5'
-    - cron: '20 14 * * 1-5'
+    - cron: '17 3-13 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,18 +14,18 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 330
     steps:
-      - name: Skip late scheduled runs
+      - name: Is it the right time?
         id: gate
         run: |
-          # A pre-market scan after 15:00 UTC is useless and just adds a commit.
-          # Runs started by hand (workflow_dispatch) always go ahead.
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "$(date -u +%H%M)" -gt 1500 ]; then
-            echo "It is $(date -u +%H:%M) UTC, after 15:00 UTC: skipping this scan."
-            echo "go=false" >> "$GITHUB_OUTPUT"
-          else
+          # Runs started by hand always go ahead, with one scan straight away.
+          t=$(TZ=America/New_York date +%H%M)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$t" -ge 0500 ] && [ "$t" -lt 0920 ]; }; then
             echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "It is $t in New York: nothing to do."
+            echo "go=false" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
         if: steps.gate.outputs.go == 'true'
@@ -40,24 +36,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
         if: steps.gate.outputs.go == 'true'
-      - name: Run day scan
+      - name: Scan and save
         if: steps.gate.outputs.go == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scripts/build_day.py
-      - name: Save results
-        if: steps.gate.outputs.go == 'true'
-        run: |
-          git config user.name "screener-bot"
-          git config user.email "screener-bot@users.noreply.github.com"
-          git add -A docs/data
-          git diff --cached --quiet && exit 0
-          git commit -m "Day scan $(date -u +%F\ %H:%M)"
-          for i in 1 2 3 4 5; do
-            if git pull --rebase -X theirs && git push; then exit 0; fi
-            echo "Push failed (try $i of 5), retrying in 10 seconds"
-            git rebase --abort 2>/dev/null || true
-            sleep 10
-          done
-          echo "Could not push after 5 tries"
-          exit 1
+        run: bash scripts/day_scans.sh "${{ github.event_name }}"

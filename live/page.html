@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day trading notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"><script src="/lightweight-charts.js"></script>
+<style>
+main{gap:18px;padding-top:20px}
+.tabs button{flex:none;padding:10px 14px;font:500 14px Inter,system-ui,sans-serif;color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button.on{color:#fff;font-weight:600;border-bottom-color:var(--green)}
+.scroll{overflow-x:auto}table.d{width:100%;border-collapse:collapse;font-size:14px}
+.d th{text-align:right;font-weight:500;font-size:12px;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.d td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.d th:first-child,.d td:first-child,.d .l{text-align:left}.d tr[data-t]{cursor:pointer}.d tr[data-t]:hover,.d tr.sel{background:#1B222C}
+.setup{border:1px solid #23562F;background:var(--green-bg);border-radius:12px;padding:18px 20px}.setup.hit{border-color:var(--amber);background:var(--amber-bg)}
+.setup .t{font:600 24px 'Space Grotesk',sans-serif}.nums{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:12px}
+.nums div span{display:block;font-size:12px;color:var(--muted)}.nums div b{font:600 20px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#21262D;color:var(--text2)}
+.tag.g{background:var(--green-bg);color:var(--green)}.tag.r{background:var(--red-bg);color:var(--red)}.tag.a{background:var(--amber-bg);color:var(--amber)}
+.ok{color:var(--green)}.no{color:var(--dim)}#chart{height:380px}
+.note{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:14px 20px;border-bottom:1px solid var(--line)}
+.note label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.note input,.note select{background:var(--bg);color:var(--text);border:1px solid var(--btn);border-radius:8px;padding:9px 10px;font:14px Inter,sans-serif}
+.note input.n{width:90px}.note .w{flex:1 1 260px}.note .who{min-width:150px}.empty{padding:20px;color:var(--muted);font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:700px){main{padding-left:14px;padding-right:14px}}
+</style></head><body>
+<header class="top"><div class="top-in"><div class="row1"><span class="brand">Day trading: notes and rule tests</span>
+<span><a class="btn" href="/#/day/live">← Live page</a><button id="snd" hidden></button></span><p class="status" id="status" role="status">Connecting…</p></div>
+<nav class="tabs" id="tabs"><button data-v="trades" class="on">Trades and notes</button><button data-v="results">Results</button><button data-v="rules">Rules</button></nav></div></header>
+<main>
+<section id="live" hidden><div id="ban"></div><div id="setups" aria-live="polite"></div>
+<div class="split" style="margin-top:18px"><div class="main"><div class="card"><div class="sec-head"><h2>Stocks moving today</h2><span class="muted">Green = passes the rule. Click a row for its chart.</span></div><div class="scroll" id="watch"></div></div></div>
+<div class="side"><div class="card"><div class="sec-head"><h2 id="ct">Chart</h2><span class="muted" id="cs"></span></div><div id="chart"></div></div><div class="card"><div class="sec-head"><h2>Today's paper trades</h2></div><div class="scroll" id="today"></div></div></div></div></section>
+<section id="trades"><div class="card"><div class="sec-head"><h2>Trades and notes</h2><span class="muted">Every setup is logged for you. Add what you actually did.</span></div><div id="notes"></div></div></section>
+<section id="results" hidden></section>
+<section id="rules" hidden><div class="card pad"><h2>The rules being tested</h2><ul style="line-height:1.9;color:var(--text2)">
+<li><b>Stock:</b> up 10–50% on the day, $2–20, float under 20M shares, one of the top 3 qualifying gainers.</li>
+<li><b>Volume:</b> today's volume is already 25% of a normal full day (shown as 5.0× or more).</li>
+<li><b>Time:</b> new entries 9:30–10:30am New York only.</li>
+<li><b>Setup:</b> the first pullback after a new high of the day. 1–5 one-minute candles, giving back no more than half the move, on lighter volume, with MACD above its signal line.</li>
+<li><b>Buy:</b> 2 cents above the last pullback candle's high. <b>Stop:</b> 1 cent under the pullback low. <b>Target:</b> 2R.</li>
+<li><b>Time stop:</b> sell if a candle closes at or below your entry 3 minutes or more after buying. Everything is closed by 11:00am.</li>
+<li><b>Risk:</b> 2% a trade on a US$1,480 paper account. One position at a time, 3 trades a day, stop after 2 losses.</li></ul>
+<p class="muted">Not proven. The first backtest (38–45% wins, about 0.5R a trade) picked stocks using information from later in the day, so expect lower. Paper trades include 0.2% slippage on entries and stops, but no commission. Winners are capped at the target price, even if the stock jumps past it. Prices are free Yahoo data and can lag. No orders are ever sent.</p></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=v=>v==null?'–':v>=1e6?(v/1e6).toFixed(1)+'M':Math.round(v/1e3)+'k',D=v=>v==null?'–':'$'+Number(v).toFixed(v<2?3:2),sg=(v,u='R')=>v==null?'–':`<span class="${v>0?'up':v<0?'down':''}">${v>0?'+':''}${Number(v).toFixed(2)}${u}</span>`;
+let view='trades',sel=null,auto=true,S=null,ctx=null,known=new Set(),first=true,chart,cs,e9,vw,lines=[],ctk=null;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));for(const v of['trades','results','rules'])$(v).hidden=v!==view;if(view==='trades'||view==='results')more()});
+$('snd').onclick=()=>{ctx=ctx||new AudioContext();ctx.resume();beep();$('snd').textContent='Alerts are on';$('snd').setAttribute('aria-pressed','true');if('Notification'in window)Notification.requestPermission()};
+function beep(){if(!ctx)return;[0,.18,.36].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ctx.destination);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+.12)})}
+const api=async(u,o)=>{const r=await fetch(u,o),j=await r.json();if(!r.ok)throw Error(j.error||r.status);return j};
+const why={'target':'Hit target','stop':'Stopped','stop (fill bar)':'Stopped at once','time stop':'Time stop','11:00 close':'Closed at 11:00'};
+async function tick(){try{S=await api('/api/state')}catch(e){$('status').textContent='Not connected. Is the Terminal window still running?';setTimeout(tick,3000);return}
+ $('status').textContent=`${S.mode==='replay'?'REPLAY of '+S.day+' · ':''}New York ${S.ny} · Singapore ${S.sg} · prices updated ${S.updated||'–'}`;
+ $('ban').innerHTML=(S.late?`<div class="banner off" style="margin-bottom:12px"><div><b>Prices are about ${S.late} minutes behind</b><p class="sub">Do not use these alerts to paper trade right now. Late setups are logged but not counted.</p></div></div>`:'')+(S.err?`<div class="banner off" style="margin-bottom:12px"><div><b>Problem: ${E(S.err)}</b><p class="sub">It keeps trying by itself. If this stays for 5 minutes, restart it.</p></div></div>`:'')+(S.stop?`<div class="banner off"><div><b>${E(S.stop)}</b><p class="sub">Any more setups today are logged but not counted.</p></div></div>`:`<div class="banner" style="background:var(--panel);border:1px solid var(--line)"><div><b>${E(S.msg)}</b><p class="sub">${S.trades} of 3 trades · ${S.losses} of 2 losses · paper account $${S.account.toFixed(2)}${S.slow?' · fast search unavailable, so new movers can take about 8 minutes to appear':''}</p></div></div>`);
+ for(const a of S.armed)if(!known.has(a.key)){known.add(a.key);if(!first){beep();if('Notification'in window&&Notification.permission==='granted')new Notification(`${a.ticker}: buy above ${D(a.trigger)}`,{body:`Stop ${D(a.stop)}, target ${D(a.target)}, ${a.shares} shares`})}if(auto)sel=a.ticker}
+ first=false;
+ $('setups').innerHTML=S.armed.map(a=>`<div class="setup ${a.hit?'hit':''}" style="margin-top:12px"><span class="t">${E(a.ticker)}</span> &nbsp;<span class="tag ${a.hit?'a':'g'}">${a.hit?'Triggered now':'Setup: waiting for breakout'}</span> <span class="muted">since ${a.at} · up ${a.gain}% · now ${D(a.price)}</span><div class="nums"><div><span>Buy above</span><b>${D(a.trigger)}</b></div><div><span>Stop</span><b class="down">${D(a.stop)}</b></div><div><span>Target (2R)</span><b class="up">${D(a.target)}</b></div><div><span>Shares</span><b>${a.shares}</b></div><div><span>Risk</span><b>$${a.risk.toFixed(2)}</b></div><div><span>Cost</span><b>$${a.cost.toFixed(0)}</b></div></div></div>`).join('');
+ if(!sel&&S.watch.length)sel=S.watch[0].ticker;
+ const c=(o,v)=>`<td class="${o?'ok':'no'}">${v}</td>`,cl={Setup:'g','In trade':'a',Watching:'g'};
+ $('watch').innerHTML=S.watch.length?`<table class="d"><thead><tr><th>Stock</th><th class="l">Status</th><th>Price</th><th>Gain</th><th>Volume</th><th>Float</th><th>Top 3</th><th class="l">News</th></tr></thead><tbody>${S.watch.map(w=>{const n=w.news||[],r=n.find(x=>x.grade==='RED');return`<tr data-t="${E(w.ticker)}" class="${w.ticker===sel?'sel':''}"><td title="${E(w.name)}"><b>${E(w.ticker)}</b>${w.age>3?` <span class="tag a" title="No trade printed recently">${w.age}m old</span>`:''}</td><td class="l"><span class="tag ${cl[w.status]||''}">${w.status}</span></td>${c(w.ok.price,D(w.price))}${c(w.ok.gain,'+'+w.gain+'%')}${c(w.ok.volume,w.vol.toFixed(1)+'×')}${c(w.ok.float,w.float==null?'unknown':M(w.float))}${c(w.ok.top3,w.ok.top3?'Yes':'No')}<td class="l" title="${E(n.map(x=>x.time+' '+x.title).join('\n'))}">${S.mode==='replay'?'–':r?'<span class="tag r">Red flag</span>':n.length?n.length+' today':w.news===null?'–':'None'}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">No stocks up 8% or more yet.</p>';
+ $('watch').querySelectorAll('tr[data-t]').forEach(r=>r.onclick=()=>{sel=r.dataset.t;auto=false;setTimeout(()=>auto=true,60000);draw()});
+ $('today').innerHTML=S.today.length?`<table class="d"><thead><tr><th>Stock</th><th>Result</th><th>In</th><th>Out</th></tr></thead><tbody>${S.today.map(r=>`<tr data-t="${E(r.ticker)}"><td><b>${E(r.ticker)}</b>${r.counted?'':'<br><span class="muted">'+E(r.skip)+'</span>'}</td><td>${sg(r.R)}</td><td>${r.t_in}<br>${D(r.entry)}</td><td>${r.open?'Open':r.t_out+'<br>'+D(r.exit)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">None yet.</p>';
+ $('today').querySelectorAll('tr[data-t]').forEach(r=>r.onclick=()=>{sel=r.dataset.t;draw()});
+ if(view==='live')draw();setTimeout(tick,S.mode==='replay'?1000:2500)}
+async function draw(){if(!sel)return;const J=await api('/api/chart?t='+encodeURIComponent(sel)).catch(()=>null),d=J&&J.tf['1'];if(d)d.levels=J.plan&&{trigger:J.plan.entry,stop:J.plan.stop,target:J.plan.target,t_in:J.plan.entry_time,t_out:J.outcome&&J.outcome.exit_time,R:J.outcome&&J.outcome.R};$('ct').textContent=sel+' · 1 minute';if(!d||!d.t.length)return;
+ if(!chart){chart=LightweightCharts.createChart($('chart'),{autoSize:true,layout:{background:{color:'transparent'},textColor:'#9AA4B2'},grid:{vertLines:{color:'#20262F'},horzLines:{color:'#20262F'}},timeScale:{timeVisible:true,borderColor:'#262C36'},rightPriceScale:{borderColor:'#262C36',scaleMargins:{top:.06,bottom:.24}}});
+  cs=chart.addCandlestickSeries({upColor:'#3FB950',downColor:'#F85149',borderVisible:false,wickUpColor:'#3FB950',wickDownColor:'#F85149',priceLineVisible:false});const L=c=>chart.addLineSeries({color:c,lineWidth:2,lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:false});e9=L('#58A6FF');vw=L('#D29922');
+  chart.v=chart.addHistogramSeries({priceScaleId:'v',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});chart.priceScale('v').applyOptions({scaleMargins:{top:.8,bottom:0}})}
+ const Z=k=>d.t.map((t,i)=>({time:t,value:d[k][i]})).filter(x=>x.value!=null);cs.setData(d.t.map((t,i)=>({time:t,open:d.o[i],high:d.h[i],low:d.l[i],close:d.c[i]})));e9.setData(Z('e9'));vw.setData(Z('vw'));chart.v.setData(d.t.map((t,i)=>({time:t,value:d.v[i],color:d.c[i]>=d.o[i]?'#3FB95066':'#F8514966'})));
+ lines.forEach(l=>cs.removePriceLine(l));lines=[];const v=d.levels;if(v){const P=(p,c,t)=>lines.push(cs.createPriceLine({price:p,color:c,lineStyle:2,lineWidth:1,title:t}));P(v.trigger,'#58A6FF',v.t_in?'Entry':'Buy above');P(v.stop,'#F85149','Stop');P(v.target,'#3FB950','2R')}
+ const mk=[];if(v&&v.t_in){const at=s=>{const q=d.t.find(t=>new Date(t*1000).toISOString().slice(11,16)===s);return q};const a=at(v.t_in),b=v.t_out&&at(v.t_out);if(a)mk.push({time:a,position:'belowBar',color:'#58A6FF',shape:'arrowUp',text:'Buy'});if(b)mk.push({time:b,position:'aboveBar',color:v.R>0?'#3FB950':'#F85149',shape:'arrowDown',text:'Sell'})}cs.setMarkers(mk.sort((a,b)=>a.time-b.time));
+ $('cs').innerHTML='<span style="color:#58A6FF">9 EMA</span> · <span style="color:#D29922">VWAP</span> · New York time';
+ if(ctk!==sel){ctk=sel;chart.timeScale().setVisibleLogicalRange({from:Math.max(0,d.t.length-70),to:d.t.length+5})}}
+const TAGS=['Followed the plan','Entered late','Entered early','Moved the stop','Sold too soon','Held too long','Hesitated, missed it','Too big a size','Other'];
+async function more(){const R=await api('/api/results').catch(e=>null);if(!R)return;
+ if(view==='trades'){$('notes').innerHTML=R.trades.length?R.trades.map(r=>{const m=r.mine||{};return`<form class="note" data-id="${E(r.id)}"><div class="who"><b>${E(r.ticker)}</b> ${sg(r.R)}<br><span class="muted">${r.day} ${r.t_in} · in ${D(r.entry)} stop ${D(r.stop)} out ${D(r.exit)}<br>${r.open?'Open':E(why[r.why]||r.why)}${r.counted?'':' · not counted: '+E(r.skip)}</span></div>
+ <label>Did you take it?<select name="took"><option value="">Choose</option><option value="yes" ${m.took==='yes'?'selected':''}>Yes</option><option value="no" ${m.took==='no'?'selected':''}>No</option></select></label><label>My entry<input class="n" name="entry" inputmode="decimal" value="${m.entry??''}"></label><label>My exit<input class="n" name="exit" inputmode="decimal" value="${m.exit??''}"></label>
+ <label>How did it go?<select name="tag"><option value="">Choose</option>${TAGS.map(t=>`<option ${m.tag===t?'selected':''}>${t}</option>`).join('')}</select></label><label class="w">What I saw, what I would change<input name="text" maxlength="2000" value="${E(m.text)}"></label><button class="btn">Save</button></form>`}).join(''):'<p class="empty">No trades logged yet.</p>';
+  $('notes').querySelectorAll('form').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),o=Object.fromEntries(new FormData(f));o.id=f.dataset.id;for(const k of['entry','exit'])if(o[k]&&isNaN(+o[k])){b.textContent='Check prices';return}try{await api('/api/note',{method:'POST',body:JSON.stringify(o)});b.textContent='Saved'}catch(x){b.textContent='Not saved, try again'}setTimeout(()=>b.textContent='Save',2000)})}
+ else{const b=R.variants[0],T=(h,r)=>`<div class="scroll"><table class="d"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.join('')}</tbody></table></div>`,n=b.n||0;
+  $('results').innerHTML=`<div class="banner" style="background:var(--panel);border:1px solid var(--line)"><div><b>${n} counted trade${n===1?'':'s'} over ${R.days} day${R.days===1?'':'s'}${R.mode==='replay'?' (replay practice only)':''}</b><p class="sub">${n<30?`Too early to judge. Wait for 30 trades before reading anything into this, and 100 before changing a rule.`:n<100?'An early picture. Wait for 100 trades before changing a rule.':'Enough trades to compare rules. Change one rule at a time.'}</p></div></div>
+  <div class="card" style="margin-top:18px"><div class="sec-head"><h2>Which version of the rules does best?</h2><span class="muted">All run on the same live prices, with the same daily limits.</span></div>${T(['Rules','Trades','Wins','Average','Total','Worst run','Account'],R.variants.map(v=>`<tr><td><b>${E(v.name)}</b></td><td>${v.n}</td><td>${v.n?v.win+'%':'–'}</td><td>${sg(v.avg)}</td><td>${sg(v.total)}</td><td>${v.n?v.worst.toFixed(2)+'R':'–'}</td><td>$${v.account.toFixed(0)}</td></tr>`))}</div>
+  <div class="grid" style="margin-top:18px">${R.cuts.filter(c=>c.rows.length).map(c=>`<div class="card"><div class="sec-head"><h2>${E(c.name)}</h2></div>${T(['','Trades','Wins','Average'],c.rows.map(r=>`<tr><td>${E(r.band)}</td><td>${r.n}</td><td>${r.win}%</td><td>${sg(r.avg)}</td></tr>`))}</div>`).join('')}
+  <div class="card"><div class="sec-head"><h2>You against the rules</h2></div>${R.me.n?`<div class="pad"><p>Your ${R.me.n} trades: ${sg(R.me.avg)} average, ${R.me.win}% wins.</p><p>The rules on the same trades: ${sg(R.me.sys)}.</p></div>`+T(['How it went','Trades','Your average'],R.me.tags.map(t=>`<tr><td>${E(t.tag)}</td><td>${t.n}</td><td>${sg(t.avg)}</td></tr>`)):'<p class="empty">Fill in your entry and exit under Trades and notes to compare yourself with the rules.</p>'}</div></div>`}}
+tick();more();
+</script></body></html>

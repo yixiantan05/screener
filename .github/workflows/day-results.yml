@@ -1,0 +1,42 @@
+name: Day trading daily results
+# After the US close, Mon–Fri. Late starts don't matter: any finished day that is missing gets added.
+#   21:43 UTC Mon–Fri = 5:43am SGT Tue–Sat (US winter)
+#   03:23 UTC Tue–Sat = 11:23am SGT Tue–Sat (backup; does nothing if the first run worked)
+on:
+  schedule:
+    - cron: '43 21 * * 1-5'
+    - cron: '23 3 * * 2-6'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: day-results
+  cancel-in-progress: false
+jobs:
+  results:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Add the missing days
+        run: python scripts/build_day_results.py
+      - name: Save results
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add -A docs/data/day_results
+          git diff --cached --quiet && exit 0
+          git commit -m "Day results $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs && git push; then exit 0; fi
+            echo "Push failed (try $i of 5), retrying in 10 seconds"
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "Could not push after 5 tries"
+          exit 1
