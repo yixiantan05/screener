@@ -1,59 +1,122 @@
 {
- "built": "2026-12-31T09:20+00:00",
+ "built": "2027-01-01T03:15+00:00",
  "items": [
   {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation \u2014 ANT, UBER, INTC, NVDA, SPCX In Focus",
-   "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-drop-for-third-session-amid-broader-tech-weakness-while-fed-minutes-reveal-lingering-inflation-ant-uber-intc-nvda-spcx-in-focus/cNdzimRRaXP",
-   "source": "Stocktwits",
-   "time": "2026-12-30T23:51:20+00:00",
-   "summary": "Minutes from the Federal Reserve\u2019s December meeting showed unanimous support for the 25-basis-point hike, along with broad expectations for more hikes in 2027."
-  },
-  {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "Nvidia, Microsoft and Alphabet Just Got Major Vote of Confidence From Options Traders",
-   "url": "https://finance.yahoo.com/markets/options/articles/nvidia-microsoft-alphabet-just-got-231325292.html",
-   "source": "GuruFocus.com",
-   "time": "2026-12-30T23:13:25+00:00",
-   "summary": "Investors Are Betting Big on These 5 Tech Stocks for a 2027 Comeback"
-  },
-  {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "If I Only Had $100 per Month to Invest, Here's the ETF I'd Buy Without a Second Thought",
-   "url": "https://www.fool.com/investing/2026/12/30/if-i-only-had-usd100-per-month-to-invest-here-s-the-etf-i-d-buy-without-a-second-thought/",
-   "source": "Motley Fool",
-   "time": "2026-12-30T22:57:02+00:00",
-   "summary": "Is your index fund as diversified as it looks? My pick holds the whole S&P 500 at about 0.2% per stock."
+   "ticker": "TGB",
+   "tag": "Forming",
+   "title": "Trekor Metals (TSX:TKO) Stock May Be Above Fair Value Following Copper Tariff News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/trekor-metals-tsx-tko-stock-231323021.html",
+   "source": "Simply Wall St.",
+   "time": "2026-12-31T23:13:23+00:00",
+   "summary": "Trekor Metals has been on a strong multi year run, and with the stock recently moving again, the key issue for investors is whether its current share price still lines up with what its earnings can support. Over the past 3 years the share price has climbed about 471.4%, which puts a lot of weight on whether Trekor Metals' earnings profile can carry that kind of re rating. The recent jump in copper prices following new US tariffs on refined metal may support expectations for Trekor Metals'..."
   },
   {
    "ticker": "SPY",
    "tag": "Market",
-   "title": "Baidu Stock Trades for Less Than Its Net Cash and Investments. Buy the Dip?",
-   "url": "https://247wallst.com/investing/2026/12/30/baidu-stock-trades-for-less-than-its-net-cash-and-investments-buy-the-dip/",
-   "source": "24/7 Wall St.",
-   "time": "2026-12-30T21:32:35+00:00",
-   "summary": "Baidu's balance sheet says the market is paying nothing for its search engine, cloud business, and robotaxis. So why does the stock keep sinking, and what could keep that cash out of shareholders' hands?"
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "The S&P 500 Is Ending 2026 5% Below Its Record. Should You Sell Before 2027?",
-   "url": "https://www.trefis.com/stock/spy/articles/639884/the-s-p-500-is-ending-2026-5-below-its-record-should-you-sell-before-2027/2026-12-30",
+   "title": "Roth Conversions: Your Tax Bracket Is Only A Start",
+   "url": "https://www.trefis.com/stock/spy/articles/640824/roth-conversion-sweet-spot-medicare-costs-more-above-218-000/2026-12-31",
    "source": "Trefis",
-   "time": "2026-12-30T20:35:03+00:00",
-   "summary": "You may be wondering whether to sell some stocks before the new year. The S&P 500, an index of 500 large US companies, is not ending 2026 at a high. On December 29, it was 5.4% below its October 6, 2026 record."
+   "time": "2026-12-31T20:15:06+00:00",
+   "summary": "If you have stopped working, or will soon, and much of your savings sits in a traditional IRA, the last days of the year decide this year's Roth conversion. What moves before the year ends counts as this year's income. The common advice is to convert up to the top of your tax bracket. That is a start, but the right amount also turns on your low-income years, Medicare, and what your children would pay on an inherited IRA."
   },
   {
    "ticker": "SPY",
    "tag": "Market",
-   "title": "Goldman Is Cutting Memory Stocks With One Hand and Calling Micron a Buy With the Other",
-   "url": "https://247wallst.com/investing/2026/12/30/goldman-is-cutting-memory-stocks-with-one-hand-and-calling-micron-a-buy-with-the-other/",
-   "source": "24/7 Wall St.",
-   "time": "2026-12-30T20:32:27+00:00",
-   "summary": "One Goldman unit trimmed its memory bets just as another told investors to buy Micron after a seven-day slide. Both claim to see the supply picture clearly, and only one can be right about what 2028 brings."
+   "title": "AI Boom Or Bust? Plan $1 Million For Both",
+   "url": "https://www.trefis.com/stock/spy/articles/638767/when-tech-stocks-fell-in-2022-stocks-vs-a-mix-with-treasuries-and-gold/2026-12-31",
+   "source": "Trefis",
+   "time": "2026-12-31T20:10:24+00:00",
+   "summary": "Say you have $1 million, and you are about to live on it. In 2027, AI stocks could boom or break. Prices could cool or keep rising. No one knows which. So we tested a plain mix of stocks, Treasuries and a little gold."
+  },
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "Growth May Slow. Is Your S&P 500 Fund Safe?",
+   "url": "https://www.trefis.com/stock/spy/articles/638201/us-growth-may-slow-to-0-8-as-the-fed-raises-rates-is-your-s-p-500-fund-safe/2026-12-31",
+   "source": "Trefis",
+   "time": "2026-12-31T20:05:12+00:00",
+   "summary": "The US economy may be growing at just 0.8% a year, by the Atlanta Fed's latest estimate. You might expect the Fed to cut interest rates. It is raising them. In most past cases like this, stocks fell hard."
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "Trump Signs 15-Year U.S. Ban on Chinese Cars, yet BYD and NIO Stocks Show Little Stress",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/trump-signs-15-u-ban-190649589.html",
+   "source": "TipRanks",
+   "time": "2026-12-31T19:06:49+00:00",
+   "summary": "President Donald Trump signed the Connected Vehicle Security Act of 2026 (H.R. 8730) into law on Wednesday, Dec. 30, to keep Chinese cars out of the U.S. market for at least 15 years, a White House official told Reuters. Even so, Chinese electric vehicle stocks showed little stress on Thursday, Dec. 31. BYD (BYDDF) closed up 1.10% at HK$59.90 in Hong Kong\u2019s half-day session, while NIO (NIO) closed up 0.1% in Hong Kong and ticked 0.79% higher to $2.55 in early U.S. pre-market trading, TipRanks da"
+  },
+  {
+   "ticker": "MP",
+   "tag": "Forming",
+   "title": "Why MP Materials (MP) Is Getting Fresh Attention",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-mp-materials-mp-getting-180805055.html",
+   "source": "Simply Wall St.",
+   "time": "2026-12-31T18:08:05+00:00",
+   "summary": "China\u2019s threat to curb rare earth exports has pushed MP Materials (MP) back into focus for investors, as attention shifts to its U.S. mine to magnet footprint and new supply agreements. MP Materials has ridden that renewed rare earth story hard over the past month, with a 30 day share price return of 13.22% and a 7 day gain of 4.92%, yet the stock remains down 23.50% year to date and the 1 year total shareholder return is 16.77% lower, even after a very large 3 year total shareholder return..."
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "Exchange-Traded Funds Drop as US Equities Fall After Midday",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-drop-us-170159430.html",
+   "source": "MT Newswires",
+   "time": "2026-12-31T17:01:59+00:00",
+   "summary": "Broad Market Indicators Broad-market exchange-traded funds IWM and IVV fell. Actively traded I"
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "Can the S&P 500 (SPX) Hit 8,800 in 2027? Here\u2019s Why Evercore Sees Growth Stocks and NVDA Leading",
+   "url": "https://finance.yahoo.com/news/p-500-spx-hit-8-163742007.html",
+   "source": "TipRanks",
+   "time": "2026-12-31T16:37:42+00:00",
+   "summary": "U.S. equities could gain momentum in 2027, led by a shift toward growth stocks, according to an Evercore note. The analyst sees potential upside of 18% for the S&P 500 (SPX), taking the index to 8,800. \u201cThe outlook for US equities in 2027 is set to accelerate, with potential upside of +18% to 8,800 on the S&P,\u201d the note said. Nvidia (NVDA) also features prominently in the outlook, despite falling 26.7% year to date. Evercore calls the chipmaker a \u201cpivotal stock\u201d for 2027, pointing to \u201cstrong bul"
+  },
+  {
+   "ticker": "TGB",
+   "tag": "Forming",
+   "title": "Trekor Metals Soars 14%, Freeport Up 9% as Trump\u2019s 15% Copper Tariff Lifts Miners",
+   "url": "https://www.tikr.com/blog/trekor-metals-soars-14-freeport-up-9-as-trumps-15-copper-tariff-lifts-miners?ref=yahoofinance&tlnk=yf-261231-j8g2jwvm",
+   "source": "TIKR",
+   "time": "2026-12-31T16:19:36+00:00",
+   "summary": "Key TakeawaysTrekor Metals stock jumped 24% after President Trump put a 15% tariff on refined copper imports. Freeport-McMoRan and Southern Copper rose too."
+  },
+  {
+   "ticker": "TGB",
+   "tag": "Forming",
+   "title": "S&P/TSX Composite Index Flat in Choppy Mid-Morning Trade As Base Metal Shares Surge",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-flat-153445309.html",
+   "source": "MT Newswires",
+   "time": "2026-12-31T15:34:45+00:00",
+   "summary": "The S&P/TSX Composite Index was little changed in choppy mid-morning trading on Thursday, as stocks"
+  },
+  {
+   "ticker": "NLST",
+   "tag": "Forming",
+   "title": "Netlist's $105M Q3 Revenue: Can Licensing Sustain the Surge?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/netlists-105m-q3-revenue-licensing-114900525.html",
+   "source": "Zacks",
+   "time": "2026-12-31T11:49:00+00:00",
+   "summary": "NLST's licensing deals and AI-driven product demand lifted Q3 sales 149%, with a larger recurring revenue base expected in Q4."
+  },
+  {
+   "ticker": "MP",
+   "tag": "Forming",
+   "title": "Could USA Rare Earth Actually Climb 51%? Or Is Canaccord Totally Wrong?",
+   "url": "https://www.tikr.com/blog/could-usa-rare-earth-actually-climb-51-or-is-canaccord-totally-wrong?ref=yahoofinance&tlnk=yf-261231-pvphhcqg",
+   "source": "TIKR",
+   "time": "2026-12-31T07:54:32+00:00",
+   "summary": "Key TakeawaysCanaccord Genuity kept its Buy rating and $10 target on USA Rare Earth on Dec. 29."
+  },
+  {
+   "ticker": "CYPH",
+   "tag": "Forming",
+   "title": "ZEC Climbs Toward $1000 on ETF Inflows and Post-Quantum Upgrades",
+   "url": "https://www.cryptoprowl.com/releases/zec-climbs-toward-1000-on-etf-inflows-and-post-quantum-upgrades-8579",
+   "source": "CryptoProwl",
+   "time": "2026-12-30T21:58:00+00:00",
+   "summary": "Zcash (CRYPTO: $ZEC) jumped to over $962 on Wednesday, putting the privacy coin on track for a second str..."
   },
   {
    "ticker": "MP",
@@ -66,7 +129,7 @@
   },
   {
    "ticker": "NLST",
-   "tag": "Waiting",
+   "tag": "Forming",
    "title": "Netlist Has Ripped 669% in a Year as Samsung and Micron Pay Up: Is It Too Late to Buy?",
    "url": "https://www.tikr.com/blog/netlist-has-ripped-618-in-a-year-as-samsung-and-micron-pay-up-is-it-too-late-to-buy?ref=yahoofinance&tlnk=yf-261230-qv4fr34h",
    "source": "TIKR",
@@ -74,26 +137,17 @@
    "summary": "Key TakeawaysNetlist stock is up 669% in the past year after Samsung and Micron agreed to license its memory patents and settle years of lawsuits. The licenses lifted Netlist\u2019s third-quarter gross margin to 65."
   },
   {
-   "ticker": "MP",
+   "ticker": "ALOY",
    "tag": "Forming",
-   "title": "Up Nearly 15% in the Past Month, Here\u2019s How You Should Play the Renewed MP Materials Stock Rally",
-   "url": "https://www.barchart.com/story/news/9481402/up-nearly-15-in-the-past-month-heres-how-you-should-play-the-renewed-mp-materials-stock-rally",
-   "source": "Barchart",
-   "time": "2026-12-30T16:19:11+00:00",
-   "summary": "MP Materials\u2019 nearly 15% rally for the month is putting the rare earth producer back on radar as potential Chinese retaliation could strengthen the case for U.S. domestic supply."
-  },
-  {
-   "ticker": "MP",
-   "tag": "Forming",
-   "title": "MP Materials Stock Is Up $8 On China's Threat. What Would A Rare Earth Ban Really Pay?",
-   "url": "https://www.trefis.com/stock/mp/articles/637988/mp-materials-stock-and-china-s-threat-what-would-a-rare-earth-ban-really-pay/2026-12-30",
-   "source": "Trefis",
-   "time": "2026-12-30T13:50:19+00:00",
-   "summary": "China may stop selling rare earths, the metals in the magnets in your car and phone. If it does, who gets paid more? Investors are betting on MP Materials, which runs a rare earth mine in California. Its stock has gone from $35.11 on December 18 to $42.77 on Tuesday, December 29."
+   "title": "REalloys Inc. (ALOY) Stock Jumps 5.7%: Will It Continue to Soar?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/realloys-inc-aloy-stock-jumps-124800738.html",
+   "source": "Zacks",
+   "time": "2026-12-30T12:48:00+00:00",
+   "summary": "REalloys Inc. (ALOY) saw its shares surge in the last session with trading volume being higher than average. The latest trend in earnings estimate revisions may not translate into further price increase in the near term."
   },
   {
    "ticker": "NLST",
-   "tag": "Waiting",
+   "tag": "Forming",
    "title": "Micron\u2019s Best Trade of 2026 Might Be Its Patent Settlement With Netlist",
    "url": "https://247wallst.com/investing/2026/12/30/microns-best-trade-of-2026-might-be-its-patent-settlement-with-netlist/",
    "source": "24/7 Wall St.",
@@ -101,26 +155,8 @@
    "summary": "Micron got a stake in Netlist for pennies on the share while agreeing to a far bigger bill. The paper gain looks huge, but the real reason Micron settled has little to do with the stock."
   },
   {
-   "ticker": "XNDU",
-   "tag": "Waiting",
-   "title": "Canadian Stock Market Today: TSX Futures Flat As Traders Price Fed January Hike",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/canadian-stock-market-today-tsx-130650759.html",
-   "source": "Simply Wall St.",
-   "time": "2026-12-29T13:06:50+00:00",
-   "summary": "The Morning Bull - Canadian Market Morning Update Tuesday, 29 Dec 2026 Canadian stocks look set for a cautious open, with the dominant driver outside our borders. A sharply higher implied chance of a near term U.S. rate hike is setting the tone for risk appetite in Canada today. Markets now price an 89% probability of a U.S. Federal Reserve hike in January, and the U.S. 10 year yield holds at 5.04%. That pairing signals investors expect policy to stay tight, which typically leaves little room..."
-  },
-  {
-   "ticker": "NLST",
-   "tag": "Waiting",
-   "title": "This Memory Underdog Has Crushed MU, WDC, DRAM In 2026 \u2014 Wall Street Sees Another 140% Upside",
-   "url": "https://stocktwits.com/news-articles/markets/equity/nlst-2026-rally-outperforms-mu-wdc-dram-nasdaq-relisting-memory-prices/cNdwjOGRaOb",
-   "source": "Stocktwits",
-   "time": "2026-12-29T06:17:06+00:00",
-   "summary": "Netlist is on track to post over 600% returns in 2026 and is eclipsing gains of major players, including Micron Technology and Western Digital."
-  },
-  {
    "ticker": "NUAI",
-   "tag": "Waiting",
+   "tag": "Forming",
    "title": "Inside New Era Energy\u2019s $5.2B, 180 MW data center deal",
    "url": "https://blockspace.media/short/inside-new-era-energys-5-2b-180-mw-data-center-deal/",
    "source": "Blockspace",
@@ -129,39 +165,12 @@
   },
   {
    "ticker": "NUAI",
-   "tag": "Waiting",
+   "tag": "Forming",
    "title": "New Era Energy & Digital (NUAI) Stock Gets Fair Value Boost After Texas Data Center Lease",
    "url": "https://finance.yahoo.com/markets/stocks/articles/era-energy-digital-nuai-stock-042049290.html",
    "source": "Simply Wall St.",
    "time": "2026-12-28T04:20:49+00:00",
    "summary": "The updated analyst narrative for New Era Energy & Digital centers on a higher assessed fair value, which has moved from US$11.25 to US$16.38, pointing to a meaningfully different price target range than before. Analysts are linking this shift to the long-term US$5.2b triple-net lease at the Texas Critical Data Centers project and an active debate over how much cash flow, funding risk, and tenant quality are already reflected in the stock. As you read on, you will see how these moving pieces..."
-  },
-  {
-   "ticker": "XNDU",
-   "tag": "Waiting",
-   "title": "A Christmas Surprise for Xanadu Quantum (XNDU); Shares Jump Double Digits",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/christmas-surprise-xanadu-quantum-xndu-114941157.html",
-   "source": "Insider Monkey",
-   "time": "2026-12-25T11:49:41+00:00",
-   "summary": "Xanadu Quantum Technologies Ltd. (NASDAQ:XNDU) is one of the 10 Stocks Investors Are Buying in this Santa Claus Rally. Xanadu Quantum snapped a three-day losing streak on Thursday, jumping 12.42 percent to close at $3.53 apiece, as investors resorted to bargain-hunting to take advantage of a 15-percent slide. The jump can also be supported by [\u2026]"
-  },
-  {
-   "ticker": "NUAI",
-   "tag": "Waiting",
-   "title": "Roth Capital, Alliance Global Raise New Era Energy & Digital Price Targets After $5.2B AI Lease Deal \u2014 Here's What The Analysts Say",
-   "url": "https://stocktwits.com/news-articles/markets/equity/roth-capital-alliance-global-raise-new-era-energy-and-digital-price-targets-after-5-2-b-ai-lease-deal-here-s-what-the-analysts-say/cNdkw8xRaJg",
-   "source": "Stocktwits",
-   "time": "2026-12-24T14:28:06+00:00",
-   "summary": "Alliance Global raised its price target on NUAI stock to $16 from $6, while maintaining a \u2018Buy\u2019 rating, according to The Fly."
-  },
-  {
-   "ticker": "XNDU",
-   "tag": "Waiting",
-   "title": "Canadian Stock Market Today: TSX Futures Edge Higher On Softer US Inflation Signal",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/canadian-stock-market-today-tsx-130941322.html",
-   "source": "Simply Wall St.",
-   "time": "2026-12-24T13:09:41+00:00",
-   "summary": "The Morning Bull - Canadian Market Morning Update Thursday, 24 Dec 2026 Canadian equities look set for a mildly positive open, with S&P/TSX 60 futures drifting higher alongside firm U.S. contracts. The single driver today is U.S. inflation data and what it implies for future interest rates. November core PCE, the U.S. Federal Reserve\u2019s preferred inflation gauge, rose 0.2% month over month, easing from October\u2019s 0.3%. At the same time, the U.S. 10 year Treasury yield sits near 5.03%, keeping..."
   }
  ]
 }
