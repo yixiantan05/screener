@@ -1,17 +1,17 @@
 """
-Live day-trading scan and paper trades. Runs on your own computer and feeds the Live tab of the website.
+Live day-trading scan and paper trades. Runs in your GitHub codespace and feeds the Live tab of the website.
 NOT real orders: nothing here is connected to a broker.
 
     python3 live/day_live.py                      live session (start it 15-30 minutes before the US open)
     python3 live/day_live.py --replay             practise on the last finished trading day
     python3 live/day_live.py --replay 2026-12-31  practise on a given day (Yahoo keeps about the last month)
 
-It opens your website at http://127.0.0.1:8787, where the Live tab works. Notes and rule tests: http://127.0.0.1:8787/notes
-Trades and notes stay in live/data on this computer and are never uploaded.
+It prints a private link to your website with the Live tab working. Add /notes to that link for notes and rule tests.
+Trades and notes stay in live/data in the codespace and are never committed.
 Rules = the best version from the first backtest (engine.py, BEST). The entry and exit code is the backtest's own.
 Prices: Yahoo Finance, free and unofficial. Pre-market volume is not available there, so volume counts from 9:30 ET.
 """
-import argparse, re, io, json, os, sys, threading, time, traceback, urllib.request, warnings, webbrowser, datetime as dt
+import argparse, re, io, json, os, sys, threading, time, traceback, urllib.request, warnings, datetime as dt
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 import numpy as np, pandas as pd
@@ -577,7 +577,13 @@ class App:
             jsave(os.path.join(self.dir, 'notes.json'), self.notes)
 
 
-# ------------------------------------------------------------------ the page (this computer only)
+# ------------------------------------------------------------------ the page (private)
+def public_host(port):
+    """The codespace's own private address for this port (only you can open it, signed in to GitHub). Empty elsewhere."""
+    n, d = os.environ.get('CODESPACE_NAME'), os.environ.get('GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN', 'app.github.dev')
+    return f'{n}-{port}.{d}' if n else ''
+
+
 def handler(app, port):
     kinds = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon'}
     docs = os.path.realpath(DOCS)
@@ -599,7 +605,7 @@ def handler(app, port):
                 pass
         return (open(f, 'rb').read() if os.path.isfile(f) else None), kind
 
-    hosts = {f'127.0.0.1:{port}', f'localhost:{port}'}
+    hosts = {f'127.0.0.1:{port}', f'localhost:{port}'} | ({public_host(port)} if public_host(port) else set())
 
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a): pass
@@ -640,7 +646,6 @@ def main():
     ap.add_argument('--replay', nargs='?', const='last', help='practise on a past day, e.g. 2026-12-31 (default: the last finished trading day)')
     ap.add_argument('--speed', type=float, default=20, help='replay speed: 20 = one market minute every 3 seconds')
     ap.add_argument('--port', type=int, default=8787)
-    ap.add_argument('--no-browser', action='store_true')
     a = ap.parse_args()
     try:
         import yfinance as yf
@@ -655,13 +660,19 @@ def main():
     app = App(Replay(day, a.speed) if day else Live())
     srv = ThreadingHTTPServer(('127.0.0.1', a.port), handler(app, a.port))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    url = f'http://127.0.0.1:{a.port}/'
-    log('Running. Live tab:', url + '#/day/live', '| notes:', url + 'notes', '| press Ctrl+C here to quit')
-    if not a.no_browser:
-        webbrowser.open(url + '#/day/live')
+    cloud = public_host(a.port)
+    url = f'https://{cloud}/' if cloud else f'http://127.0.0.1:{a.port}/'
+    log('Running. Open the Live tab here:', url + '#/day/live')
+    if cloud:
+        log(f'(port: http://127.0.0.1:{a.port})')          # makes the codespace open the port by itself
+    log('Press Ctrl+C in this window to stop it.')
     threading.Thread(target=app.loop, daemon=True).start()
     try:
-        while True: time.sleep(1)
+        n = 0
+        while True:
+            time.sleep(1); n += 1
+            if n % 300 == 0 and not app.done:          # a codespace goes to sleep if its terminal stays quiet
+                log('still running:', app.msg)
     except KeyboardInterrupt:
         log('Closed. Your trades and notes are saved in the data folder.')
 

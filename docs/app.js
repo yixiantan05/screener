@@ -60,7 +60,7 @@ function header(mode, tab, s, d) {
   document.getElementById('tabs').innerHTML = tabs.map(([k, l]) => `<a href="#/${mode}/${k}" class="${k === tab ? 'on' : ''}">${esc(l)}</a>`).join('');
   const st = document.getElementById('status');
   if (mode === 'swing' && s) st.textContent = `Data as of ${day(s.as_of)} US close · ${s.scanned.toLocaleString()} stocks · updated ${ago(s.built)}`;
-  else if (mode === 'day' && tab === 'live') st.textContent = ON_MAC ? 'Connecting…' : 'Live scan runs on your Mac';
+  else if (mode === 'day' && tab === 'live') st.textContent = IS_LIVE ? 'Connecting…' : 'Live scan runs in your codespace';
   else if (mode === 'day' && tab === 'results') st.textContent = d ? `${d.n_days} trading days · updated ${ago(d.built)}` : 'No results yet';
   else if (mode === 'day') st.textContent = d ? `Scan at ${new Date(d.built).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })} ET (${d.session}) · ${ago(d.built)}` : 'No day scan yet';
 }
@@ -331,7 +331,7 @@ function dayNews(d) {
 }
 
 /* ---------- day trading: shared bits ---------- */
-const ON_MAC = location.hostname === '127.0.0.1' || location.hostname === 'localhost';   // opened through live/day_live.py
+const IS_LIVE = /^(127\.0\.0\.1|localhost)$|-8787\.(app|preview\.app)\.github\.dev$/.test(location.hostname);   // opened through live/day_live.py
 const hm = s => s ? +s.slice(0, 2) * 60 + +s.slice(3, 5) : null;
 const sgt = (et, off) => { if (!et) return ''; let m = hm(et) + (8 - off) * 60; const nd = m >= 1440; m %= 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}${nd ? ' +1d' : ''}`; };
 const etsg = (et, off) => et ? `${et} ET <span class="muted">(${sgt(et, off)} SGT)</span>` : '–';
@@ -402,16 +402,16 @@ async function resultStock(ix, date, tk) {
   <aside class="side">${plan}<section class="card pad"><h2 style="margin-bottom:12px">At 10:30 ET</h2><div class="plan">${statBox('Price', px(x.price))}${statBox('Gain', sgnPct(x.gain))}${statBox('Gap at the open', sgnPct(x.gap))}${statBox('Float', big(x.float))}${statBox('RVOL', volX(x.rvol))}${statBox('Volume', big(x.volume))}</div></section></aside></div>`;
 }
 
-/* ---------- day trading: live (only when opened through the program on the Mac) ---------- */
-const LIVE_CMD = 'cd ~/screener && git pull && caffeinate -i python3 live/day_live.py';
-const LIVE_HELP = `<h1>Live</h1><section class="card pad"><h2 style="margin-bottom:8px">Live runs on your Mac</h2><p class="muted">GitHub can start a scan hours late, so this page can't catch setups that last a minute or two. Your Mac can.</p>
-  <ol style="line-height:1.9;padding-left:20px;margin:12px 0"><li>About 30 minutes before the US open (10:00pm SGT in winter, 9:00pm in summer), open Terminal.</li><li>Paste this and press Return:<pre class="cmd">${LIVE_CMD}</pre></li><li>This website opens by itself with the Live tab working. Keep Terminal open until 11:00 ET.</li></ol>
-  <p style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="cpy">Copy the command</button><a class="btn" href="http://127.0.0.1:8787/#/day/live">It's already running: open Live</a></p></section>
-  <p class="muted">On your phone, use <a href="#/day/results">Daily results</a>.</p>`;
+/* ---------- day trading: live (only when opened through live/day_live.py) ---------- */
+const LIVE_CMD = 'git pull && pip install -q -r requirements.txt && python3 live/day_live.py';
+const LIVE_HELP = `<h1>Live</h1><section class="card pad"><h2 style="margin-bottom:8px">Live runs in your codespace</h2><p class="muted">Scheduled scans on GitHub can start hours late, so this page can't catch setups that last a minute or two. A program running in your codespace can.</p>
+  <ol style="line-height:1.9;padding-left:20px;margin:12px 0"><li>About 30 minutes before the US open (10:00pm SGT in winter, 9:00pm in summer), open your codespace.</li><li>Paste this in its terminal and press Return:<pre class="cmd">${LIVE_CMD}</pre></li><li>Open the link it prints. This website opens with the Live tab working.</li><li>Keep the codespace tab open until 11:00 ET.</li></ol>
+  <p style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="cpy">Copy the command</button><a class="btn" href="https://github.com/codespaces" target="_blank" rel="noopener">Open my codespaces</a></p></section>
+  <p class="muted">The link is private: it only opens when you are signed in to GitHub. Finished days are under <a href="#/day/results">Daily results</a>.</p>`;
 const live = { on: false, sel: null, tf: '1', known: new Set(), first: true, ctx: null, key: '', range: null, n: 0, gen: 0 };
 function liveBeep() { const c = live.ctx; if (!c) return; [0, .18, .36].forEach(d => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = .15; o.connect(g).connect(c.destination); o.start(c.currentTime + d); o.stop(c.currentTime + d + .12); }); }
 function livePage() {
-  if (!ON_MAC) { setTimeout(() => { const b = document.getElementById('cpy'); if (b) b.onclick = () => navigator.clipboard.writeText(LIVE_CMD).then(() => { b.textContent = 'Copied'; }); }); return LIVE_HELP; }
+  if (!IS_LIVE) { setTimeout(() => { const b = document.getElementById('cpy'); if (b) b.onclick = () => navigator.clipboard.writeText(LIVE_CMD).then(() => { b.textContent = 'Copied'; }); }); return LIVE_HELP; }
   setTimeout(() => {
     live.on = true; live.key = ''; liveTick(++live.gen);
     document.getElementById('snd').onclick = e => { live.ctx = live.ctx || new AudioContext(); live.ctx.resume(); liveBeep(); e.target.textContent = 'Alerts are on'; if ('Notification' in window) Notification.requestPermission(); };
@@ -423,7 +423,7 @@ function livePage() {
 async function liveTick(gen) {
   const $ = i => document.getElementById(i), again = ms => setTimeout(() => liveTick(gen), ms);
   if (gen !== live.gen || !live.on || !$('lwatch')) return;
-  let S; try { S = await (await fetch('/api/state')).json(); } catch (e) { $('status').textContent = 'Not connected'; $('lban').innerHTML = '<section class="banner off"><div><b>The program is not running</b><p class="sub">Check the Terminal window on your Mac.</p></div></section>'; return again(3000); }
+  let S; try { S = await (await fetch('/api/state')).json(); } catch (e) { $('status').textContent = 'Not connected'; $('lban').innerHTML = '<section class="banner off"><div><b>The program is not running</b><p class="sub">Check the terminal in your codespace.</p></div></section>'; return again(3000); }
   if (gen !== live.gen || !$('lwatch')) return;
   const bad = (t, p) => `<section class="banner off" style="margin-bottom:12px"><div><b>${t}</b><p class="sub">${p}</p></div></section>`;
   $('status').textContent = `${S.mode === 'replay' ? `REPLAY of ${day(S.day)} · ` : ''}New York ${S.ny} · Singapore ${S.sg} · prices updated ${S.updated || '–'}`;
@@ -584,7 +584,7 @@ document.addEventListener('submit', e => {
 });
 
 async function route() {
-  const [, mode = 'swing', tab = mode === 'day' ? (ON_MAC ? 'live' : 'results') : 'market', arg] = (location.hash || '#/swing/market').split('/');
+  const [, mode = 'swing', tab = mode === 'day' ? (IS_LIVE ? 'live' : 'results') : 'market', arg] = (location.hash || '#/swing/market').split('/');
   try {
     live.on = false;
     if (mode === 'day' && (tab === 'results' || /^\d{4}-\d{2}-\d{2}$/.test(tab))) {

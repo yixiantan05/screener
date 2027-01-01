@@ -4,7 +4,7 @@ A swing and day-trading screener website that updates itself on GitHub for free.
 
 - **Swing screener**: scans every eligible US stock after every US close (6:15am Singapore, Tue–Sat). Tabs: Market (with a position-size calculator), Triggered, Waiting, Forming, Sectors, News, History, plus a candlestick chart for each listed stock. Each stock shows its sector trend, the IWM trend and its next earnings date.
 - **Day trading screener**: tabs are Live, Daily results, Top gappers, High-of-day momentum, News & halts.
-  - **Live** runs on your own computer during the session: `cd ~/screener && git pull && caffeinate -i python3 live/day_live.py` (needs `python3 -m pip install --user yfinance` once). It opens this website at `http://127.0.0.1:8787` with the Live tab working. Trades and notes stay in `live/data` on that computer. Practise on a past day with `--replay`.
+  - **Live** runs in your codespace during the session: `git pull && pip install -q -r requirements.txt && python3 live/day_live.py`, then open the private link it prints. Trades and notes stay in `live/data` in the codespace and are never committed. Practise on a past day with `--replay`.
   - **Daily results** runs the same rules over every US stock after each session (`.github/workflows/day-results.yml`) and keeps the running score.
   - **Top gappers, momentum, news** come from the pre-market scan. The scan uses Ross Cameron's 5 pillars.
 
@@ -43,7 +43,7 @@ It opens full screen like an app. Data refreshes every time you open it.
 ## Good to know
 
 - **Data comes from Yahoo Finance.** It's free but unofficial, so a scan can occasionally fail. If a run fails, just run it again from the Actions tab.
-- **The GitHub day scan is pre-market only.** GitHub can start scheduled runs hours late, so the workflow is asked every hour and the first run that starts in time does the 8:00, 8:45 and 9:15am New York scans. Live setups need the program on your computer. Yahoo's float figures are approximate.
+- **The GitHub day scan is pre-market only.** GitHub can start scheduled runs hours late, so the workflow is asked every hour and the first run that starts in time does the 8:00, 8:45 and 9:15am New York scans. Live setups need the program running in your codespace. Yahoo's float figures are approximate.
 - **GitHub can start scheduled runs hours late.**
 - **GitHub pauses schedules after 60 days with no activity in the repository.** If the site stops updating, go to **Actions** and re-enable the workflows.
 - **Universe (26 Dec 2026 rules):** all US-listed stocks in every sector, with market cap $100M–10B, price $2–50, US$1M+ and 200k+ shares traded a day. Stocks in the sectors that did best in the backtest (tech, industrials, energy, and health care in the Russell 2000 `universe.csv`) get a "Strong sector" badge; others get "Weak sector". Sector and market cap come from the Nasdaq symbol lists. To scan the Russell 2000 only, use `python scripts/build_swing.py --scope r2k` in `.github/workflows/swing.yml`. Refresh `universe.csv` from the iShares IWM holdings page after each Russell reconstitution.
@@ -66,7 +66,7 @@ It opens full screen like an app. Data refreshes every time you open it.
 | `scripts/build_day.py` | Pre-market gapper scan → `docs/data/day.json` |
 | `scripts/day_scans.sh` | Runs the pre-market scan at set New York times |
 | `scripts/build_day_results.py` | Day-trading results after each session → `docs/data/day_results/` |
-| `live/day_live.py` | Live day-trading scan and paper trades, run on your own computer |
+| `live/day_live.py` | Live day-trading scan and paper trades, run in your codespace |
 | `scripts/summarise.py` | Optional Claude "Why it matters" lines |
 | `docs/` | The website (GitHub Pages serves this folder) |
 | `.github/workflows/` | The schedules |
