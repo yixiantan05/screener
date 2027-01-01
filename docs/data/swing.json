@@ -1,9 +1,9 @@
 {
  "as_of": "2026-12-31",
- "built": "2027-01-01T03:15+00:00",
+ "built": "2027-01-01T09:43+00:00",
  "market": "QQQ",
  "market_uptrend": false,
- "scanned": 2574,
+ "scanned": 2575,
  "indexes": [
   {
    "ticker": "QQQ",
@@ -477,7 +477,7 @@
    "r20": -0.51,
    "r60": -19.19,
    "small_caps": {
-    "stocks": 300,
+    "stocks": 301,
     "breadth": 34,
     "r20": -4.51,
     "subs": [
@@ -780,11 +780,11 @@
      },
      {
       "name": "Electrical Products",
-      "n": 11,
+      "n": 12,
       "r5": -3.52,
-      "r20": -4.84,
-      "r60": -31.83,
-      "breadth": 18,
+      "r20": -5.11,
+      "r60": -32.13,
+      "breadth": 17,
       "state": "Downtrend",
       "leaders": [
        {
@@ -1149,7 +1149,7 @@
        {
         "ticker": "VUECF",
         "name": "Verdera Energy Corp",
-        "r20": 16.55
+        "r20": 32.01
        },
        {
         "ticker": "EE",
@@ -3637,7 +3637,7 @@
        {
         "ticker": "BANX",
         "name": "ArrowMark Financial Corp.",
-        "r20": 0.0
+        "r20": 0.03
        },
        {
         "ticker": "GUT",
