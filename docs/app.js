@@ -62,7 +62,7 @@ function header(mode, tab, s, d) {
   if (mode === 'swing' && s) st.textContent = `Data as of ${day(s.as_of)} US close · ${s.scanned.toLocaleString()} stocks · updated ${ago(s.built)}`;
   else if (mode === 'day' && tab === 'live') st.textContent = IS_LIVE ? 'Connecting…' : 'Live scan runs in your codespace';
   else if (mode === 'day' && tab === 'results') st.textContent = d ? `${d.n_days} trading days · updated ${ago(d.built)}` : 'No results yet';
-  else if (mode === 'day') st.textContent = d ? `Scan at ${new Date(d.built).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })} ET (${d.session}) · ${ago(d.built)}` : 'No day scan yet';
+  else if (mode === 'day') st.textContent = d ? `${day(scanDay(d))} US session (${d.session}) · scanned ${ago(d.built)}` : 'No day scan yet';
 }
 
 function banner(s) {
@@ -310,7 +310,8 @@ function dayTable(rows, mode) {
 }
 // An old pre-market scan is clearly marked, so it is never mistaken for today's
 const nyDay = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-const oldScan = d => nyDay(d.built) === nyDay(Date.now()) ? '' : `<section class="banner off"><div><b>Not today's scan</b><p class="sub">This is from ${day(nyDay(d.built))}. The next one runs before the US opens on the next trading day.</p></div></section>`;
+const scanDay = d => d.day || nyDay(d.built);
+const oldScan = d => scanDay(d) === nyDay(Date.now()) ? '' : `<section class="card pad"><b>Showing the last scanned session: ${new Date(scanDay(d) + 'T12:00:00Z').toLocaleDateString('en-SG', { weekday: 'long', day: 'numeric', month: 'long' })}</b><p class="muted" style="margin-top:4px">New gappers appear before the next US open, from about 9:00pm SGT in winter (8:00pm in summer), if GitHub starts the scan in time.</p></section>`;
 const DAY_NONE = `<h1>Day trading</h1>${section('No scan yet', '', 'var(--amber)', empty('The day scan hasn\'t run yet', 'It runs on GitHub before the US open on weekdays. You can also run it by hand from the Actions tab.'))}`;
 function gappers(d) {
   if (!d) return DAY_NONE;

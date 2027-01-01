@@ -48,7 +48,19 @@ def batches(xs, n):
         yield xs[i:i + n]
 
 
-def daily_filter(tickers):
+def session_now():
+    """The time the scan is for: now on a trading day, otherwise the end of the last US session
+    (weekends and holidays), so the page always shows the latest real trading day."""
+    import yfinance as yf
+    now = pd.Timestamp.now(tz='America/New_York')
+    x = yf.download('SPY', period='5d', interval='5m', prepost=True, progress=False, auto_adjust=False).dropna()
+    if x.empty:
+        return now
+    last = x.index[-1].tz_convert('America/New_York')
+    return now if last.date() == now.date() else last.normalize() + pd.Timedelta(hours=20)
+
+
+def daily_filter(tickers, now):
     """Previous close and average volume; keep stocks that closed between $1 and $25."""
     import yfinance as yf
     keep = {}
@@ -61,17 +73,16 @@ def daily_filter(tickers):
                 continue
             if len(x) < 10:
                 continue
-            today = pd.Timestamp.now(tz='America/New_York').date()
+            today = now.date()
             x = x[x.index.date < today]  # completed days only
             if len(x) and 1 <= x.Close.iat[-1] <= 25:
                 keep[t] = dict(prev_close=float(x.Close.iat[-1]), avg_vol=float(x.Volume.tail(20).mean()))
     return keep
 
 
-def intraday(tickers, base):
+def intraday(tickers, base, now):
     import yfinance as yf
     rows = []
-    now = pd.Timestamp.now(tz='America/New_York')
     for ch in batches(tickers, 200):
         d = yf.download(ch, period='5d', interval='5m', prepost=True, progress=False, auto_adjust=False, group_by='ticker', threads=True)
         for t in ch:
@@ -141,14 +152,16 @@ def main():
     a = ap.parse_args()
     syms = a.symbols.split(',') if a.symbols else us_symbols(root)
     print('symbols', len(syms))
-    base = daily_filter(syms)
+    asof = session_now()
+    print('scan for', asof)
+    base = daily_filter(syms, asof)
     print('priced $1–25:', len(base))
-    rows = intraday(sorted(base), base)
+    rows = intraday(sorted(base), base, asof)
     rows.sort(key=lambda r: -r['change'])
     rows = rows[:40]
     add_float(rows)
-    news = fetch_news({r['ticker']: 'Top gapper' for r in rows[:15]}, max_per=2, days=2)
-    has_news = {n['ticker'] for n in news if pd.Timestamp(n['time']) > pd.Timestamp.now(tz='UTC') - pd.Timedelta(hours=24)}
+    news = fetch_news({r['ticker']: 'Top gapper' for r in rows[:15]}, max_per=3, days=max(2, (pd.Timestamp.now(tz='America/New_York') - asof).days + 2))
+    has_news = {n['ticker'] for n in news if asof - pd.Timedelta(hours=28) < pd.Timestamp(n['time']) <= asof}
     for r in rows:
         r['news'] = r['ticker'] in has_news
         r['pillars'] = dict(price=True, change=True, rvol=bool(r['rvol'] and r['rvol'] >= P['min_rvol']), news=r['news'],
@@ -156,9 +169,13 @@ def main():
         r['score'] = sum(r['pillars'].values())
     why_it_matters(news, mode='day', limit=20)
     now = pd.Timestamp.now(tz='America/New_York')
-    out = dict(built=now.isoformat(timespec='minutes'), session='pre-market' if now.time() < dt.time(9, 30) else 'market open',
+    t = asof.time()
+    session = 'pre-market' if t < dt.time(9, 30) else 'market open' if t < dt.time(16, 0) else 'after the close'
+    out = dict(built=now.isoformat(timespec='minutes'), day=asof.strftime('%Y-%m-%d'), session=session,
                rules=P, gappers=rows, momentum=sorted([r for r in rows if r['pct_of_high'] >= 97], key=lambda r: -r['pct_of_high']),
                news=news, halts=halts())
+    if not rows and not a.symbols and len(base) < 500:
+        sys.exit('too few prices came back: keeping the last scan')
     os.makedirs(a.out, exist_ok=True)
     json.dump(out, open(os.path.join(a.out, 'day.json'), 'w'), indent=1)
     print(f'{len(rows)} gappers, {sum(r["score"] == 5 for r in rows)} with all 5 pillars')
