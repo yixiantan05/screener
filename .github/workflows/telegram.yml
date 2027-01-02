@@ -1,0 +1,55 @@
+name: Telegram alerts
+# Checks for anything new about every 30 minutes, and straight after each swing scan. GitHub often starts timed runs late.
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_run:
+    workflows: ['Swing scan']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Load what was already sent
+        # Kept on its own branch, so the website isn't rebuilt each time. Only a missing branch counts as a first run.
+        run: |
+          set +e
+          git ls-remote --exit-code --heads origin bot-state > /dev/null; r=$?
+          set -e
+          if [ $r -eq 0 ]; then git fetch -q --depth 1 origin bot-state && git show FETCH_HEAD:bot-state.json > bot-state.json
+          elif [ $r -eq 2 ]; then echo "First run"
+          else echo "Could not read what was already sent"; exit 1; fi
+          cp bot-state.json /tmp/before.json 2>/dev/null || true
+      - name: Check and send
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MY_STOCKS: ${{ secrets.MY_STOCKS }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python3 scripts/telegram_bot.py --state bot-state.json ${{ github.event_name == 'workflow_dispatch' && '--manual' || '' }}
+      - name: Save what was sent
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f bot-state.json ] || exit 0
+          cmp -s bot-state.json /tmp/before.json && exit 0
+          mkdir /tmp/st && cp bot-state.json /tmp/st/ && cd /tmp/st
+          git init -q -b bot-state
+          git add bot-state.json
+          git -c user.name=screener-bot -c user.email=screener-bot@users.noreply.github.com commit -qm "What the bot has sent"
+          for i in 1 2 3; do
+            git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bot-state && exit 0
+            sleep 5
+          done
+          exit 1

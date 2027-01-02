@@ -47,6 +47,24 @@ def log(*a):
     print(dt.datetime.now().strftime('%H:%M:%S'), *a, flush=True)
 
 
+def phone(a, now):
+    """Sends a live setup to Telegram, if TELEGRAM_TOKEN and TELEGRAM_CHAT_ID are set as Codespaces secrets."""
+    tok, chat = os.environ.get('TELEGRAM_TOKEN', '').strip(), os.environ.get('TELEGRAM_CHAT_ID', '').strip()
+    if not tok or not chat:
+        return
+    late = now >= now.normalize() + pd.Timedelta(hours=10)
+    text = (f"PAPER SETUP: {a['ticker']}\nBuy above ${a['trigger']:.2f}\nStop ${a['stop']:.2f}\nSell at 2R ${a['target']:.2f}\n\n"
+            + ('After 10:00 New York time: skip it.' if late else f"Found at {now:%H:%M} New York time. Check the live price first. If it has already run, skip it."))
+    host = public_host(8787)
+    data = dict(chat_id=chat, text=text)
+    if host:
+        data['reply_markup'] = json.dumps({'inline_keyboard': [[{'text': 'Open Live', 'url': f'https://{host}/#/day/live'}]]})
+    try:
+        urllib.request.urlopen(f'https://api.telegram.org/bot{tok}/sendMessage', data=urllib.parse.urlencode(data).encode(), timeout=15).read()
+    except Exception as e:
+        log('Telegram message not sent:', type(e).__name__)          # the full error could show the token
+
+
 def jload(f, default):
     try:
         return json.load(open(f))
@@ -421,6 +439,8 @@ class App:
                             self.alerts[k] = now.strftime('%H:%M:%S')
                             if v == 'base':
                                 log(f"SETUP {a['ticker']}: buy above {a['trigger']:.2f}, stop {a['stop']:.2f}, target {a['target']:.2f}")
+                                if self.src.name == 'live':
+                                    threading.Thread(target=phone, args=(dict(a), now), daemon=True).start()
                     self.keep(v, tr)
                     if v == 'base':
                         self.armed = fresh

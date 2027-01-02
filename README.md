@@ -30,7 +30,7 @@ A swing and day-trading screener website that updates itself on GitHub for free.
    - Each takes 5–15 minutes. When they turn green, refresh your site.
 6. **Optional secrets**: go to **Settings → Secrets and variables → Actions → New repository secret**.
    - `ANTHROPIC_API_KEY`: adds a one-line "Why it matters" to each news item. You can get a key at console.anthropic.com. It costs well under US$1 a month at this volume.
-   - `TELEGRAM_TOKEN` and `TELEGRAM_CHAT_ID`: sends you a morning message with the lists and a link to the site.
+   - `TELEGRAM_TOKEN` and `TELEGRAM_CHAT_ID`: turns on phone alerts (new setups, market filter changes, big news and Fed/CPI/jobs reminders). `MY_STOCKS`, e.g. `AAPL, MSFT`, adds news on stocks you own.
 
 ## On your phone
 
