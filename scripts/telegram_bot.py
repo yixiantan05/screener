@@ -234,13 +234,35 @@ def stock_news(tk, now, hours=36):
             continue
         k = next((k for k, p in STOCK_NEWS if p.search(t)), None)
         if k:
-            yield dict(kind=k, title=t, url=n['link'], source=n.get('publisher', ''), id=n.get('uuid') or n['link'])
+            yield dict(kind=k, title=t, url=n['link'], source=n.get('publisher', ''), time=when, id=n.get('uuid') or n['link'])
 
 
 # ---------- messages ----------
 def when_sg(t):
     s = t.astimezone(SGT)
     return f"{s:%a} {s.day} {s:%b}, {s.strftime('%I:%M%p').lstrip('0').lower()} SGT"
+
+
+HOLIDAYS = '2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24'.split()
+
+
+def traded_since(t, now):
+    """Has the US market been open (9:30am-4pm New York) at any point between t and now?"""
+    d = t.astimezone(ET_).date()
+    while d <= now.astimezone(ET_).date():
+        if d.weekday() < 5 and str(d) not in HOLIDAYS:
+            a, b = (dt.datetime.combine(d, dt.time(*x), ET_) for x in ((9, 30), (16, 0)))
+            if max(a, t) < min(b, now):
+                return True
+        d += dt.timedelta(days=1)
+    return False
+
+
+def age(t, now, label='Published'):
+    """When it really came out, how late this message is, and whether the market has had time to react."""
+    m = max(0, int((now - t).total_seconds() // 60))
+    ago = f'{m} min' if m < 60 else f'{m // 60}h {m % 60}m' if m < 1440 else f'{m // 1440}d {m % 1440 // 60}h'
+    return f"{label}: {when_sg(t)} ({ago} before this message)\nUS market {'has been open since then' if traded_since(t, now) else 'has not opened since then'}"
 
 
 def market_line(s):
@@ -343,7 +365,7 @@ def run(state, now, site, mine, manual=False, offline=None):
         if any(len(w & p) >= 4 for p in past) or (len(sent) >= 4 and k != 'Fed'):
             continue
         t = top(g); srcs = sorted({i['source'] for i in g['items']})
-        if first or post(f"<b>Market news: {k}</b>\n{esc(t['title'])}\n\nReported by {esc(', '.join(srcs[:4]))}{f' and {len(srcs) - 4} more' if len(srcs) > 4 else ''}", [('Read it', t['url']), ('Open Market', site + '#/swing/market')]):
+        if first or post(f"<b>Market news: {k}</b>\n{esc(t['title'])}\n\nReported by {esc(', '.join(srcs[:4]))}{f' and {len(srcs) - 4} more' if len(srcs) > 4 else ''}\n{age(min(i['time'] for i in g['items']), now, 'First reported')}", [('Read it', t['url']), ('Open Market', site + '#/swing/market')]):
             past.append(w); sent = sent + [k]
     state.update(news=sent if not first else [], news_day=day, topics=[sorted(p)[:25] for p in past][-25:])
 
@@ -361,7 +383,7 @@ def run(state, now, site, mine, manual=False, offline=None):
         keys = [f"move|{sym}|{at.astimezone(ET_):%Y-%m-%d}|{'up' if ch > 0 else 'down'}|{l}" for l in hit]
         if hit and new(keys[-1]):
             why = [f"<a href=\"{html.escape(top(g)['url'])}\">{esc(top(g)['title'])}</a>" for _, g in big[:2]]
-            post(f"<b>Big market move: {esc(name)} {ch:+.1f}%</b>\nNow {p:,.2f}, compared with the last close." + ('\n\nPossible reasons:\n' + '\n'.join(why) if why else ''), [('Open Market', site + '#/swing/market')], *keys)
+            post(f"<b>Big market move: {esc(name)} {ch:+.1f}%</b>\nNow {p:,.2f}, compared with the last close.\nPrice time: {when_sg(at)}" + ('\n\nPossible reasons:\n' + '\n'.join(why) if why else ''), [('Open Market', site + '#/swing/market')], *keys)
 
     # 6. your stocks and the current setups: big news and big moves
     setups = [x['ticker'] for x in s['TRIGGERED'] + s['WAITING']]
@@ -375,11 +397,11 @@ def run(state, now, site, mine, manual=False, offline=None):
                     if first:
                         mark(k)
                     else:
-                        news.append((k, f"<b>{esc(tk)} · {n['kind']}</b>\n<a href=\"{html.escape(n['url'])}\">{esc(n['title'])}</a> ({esc(n['source'])})"))
+                        news.append((k, f"<b>{esc(tk)} · {n['kind']}</b>\n<a href=\"{html.escape(n['url'])}\">{esc(n['title'])}</a> ({esc(n['source'])})\n{age(n['time'], now)}"))
             p, ch, at = quote(tk)
             k = hid('move', tk, at.astimezone(ET_).date())
             if abs(ch) >= 8 and now - at < dt.timedelta(hours=18) and new(k):
-                post(f"<b>{esc(tk)} {ch:+.1f}%</b>\nLast price ${p:,.2f} ({tag}).", [('Open chart' if tk in setups else 'Check it', chart(tk) if tk in setups else f'{site}#/swing/check/{tk}')], k)
+                post(f"<b>{esc(tk)} {ch:+.1f}%</b>\nLast price ${p:,.2f} ({tag}).\nPrice time: {when_sg(at)}", [('Open chart' if tk in setups else 'Check it', chart(tk) if tk in setups else f'{site}#/swing/check/{tk}')], k)
         except Exception as e:
             fails += 1
         time.sleep(.3)
