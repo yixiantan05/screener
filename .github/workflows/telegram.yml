@@ -7,6 +7,11 @@ on:
     workflows: ['Swing scan']
     types: [completed]
   workflow_dispatch:
+    inputs:
+      report:
+        description: Send the weekly report now instead
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -36,7 +41,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MY_STOCKS: ${{ secrets.MY_STOCKS }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: python3 scripts/telegram_bot.py --state bot-state.json ${{ github.event_name == 'workflow_dispatch' && '--manual' || '' }}
+        run: python3 scripts/telegram_bot.py --state bot-state.json ${{ inputs.report && '--report' || github.event_name == 'workflow_dispatch' && '--manual' || '' }}
       - name: Save what was sent
         if: always()
         env:

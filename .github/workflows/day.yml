@@ -1,5 +1,6 @@
 name: Day trading pre-market scan
-# Scans at about 8:00, 8:45 and 9:15am New York (9:00, 9:45 and 10:15pm Singapore in US winter; an hour earlier in summer).
+# Scans at about 8:10, 8:50 and 9:15am New York, and sends the Telegram pre-market brief at 8:30am
+# (9:30pm Singapore in US winter, 8:30pm in summer).
 # GitHub has been starting this repo's scheduled runs 3-9 hours late, so it is asked every hour from early on.
 # The first run that starts within 3 hours of the first scan waits for it, then does all three. The others quit in seconds.
 on:
@@ -40,4 +41,7 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MY_STOCKS: ${{ secrets.MY_STOCKS }}
         run: bash scripts/day_scans.sh "${{ github.event_name }}"

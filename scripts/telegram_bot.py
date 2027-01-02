@@ -103,7 +103,7 @@ def split_list(t):
     return list(dict.fromkeys(x for x in re.split(r'[\s,;$]+', t.upper()) if TICKER.fullmatch(x)))
 
 
-def my_stocks():
+def my_stocks(read_only=False):
     """Reads the pinned list and applies any add / remove / list messages sent since the last run."""
     chat = os.environ['TELEGRAM_CHAT_ID'].strip()
     start = split_list(os.environ.get('MY_STOCKS', ''))[:25]      # used only until you change the list from the chat
@@ -112,6 +112,8 @@ def my_stocks():
         text = pin.get('text', '')
         ours = text.startswith(LIST_HEAD) and (pin.get('from') or {}).get('is_bot')
         mine = [x for x in split_list(text.split('\n', 1)[-1]) if x != 'NONE'] if ours else start
+        if read_only:
+            return mine
         ups = api('getUpdates', timeout=0, allowed_updates=json.dumps(['message']))
     except Exception as e:
         print('Could not read your messages:', type(e).__name__)
@@ -411,6 +413,19 @@ def run(state, now, site, mine, manual=False, offline=None):
     if fails:
         print(f'{fails} stock lookups failed')
 
+    # 7. Saturday: how the screener's rules did this week
+    if not first and offline is None:
+        try:
+            import telegram_brief as R
+            k = R.weekly_due(now, seen)
+            if k:
+                if R.weekly(now):
+                    mark(k)
+                else:
+                    ok = False
+        except Exception as e:
+            print('Weekly report:', type(e).__name__)
+
     for k in [k for k, t in seen.items() if now.timestamp() - t > 45 * 86400]:
         del seen[k]
     return ok
@@ -423,11 +438,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--state', default='bot-state.json')
     ap.add_argument('--manual', action='store_true', help='always send the status message')
+    ap.add_argument('--report', action='store_true', help='send the weekly report now')
     a = ap.parse_args()
     if not os.environ.get('TELEGRAM_TOKEN', '').strip() or not os.environ.get('TELEGRAM_CHAT_ID', '').strip():
         print('TELEGRAM_TOKEN or TELEGRAM_CHAT_ID is not set, so nothing was sent.')
         return 1 if a.manual else 0
     state = json.load(open(a.state)) if os.path.exists(a.state) else {}
+    if a.report:
+        import telegram_brief as R
+        now = dt.datetime.now(UTC)
+        ok = R.weekly(now)
+        if ok and now.astimezone(SGT).weekday() == 5 and state.get('seen'):     # so tonight's timed run doesn't send it again
+            state['seen'][f'report|{now.astimezone(SGT):%G-%V}'] = int(now.timestamp())
+            json.dump(state, open(a.state, 'w'), indent=0, sort_keys=True)
+        print('Weekly report sent.' if ok else 'The weekly report was not sent.')
+        return 0 if ok else 1
     before = json.dumps(state, sort_keys=True)
     mine = my_stocks()
     site = os.environ.get('SITE_URL', 'https://yixiantan05.github.io/screener/')
