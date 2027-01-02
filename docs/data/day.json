@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T21:19-05:00",
+ "built": "2027-01-02T05:43-05:00",
  "day": "2026-12-31",
  "session": "after the close",
  "rules": {
@@ -64,7 +64,7 @@
    "high": 7.49,
    "pct_of_high": 70.8,
    "last_bar": "19:55",
-   "float": 136064,
+   "float": 136065,
    "name": "707 Cayman Holdings Limited",
    "news": false,
    "pillars": {
@@ -306,7 +306,7 @@
    "high": 3.18,
    "pct_of_high": 98.6,
    "last_bar": "16:05",
-   "float": 5768785,
+   "float": 5276020,
    "name": "Elroy Air, Inc.",
    "news": false,
    "pillars": {
@@ -504,7 +504,7 @@
    "high": 10.4,
    "pct_of_high": 91.6,
    "last_bar": "19:35",
-   "float": 1842524,
+   "float": 1849666,
    "name": "Newegg Commerce, Inc.",
    "news": false,
    "pillars": {
@@ -1298,7 +1298,7 @@
    "high": 3.18,
    "pct_of_high": 98.6,
    "last_bar": "16:05",
-   "float": 5768785,
+   "float": 5276020,
    "name": "Elroy Air, Inc.",
    "news": false,
    "pillars": {
