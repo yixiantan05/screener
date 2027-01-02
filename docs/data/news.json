@@ -1,6 +1,69 @@
 {
- "built": "2027-01-01T09:43+00:00",
+ "built": "2027-01-02T03:00+00:00",
  "items": [
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "Invesco QQQ's Unluckiest Buyers Waited Almost 15 Years to Break Even. Here's What $100 a Month Starting the Same Day Is Worth Now.",
+   "url": "https://www.fool.com/investing/2027/01/01/invesco-qqq-s-unluckiest-buyers-waited-almost-15-years-to-break-even-here-s-what-usd100-a-month-starting-the-same-day-is-worth-now/",
+   "source": "Motley Fool",
+   "time": "2027-01-01T23:40:02+00:00",
+   "summary": "A steady climb would have left an investor buying shares every month with far less money."
+  },
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "Laugh at the Shoes All You Want. $1,000 in Crocs a Decade Ago Is Now Worth More Than $17,000",
+   "url": "https://247wallst.com/investing/2027/01/01/laugh-at-the-shoes-all-you-want-1000-in-crocs-a-decade-ago-is-now-worth-more-than-17000/",
+   "source": "24/7 Wall St.",
+   "time": "2027-01-01T21:55:40+00:00",
+   "summary": "Crocs turned a mocked foam clog into one of the market's great comeback stories, yet a closer look at the timeline reveals a stretch where investors barely gained. Where did the momentum go, and is the stock cheap or a trap?"
+  },
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "You\u2019re About to Pull Out Your W-2s. $1,000 in H&R Block Five Years Ago Has More Than Doubled",
+   "url": "https://247wallst.com/investing/2027/01/01/youre-about-to-pull-out-your-w-2s-1000-in-hr-block-five-years-ago-has-more-than-doubled/",
+   "source": "24/7 Wall St.",
+   "time": "2027-01-01T21:33:45+00:00",
+   "summary": "H&R Block's stock swung from a spring slump driven by AI fears to a November high, yet one window of returns stands out. Can a tax-prep giant trading at a bargain multiple keep outrunning the market while robots eye its simplest returns?"
+  },
+  {
+   "ticker": "SPY",
+   "tag": "Market",
+   "title": "\u201cSafe\u201d Treasury Bonds Lost More Than Cathie Wood\u2019s ARK Fund Over 5 Years",
+   "url": "https://247wallst.com/investing/2027/01/01/safe-treasury-bonds-lost-more-than-cathie-woods-ark-fund-over-5-years/",
+   "source": "24/7 Wall St.",
+   "time": "2027-01-01T18:02:45+00:00",
+   "summary": "The bond fund built for safety has stumbled worse than a fund of wild growth stocks since 2021. Change the starting date, though, and the verdict flips, which reveals what risk actually means for your portfolio."
+  },
+  {
+   "ticker": "MP",
+   "tag": "Forming",
+   "title": "3 Rare Earth Stocks as US Supply Chains Shift Away From China",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/3-rare-earth-stocks-us-170858900.html",
+   "source": "Simply Wall St.",
+   "time": "2027-01-01T17:08:58+00:00",
+   "summary": "Washington is tightening the screws on advanced chips going to China, and the ripple effects reach far beyond Nvidia and ASML. Supply security for rare earths and other critical minerals suddenly looks less like a niche topic and more like a front line issue. This article walks through three stocks from a Non China Rare Earth and Critical Mineral Producers screener that are directly exposed to this shift, and why they may deserve a closer look now. The three stocks highlighted next are only a..."
+  },
+  {
+   "ticker": "MP",
+   "tag": "Forming",
+   "title": "If You\u2019d Invested $10,000 in This Rare Earth Stock 3 Years Ago, You\u2019d Have $21,300 Today. Here\u2019s What\u2019s Next.",
+   "url": "https://www.fool.com/investing/2027/01/01/if-you-d-invested-usd10-000-in-this-rare-earth-stock-3-years-ago-you-d-have-usd21-300-today-here-s-what-s-next/",
+   "source": "Motley Fool",
+   "time": "2027-01-01T14:20:02+00:00",
+   "summary": "Dig into the rare-earth stock that has generated a market-beating return over the last three years."
+  },
+  {
+   "ticker": "QQQ",
+   "tag": "Market",
+   "title": "The Better Anthropic Stock Does, the Longer It May Wait for the S&P 500",
+   "url": "https://247wallst.com/investing/2027/01/01/the-better-anthropic-stock-does-the-longer-it-may-wait-for-the-sp-500/",
+   "source": "24/7 Wall St.",
+   "time": "2027-01-01T12:58:40+00:00",
+   "summary": "Anthropic's stock keeps climbing, yet the same rally may be building a roadblock to the S&P 500. An accounting quirk tied to Amazon's convertible notes turns every gain into a loss on paper, and index buyers are waiting."
+  },
   {
    "ticker": "TGB",
    "tag": "Forming",
@@ -9,33 +72,6 @@
    "source": "Simply Wall St.",
    "time": "2026-12-31T23:13:23+00:00",
    "summary": "Trekor Metals has been on a strong multi year run, and with the stock recently moving again, the key issue for investors is whether its current share price still lines up with what its earnings can support. Over the past 3 years the share price has climbed about 471.4%, which puts a lot of weight on whether Trekor Metals' earnings profile can carry that kind of re rating. The recent jump in copper prices following new US tariffs on refined metal may support expectations for Trekor Metals'..."
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "Roth Conversions: Your Tax Bracket Is Only A Start",
-   "url": "https://www.trefis.com/stock/spy/articles/640824/roth-conversion-sweet-spot-medicare-costs-more-above-218-000/2026-12-31",
-   "source": "Trefis",
-   "time": "2026-12-31T20:15:06+00:00",
-   "summary": "If you have stopped working, or will soon, and much of your savings sits in a traditional IRA, the last days of the year decide this year's Roth conversion. What moves before the year ends counts as this year's income. The common advice is to convert up to the top of your tax bracket. That is a start, but the right amount also turns on your low-income years, Medicare, and what your children would pay on an inherited IRA."
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "AI Boom Or Bust? Plan $1 Million For Both",
-   "url": "https://www.trefis.com/stock/spy/articles/638767/when-tech-stocks-fell-in-2022-stocks-vs-a-mix-with-treasuries-and-gold/2026-12-31",
-   "source": "Trefis",
-   "time": "2026-12-31T20:10:24+00:00",
-   "summary": "Say you have $1 million, and you are about to live on it. In 2027, AI stocks could boom or break. Prices could cool or keep rising. No one knows which. So we tested a plain mix of stocks, Treasuries and a little gold."
-  },
-  {
-   "ticker": "SPY",
-   "tag": "Market",
-   "title": "Growth May Slow. Is Your S&P 500 Fund Safe?",
-   "url": "https://www.trefis.com/stock/spy/articles/638201/us-growth-may-slow-to-0-8-as-the-fed-raises-rates-is-your-s-p-500-fund-safe/2026-12-31",
-   "source": "Trefis",
-   "time": "2026-12-31T20:05:12+00:00",
-   "summary": "The US economy may be growing at just 0.8% a year, by the Atlanta Fed's latest estimate. You might expect the Fed to cut interest rates. It is raising them. In most past cases like this, stocks fell hard."
   },
   {
    "ticker": "QQQ",
@@ -54,24 +90,6 @@
    "source": "Simply Wall St.",
    "time": "2026-12-31T18:08:05+00:00",
    "summary": "China\u2019s threat to curb rare earth exports has pushed MP Materials (MP) back into focus for investors, as attention shifts to its U.S. mine to magnet footprint and new supply agreements. MP Materials has ridden that renewed rare earth story hard over the past month, with a 30 day share price return of 13.22% and a 7 day gain of 4.92%, yet the stock remains down 23.50% year to date and the 1 year total shareholder return is 16.77% lower, even after a very large 3 year total shareholder return..."
-  },
-  {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "Exchange-Traded Funds Drop as US Equities Fall After Midday",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-drop-us-170159430.html",
-   "source": "MT Newswires",
-   "time": "2026-12-31T17:01:59+00:00",
-   "summary": "Broad Market Indicators Broad-market exchange-traded funds IWM and IVV fell. Actively traded I"
-  },
-  {
-   "ticker": "QQQ",
-   "tag": "Market",
-   "title": "Can the S&P 500 (SPX) Hit 8,800 in 2027? Here\u2019s Why Evercore Sees Growth Stocks and NVDA Leading",
-   "url": "https://finance.yahoo.com/news/p-500-spx-hit-8-163742007.html",
-   "source": "TipRanks",
-   "time": "2026-12-31T16:37:42+00:00",
-   "summary": "U.S. equities could gain momentum in 2027, led by a shift toward growth stocks, according to an Evercore note. The analyst sees potential upside of 18% for the S&P 500 (SPX), taking the index to 8,800. \u201cThe outlook for US equities in 2027 is set to accelerate, with potential upside of +18% to 8,800 on the S&P,\u201d the note said. Nvidia (NVDA) also features prominently in the outlook, despite falling 26.7% year to date. Evercore calls the chipmaker a \u201cpivotal stock\u201d for 2027, pointing to \u201cstrong bul"
   },
   {
    "ticker": "TGB",
@@ -101,15 +119,6 @@
    "summary": "NLST's licensing deals and AI-driven product demand lifted Q3 sales 149%, with a larger recurring revenue base expected in Q4."
   },
   {
-   "ticker": "MP",
-   "tag": "Forming",
-   "title": "Could USA Rare Earth Actually Climb 51%? Or Is Canaccord Totally Wrong?",
-   "url": "https://www.tikr.com/blog/could-usa-rare-earth-actually-climb-51-or-is-canaccord-totally-wrong?ref=yahoofinance&tlnk=yf-261231-pvphhcqg",
-   "source": "TIKR",
-   "time": "2026-12-31T07:54:32+00:00",
-   "summary": "Key TakeawaysCanaccord Genuity kept its Buy rating and $10 target on USA Rare Earth on Dec. 29."
-  },
-  {
    "ticker": "CYPH",
    "tag": "Forming",
    "title": "ZEC Climbs Toward $1000 on ETF Inflows and Post-Quantum Upgrades",
@@ -117,15 +126,6 @@
    "source": "CryptoProwl",
    "time": "2026-12-30T21:58:00+00:00",
    "summary": "Zcash (CRYPTO: $ZEC) jumped to over $962 on Wednesday, putting the privacy coin on track for a second str..."
-  },
-  {
-   "ticker": "MP",
-   "tag": "Forming",
-   "title": "Is MP Materials the Best Way to Play America's Rare-Earth Push in 2027?",
-   "url": "https://www.fool.com/investing/2026/12/30/is-mp-materials-the-best-way-to-play-americas-rare-earth-push-in-2027/",
-   "source": "Motley Fool",
-   "time": "2026-12-30T17:35:02+00:00",
-   "summary": "Washington is pouring money and policy into rare-earth metals, and MP Materials owns the assets everyone wants."
   },
   {
    "ticker": "NLST",
