@@ -1,5 +1,5 @@
 {
- "built": "2027-01-02T05:43-05:00",
+ "built": "2027-01-02T10:58-05:00",
  "day": "2026-12-31",
  "session": "after the close",
  "rules": {
@@ -1501,24 +1501,6 @@
    "source": "MT Newswires",
    "time": "2026-12-31T15:34:45+00:00",
    "summary": "The S&P/TSX Composite Index was little changed in choppy mid-morning trading on Thursday, as stocks"
-  },
-  {
-   "ticker": "GUNN",
-   "tag": "Top gapper",
-   "title": "Gunnison Copper sets sights on expanding US copper production as it looks to 2027",
-   "url": "https://www.proactiveinvestors.com/companies/news/1104147/gunnison-copper-sets-sights-on-expanding-us-copper-production-as-it-looks-to-2027-1104147.html",
-   "source": "Proactive",
-   "time": "2026-12-30T14:34:00+00:00",
-   "summary": "Gunnison Copper Corp (TSX:GCU, NYSE-A:GUNN) is entering 2027 with plans to optimize production at its Johnson Camp Mine in Arizona while advancing its flagship Gunnison Copper Project towards a major technical study. In a letter to shareholders, CEO Craig Hallworth said the company would..."
-  },
-  {
-   "ticker": "GUNN",
-   "tag": "Top gapper",
-   "title": "Gunnison Copper Corp. (NYSE American:GUNN) Issues Year-End Letter Highlighting Operational Progress and Strategic Advancements",
-   "url": "https://canadianmarkets.news/gunnison-copper-corp-nyse-americangunn-issues-year-end-letter-highlighting-operational-progress-and-strategic-advancements/",
-   "source": "CanadianMarkets.news",
-   "time": "2026-12-30T11:02:08+00:00",
-   "summary": "Phoenix, Arizona \u2014 December 30, 2026 \u2014 Leads & Copy \u2014 Gunnison Copper Corp. today issued its year-end letter from President and Chief Executive Officer Craig Hallworth, highlighting significant operational progress and strategic advancements throughout 2026, positioning the company as a key..."
   }
  ],
  "halts": [
