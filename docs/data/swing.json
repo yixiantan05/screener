@@ -1,9 +1,9 @@
 {
  "as_of": "2026-12-31",
- "built": "2027-01-02T03:00+00:00",
+ "built": "2027-01-02T09:06+00:00",
  "market": "QQQ",
  "market_uptrend": false,
- "scanned": 2574,
+ "scanned": 2575,
  "indexes": [
   {
    "ticker": "QQQ",
@@ -2835,9 +2835,9 @@
    "r20": -3.51,
    "r60": 4.82,
    "small_caps": {
-    "stocks": 311,
+    "stocks": 312,
     "breadth": 29,
-    "r20": -6.0,
+    "r20": -5.99,
     "subs": [
      {
       "name": "Marine Transportation",
@@ -3467,11 +3467,11 @@
      },
      {
       "name": "Other",
-      "n": 57,
-      "r5": -1.74,
-      "r20": -3.41,
-      "r60": -2.74,
-      "breadth": 33,
+      "n": 58,
+      "r5": -1.69,
+      "r20": -3.35,
+      "r60": -2.39,
+      "breadth": 34,
       "state": "Mixed",
       "leaders": [
        {
