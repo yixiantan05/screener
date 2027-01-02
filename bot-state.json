@@ -1,0 +1,63 @@
+{
+"news": [
+"World event",
+"World event"
+],
+"news_day": "2027-01-02",
+"seen": {
+"3e3f69c813b1b6fe8406": 1798864574,
+"report|2026-53": 1798905089
+},
+"swing": {
+"as_of": "2026-12-31",
+"on": false,
+"waiting": [
+"EGG",
+"SMHI",
+"PRLD",
+"BGIN"
+]
+},
+"topics": [
+[
+"about",
+"acros",
+"air",
+"disrupted",
+"east",
+"flight",
+"hostilitie",
+"iran",
+"israel",
+"know",
+"latest",
+"middle",
+"renewed",
+"resume",
+"strike",
+"travel",
+"what"
+],
+[
+"2027",
+"attack",
+"discus",
+"fresh",
+"government",
+"how",
+"iran",
+"israel",
+"meet",
+"oil",
+"pressure",
+"price",
+"put",
+"regional",
+"renewed",
+"target",
+"unfolded",
+"upward",
+"war"
+]
+]
+}
