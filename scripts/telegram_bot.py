@@ -1,10 +1,11 @@
 """Telegram alerts for the yx Screener. Standard library only. Runs from .github/workflows/telegram.yml.
 
 Sends only what is new: market filter changes, new Triggered and Waiting stocks, big news and big moves on those stocks
-and on the stocks in MY_STOCKS, market-wide news, large market moves, and reminders for Fed, inflation and jobs days.
+and on the stocks you follow, market-wide news, large market moves, and reminders for Fed, inflation and jobs days.
 
-Settings (GitHub Actions secrets): TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, and optionally MY_STOCKS, e.g. "AAPL, MSFT".
-The repository, its logs and the saved state are public, so nothing here prints or saves a name from MY_STOCKS.
+Settings (GitHub Actions secrets): TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, and optionally MY_STOCKS, a starting list
+such as "AAPL, MSFT". After that, change the list by texting the bot: add NVDA, remove NVDA, list.
+The repository, its logs and the saved state are public, so nothing here prints or saves the name of a stock you follow.
 """
 import argparse, datetime as dt, email.utils, hashlib, hmac, html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
@@ -83,6 +84,84 @@ def send(text, button=None, quiet=None):
             print('Telegram could not be reached:', type(e).__name__)
             time.sleep(5)
     return False
+
+
+# ---------- your stock list, changed by texting the bot ----------
+# The list lives only in your private chat, as a pinned message. Nothing about it is written to the public repository.
+LIST_HEAD = 'My stocks (keep this message pinned)'
+HELP = ('Text me:\n<b>add NVDA</b> to follow a stock\n<b>remove NVDA</b> to stop\n<b>list</b> to see your stocks\n\n'
+        'You can name several at once, such as <b>add NVDA, AMD</b>. I read messages when I run, so a reply can take a while.')
+TICKER = re.compile(r'[A-Z][A-Z.\-]{0,6}')
+
+
+def api(method, **kw):
+    req = f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN'].strip()}/{method}"
+    return json.loads(urllib.request.urlopen(req, data=urllib.parse.urlencode(kw).encode(), timeout=30).read())['result']
+
+
+def split_list(t):
+    return list(dict.fromkeys(x for x in re.split(r'[\s,;$]+', t.upper()) if TICKER.fullmatch(x)))
+
+
+def my_stocks():
+    """Reads the pinned list and applies any add / remove / list messages sent since the last run."""
+    chat = os.environ['TELEGRAM_CHAT_ID'].strip()
+    start = split_list(os.environ.get('MY_STOCKS', ''))[:25]      # used only until you change the list from the chat
+    try:
+        pin = api('getChat', chat_id=chat).get('pinned_message') or {}
+        text = pin.get('text', '')
+        ours = text.startswith(LIST_HEAD) and (pin.get('from') or {}).get('is_bot')
+        mine = [x for x in split_list(text.split('\n', 1)[-1]) if x != 'NONE'] if ours else start
+        ups = api('getUpdates', timeout=0, allowed_updates=json.dumps(['message']))
+    except Exception as e:
+        print('Could not read your messages:', type(e).__name__)
+        return start
+    was, reply, bad = list(mine), None, []
+    for u in ups:
+        m = u.get('message') or {}
+        if str((m.get('chat') or {}).get('id')) != chat:      # anyone can find a bot, so only your own chat counts
+            continue
+        c = re.match(r'/?(add|remove|delete|list|help|start)\b(?:@\w+)?\s*(.*)', (m.get('text') or '').strip(), re.I | re.S)
+        if not c:
+            reply = reply or 'help'; continue
+        what, names = c[1].lower(), split_list(c[2])
+        if what == 'list':
+            reply = 'list'
+        elif what in ('help', 'start') or not names:
+            reply = reply or 'help'
+        elif what == 'add':
+            reply = 'list'
+            for t in names:
+                if t in mine:
+                    continue
+                try:
+                    quote(t); mine.append(t)
+                except urllib.error.HTTPError as e:
+                    bad.append(t) if e.code == 404 else mine.append(t)
+                except Exception:
+                    mine.append(t)
+        else:
+            reply = 'list'; mine = [t for t in mine if t not in names]
+    over, mine = mine[25:], mine[:25]
+    try:
+        if mine != was:
+            n = api('sendMessage', chat_id=chat, text=f"{LIST_HEAD}\n{', '.join(mine) or 'none'}", disable_notification='true')
+            api('pinChatMessage', chat_id=chat, message_id=n['message_id'], disable_notification='true')
+            if ours:
+                try:
+                    api('unpinChatMessage', chat_id=chat, message_id=pin['message_id'])
+                except Exception:
+                    pass
+        note = (f"\n\nNot found: {esc(', '.join(bad))}" if bad else '') + ('\n\nThe limit is 25 stocks.' if over else '')
+        if reply == 'help':
+            send(HELP)
+        elif reply == 'list' and (mine == was or note):
+            send(f"<b>Your stocks</b>\n{esc(', '.join(mine) or 'none')}{note}")
+        if ups:
+            api('getUpdates', offset=ups[-1]['update_id'] + 1, timeout=0)      # only now are they marked as read
+    except Exception as e:
+        print('Could not update your list:', type(e).__name__)
+    return mine
 
 
 # ---------- data ----------
@@ -328,7 +407,7 @@ def main():
         return 1 if a.manual else 0
     state = json.load(open(a.state)) if os.path.exists(a.state) else {}
     before = json.dumps(state, sort_keys=True)
-    mine = [t for t in re.split(r'[\s,;]+', os.environ.get('MY_STOCKS', '').upper()) if re.fullmatch(r'[A-Z][A-Z.\-]{0,6}', t)][:25]
+    mine = my_stocks()
     site = os.environ.get('SITE_URL', 'https://yixiantan05.github.io/screener/')
     try:
         ok = run(state, dt.datetime.now(UTC), site, mine, a.manual)
