@@ -1,8 +1,8 @@
 name: Telegram alerts
-# Checks for anything new about every 30 minutes, and straight after each swing scan. GitHub often starts timed runs late.
+# Checks for anything new about every 15 minutes, and straight after each swing scan. GitHub often starts timed runs late.
 on:
   schedule:
-    - cron: '11,41 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_run:
     workflows: ['Swing scan']
     types: [completed]
